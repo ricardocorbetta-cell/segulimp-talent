@@ -306,7 +306,7 @@ function pintarPostulantes(){
     return `<article class="cand"><button class="cab sin-pos" data-a="ver-p" data-id="${id}" aria-expanded="${ab}">
       <span class="quien"><strong>${esc(c.nombre)}</strong><span class="suave">${esc([c.puestos && c.puestos.nombre, 'Perfil del ' + fecha(c.vigente_desde)].filter(Boolean).join(' · '))}</span></span>
       <span class="punt" title="Puntaje del CV">${esc(c.puntaje_cv ?? '—')}</span>
-      <span class="chips">${c.en.length ? c.en.map(b => `<span class="pill ok">En ${esc(b.titulo)}</span>`).join('') : `<span class="pill azul">${esc(c.etapa)}</span>`}${c.puntaje_test != null ? `<span class="pill">Test ${Number(c.puntaje_test)}/18</span>` : ''}${vencido(c) ? '<span class="pill bad">Perfil vencido</span>' : ''}</span>
+      <span class="chips">${c.en.length ? c.en.map(b => `<span class="pill ok">En ${esc(b.titulo)}</span>`).join('') : `<span class="pill azul">${esc(c.etapa)}</span>`}${c.puntaje_test != null ? `<span class="pill">Test ${Number(c.puntaje_test)}/${maxTest(c.detalle_test)}</span>` : ''}${vencido(c) ? '<span class="pill bad">Perfil vencido</span>' : ''}</span>
       </button>${ab ? htmlPostulante(c) : ''}</article>`; }).join('')
   : `<div class="vacio">${f.vigencia === 'vigentes' && porPuesto.some(vencido) ? `No hay perfiles vigentes que coincidan. Los de más de ${VIGENCIA_MESES} meses están en "Vencidos".` : 'No hay postulantes que coincidan.'}</div>`;
 }
@@ -326,7 +326,7 @@ function htmlPostulante(c){
     ${puedeEditar && abiertas.length ? `<div class="fila sumar"><label>Sumar a una búsqueda<select id="sumarA">${abiertas.map(b => `<option value="${Number(b.id)}" ${b.puesto_id === c.puesto_id ? 'selected' : ''}>${esc(b.titulo)}</option>`).join('')}</select></label><button class="btn-primary" data-a="sumar" data-id="${id}">Sumar</button></div>` : ''}
     <div class="dos"><div>
       <h3>Evaluación del CV</h3><p><strong>${esc(c.puntaje_cv ?? 'Sin puntaje')}</strong>${c.tier_cv ? ' · ' + esc(c.tier_cv) : ''}</p>${c.motivo_cv ? `<p>${esc(c.motivo_cv)}</p>` : ''}
-      ${c.puntaje_test != null ? `<h3>Test situacional${TESTS[c.test_tipo] ? ' · ' + TESTS[c.test_tipo] : ''}</h3><p><strong>${Number(c.puntaje_test)}/18</strong> · ${esc(c.tier_test)}</p>${listaTest(c.detalle_test)}` : ''}
+      ${c.puntaje_test != null ? `<h3>Test situacional${TESTS[c.test_tipo] ? ' · ' + TESTS[c.test_tipo] : ''}</h3><p><strong>${Number(c.puntaje_test)}/${maxTest(c.detalle_test)}</strong> · ${esc(c.tier_test)}</p>${listaTest(c.detalle_test)}` : ''}
       ${htmlRequisitos(c.requisitos)}
     </div><div><h3>Datos</h3><dl><dt>Teléfono</dt><dd>${esc(c.telefono || '—')}</dd><dt>Email</dt><dd>${esc(c.email || '—')}</dd></dl></div></div>
     ${libre ? `<div class="seg"><h3>Seguimiento</h3><div class="fila"><label>Etapa<select data-etapa-p="${id}" ${puedeEditar ? '' : 'disabled'}>${ETAPAS_P.map(e => `<option ${e === c.etapa ? 'selected' : ''}>${e}</option>`).join('')}</select></label>
@@ -334,6 +334,8 @@ function htmlPostulante(c){
       ${puedeEditar ? `<div class="acciones">${wa ? `<button class="btn-icon wa" data-a="test-p" data-id="${id}">Enviar test</button>` : ''}<a class="btn-icon" data-a="agendar-p" data-id="${id}" href="${esc(enlaceCalendar(c))}" target="_blank" rel="noopener">Agendar entrevista</a></div>` : ''}</div>` : ''}
   </div>`;
 }
+// Los tests respondidos con 6 situaciones valen 18 y los de 8, 24: se cuenta en el detalle guardado
+const maxTest = d => 3 * (String(d || '').match(/: \d\/3/g) || []).length || 18;
 const listaTest = d => `<ul>${String(d || '').split(' | ').filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 
 async function guardarP(id, v, m){
@@ -426,7 +428,7 @@ function htmlRanking(b){
           <span class="quien"><strong>${esc(c.nombre)}</strong><span class="suave">${esc([c.localidad, c.licencia && (/^no informa/i.test(c.licencia) ? 'No informa licencia' : 'Licencia ' + c.licencia)].filter(Boolean).join(' · '))}</span></span>
           <span class="punt">${num(p)}</span>
           <span class="chips"><span class="pill ${COLOR[c.excluyentes]}">${c.excluyentes === 'Cumple' ? 'Cumple requisitos' : c.excluyentes === 'No cumple' ? 'No cumple requisitos' : 'Requisitos a verificar'}</span>
-            <span class="pill ${COLOR[c.alerta]}">Alerta ${({ Bajo:'baja', Medio:'media', Alto:'alta' })[c.alerta]}</span><span class="pill azul">${esc(c.etapa)}</span>${c.test_puntaje != null ? `<span class="pill">Test ${Number(c.test_puntaje)}/18</span>` : c.test_enviado_en ? '<span class="pill">Test enviado</span>' : ''}${viejo ? '<span class="pill bad">Perfil vencido</span>' : ''}</span>
+            <span class="pill ${COLOR[c.alerta]}">Alerta ${({ Bajo:'baja', Medio:'media', Alto:'alta' })[c.alerta]}</span><span class="pill azul">${esc(c.etapa)}</span>${c.test_puntaje != null ? `<span class="pill">Test ${Number(c.test_puntaje)}/${maxTest(c.test_detalle)}</span>` : c.test_enviado_en ? '<span class="pill">Test enviado</span>' : ''}${viejo ? '<span class="pill bad">Perfil vencido</span>' : ''}</span>
         </button>${ab ? htmlCandidato(c, b) : ''}</article>`; }).join('')}</div>
       <p class="suave">Primero quienes cumplen los requisitos excluyentes, después quienes hay que verificar y al final quienes no cumplen. Dentro de cada grupo, por puntaje ponderado (1 a 5). Los perfiles de más de ${VIGENCIA_MESES} meses pasan al final como vencidos.</p>`
     : '<div class="vacio">Todavía no hay candidatos en esta búsqueda.</div>'}
@@ -457,7 +459,7 @@ function htmlCandidato(c, b){
       <div><h3>Evaluación</h3>
         ${b.criterios.map(k => `<div class="crit"><div class="crit-t"><span>${esc(k.nombre)} <span class="suave">${Number(k.peso)}%</span></span><strong>${esc(c.puntajes[k.id] != null ? String(c.puntajes[k.id]).replace('.', ',') : '—')}</strong></div>
           <div class="bar"><i style="width:${Math.max(0, Math.min(5, Number(c.puntajes[k.id]) || 0)) * 20}%"></i></div>${c.fundamentos[k.id] ? `<p>${esc(c.fundamentos[k.id])}</p>` : ''}</div>`).join('')}
-        ${c.test_puntaje != null ? `<h3>Test situacional</h3><p><strong>${Number(c.test_puntaje)}/18</strong> · ${esc(c.test_resultado)}${c.test_fecha ? ' · ' + fecha(c.test_fecha) : ''}</p>${listaTest(c.test_detalle)}<p class="suave">Es un dato aparte: no cambia el puntaje del ranking.</p>`
+        ${c.test_puntaje != null ? `<h3>Test situacional</h3><p><strong>${Number(c.test_puntaje)}/${maxTest(c.test_detalle)}</strong> · ${esc(c.test_resultado)}${c.test_fecha ? ' · ' + fecha(c.test_fecha) : ''}</p>${listaTest(c.test_detalle)}<p class="suave">Es un dato aparte: no cambia el puntaje del ranking.</p>`
           : c.test_enviado_en ? `<h3>Test situacional</h3><p>Enviado el ${fecha(c.test_enviado_en)}, todavía sin responder.</p>` : ''}
         ${c.excluyentes_detalle ? `<h3>Requisitos excluyentes</h3><p>${esc(c.excluyentes_detalle)}</p>` : ''}
         ${c.alerta_detalle ? `<h3>Alertas</h3><p>${esc(c.alerta_detalle)}</p>` : ''}

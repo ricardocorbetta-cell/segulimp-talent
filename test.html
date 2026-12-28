@@ -96,7 +96,7 @@
 <script>
 (function(){
 // Cada escenario tiene 4 opciones con puntaje 0-3 (3 = respuesta más alineada al perfil buscado).
-// Cada test tiene 6 escenarios (máximo 18 puntos, lo valida registrar_test en la base).
+// Vendedor: 6 escenarios (18 puntos). Repartidor: 8 (24 puntos, el tope que valida la base).
 const ESCENARIOS_VENDEDOR = [
   {
     key: "s1",
@@ -179,10 +179,10 @@ const ESCENARIOS_REPARTIDOR = [
     escenario: "Estás cargando la camioneta a primera hora y notás que a un pedido le falta una caja respecto de lo que dice el remito.",
     pregunta: "¿Qué hacés?",
     opciones: [
-      { txt: "Lo cargo igual; si el cliente reclama, que lo resuelva la oficina.", pts: 0 },
-      { txt: "Aviso en el depósito antes de salir, pido que lo completen o que corrijan el remito, y le aviso al cliente si va a llegar incompleto.", pts: 3 },
-      { txt: "Lo anoto en el remito y lo entrego así, sin avisar a nadie más.", pts: 1 },
-      { txt: "Busco yo mismo una caja parecida en el depósito y la agrego sin consultar.", pts: 2 }
+      { txt: "Aviso en el depósito antes de salir para que la completen, y si no está, le avisamos al cliente.", pts: 3 },
+      { txt: "Aviso en el depósito y salgo con lo que hay; si el cliente pregunta por la caja, llamo a la oficina.", pts: 2 },
+      { txt: "Lo anoto en el remito y lo entrego así, para no atrasar la salida ni las demás entregas del día.", pts: 1 },
+      { txt: "Lo cargo como está, porque el pedido lo armó el depósito y ellos responden si el cliente reclama.", pts: 0 }
     ]
   },
   {
@@ -191,10 +191,10 @@ const ESCENARIOS_REPARTIDOR = [
     escenario: "Llegás a entregar a una clínica y la recepción de mercadería está cerrada. No hay nadie que firme el remito.",
     pregunta: "¿Cómo seguís?",
     opciones: [
-      { txt: "Dejo la mercadería en la puerta para no perder tiempo.", pts: 0 },
-      { txt: "Llamo al contacto del cliente o a la oficina, y si no se resuelve en unos minutos sigo la ruta y reprogramo la entrega avisando.", pts: 3 },
-      { txt: "Me vuelvo al depósito con el pedido y lo informo al final del día.", pts: 1 },
-      { txt: "Espero en la puerta todo lo que haga falta hasta que alguien abra.", pts: 2 }
+      { txt: "Llamo al contacto del cliente y a la oficina; si nadie contesta, sigo la ruta y lo reprogramamos.", pts: 3 },
+      { txt: "Espero en la puerta hasta que alguien abra, así el pedido queda entregado hoy y con el remito firmado.", pts: 2 },
+      { txt: "Sigo con la ruta, vuelvo al depósito con el pedido y al final del día informo que estaba cerrado.", pts: 1 },
+      { txt: "Dejo el pedido en la entrada, en un lugar que se vea bien, y sigo para no atrasar las otras entregas.", pts: 0 }
     ]
   },
   {
@@ -203,10 +203,10 @@ const ESCENARIOS_REPARTIDOR = [
     escenario: "Por un corte de calle y el tránsito vas atrasado. Te quedan 6 entregas y a ese ritmo no llegás a todas antes de que cierren.",
     pregunta: "¿Qué hacés?",
     opciones: [
-      { txt: "Sigo el orden de la hoja de ruta y lo que no llegue, queda para mañana.", pts: 1 },
-      { txt: "Reordeno la ruta, priorizo los clientes que cierran antes o que tienen urgencia, y aviso a la oficina y a los clientes que pueden quedar para más tarde.", pts: 3 },
-      { txt: "Manejo más rápido para intentar llegar a todo.", pts: 0 },
-      { txt: "Llamo a la oficina para que me digan qué hacer.", pts: 2 }
+      { txt: "Reordeno la ruta según los horarios de cierre y aviso a la oficina y a los clientes que van a esperar.", pts: 3 },
+      { txt: "Llamo a la oficina, explico cuántas entregas me quedan y espero a que me digan cómo conviene seguir.", pts: 2 },
+      { txt: "Sigo el orden de la hoja de ruta, que por algo está armada así, y lo que no entre queda para mañana.", pts: 1 },
+      { txt: "Acelero donde se pueda y acorto cada parada, así llego a las 6 entregas antes de que los clientes cierren.", pts: 0 }
     ]
   },
   {
@@ -215,10 +215,10 @@ const ESCENARIOS_REPARTIDOR = [
     escenario: "Al abrir la caja de la camioneta ves que un bidón de químico se rajó y perdió líquido sobre otras cajas.",
     pregunta: "¿Qué hacés?",
     opciones: [
-      { txt: "Entrego las cajas mojadas igual; si están cerradas, no debería haber problema.", pts: 0 },
-      { txt: "Aíslo el bidón, reviso qué se dañó, informo con fotos y no entrego nada en mal estado sin avisar al cliente.", pts: 3 },
-      { txt: "Tiro el bidón y sigo, sin decir nada para no complicarme.", pts: 0 },
-      { txt: "Sigo la ruta y lo aviso cuando vuelvo al depósito.", pts: 1 }
+      { txt: "Separo el bidón, reviso qué cajas se mojaron y aviso con fotos antes de seguir con las entregas.", pts: 3 },
+      { txt: "Separo el bidón, sigo la ruta con las otras entregas y cuando vuelvo al depósito cuento lo que pasó.", pts: 1 },
+      { txt: "Seco las cajas que se mojaron y las entrego igual, porque el producto de adentro viene bien cerrado.", pts: 0 },
+      { txt: "Descarto el bidón, limpio la camioneta y sigo; es un solo bidón y no vale la pena frenar para avisar.", pts: 0 }
     ]
   },
   {
@@ -227,10 +227,10 @@ const ESCENARIOS_REPARTIDOR = [
     escenario: "Un cliente te pide en el momento dos cajas más de papel que llevás en la camioneta para otro cliente, y te ofrece pagarte en efectivo.",
     pregunta: "¿Cómo respondés?",
     opciones: [
-      { txt: "Se las doy y cobro; después veo cómo lo arreglo con el otro cliente.", pts: 0 },
-      { txt: "Le explico que esa mercadería ya está asignada, le tomo el pedido y lo paso a la oficina para que se lo agenden.", pts: 3 },
-      { txt: "Le digo que no puedo y sigo, sin tomar el pedido.", pts: 1 },
-      { txt: "Llamo a la oficina para consultar si puedo dárselas.", pts: 2 }
+      { txt: "Le explico que esas cajas son de otro cliente, le tomo el pedido y se lo paso a la oficina.", pts: 3 },
+      { txt: "Llamo a la oficina para preguntar si le puedo dar esas cajas y hago lo que me digan en el momento.", pts: 2 },
+      { txt: "Le digo que esas cajas son de otro cliente, que haga el pedido por su cuenta, y sigo con la ruta.", pts: 1 },
+      { txt: "Se las doy, le cobro y después aviso en la oficina que al otro cliente hay que reponerle dos cajas.", pts: 0 }
     ]
   },
   {
@@ -239,10 +239,34 @@ const ESCENARIOS_REPARTIDOR = [
     escenario: "Al arrancar la camioneta se enciende una luz de advertencia en el tablero que ayer no estaba.",
     pregunta: "¿Qué hacés?",
     opciones: [
-      { txt: "Salgo igual; si anda, después se ve.", pts: 0 },
-      { txt: "Reviso lo básico (aceite, agua, neumáticos), aviso al responsable y consulto si es seguro salir antes de cargar la ruta.", pts: 3 },
-      { txt: "Aviso y espero sin hacer nada hasta que alguien lo revise.", pts: 2 },
-      { txt: "Salgo y lo comento al final del día.", pts: 1 }
+      { txt: "Reviso aceite, agua y neumáticos, aviso al responsable y le pregunto si es seguro salir así.", pts: 3 },
+      { txt: "Aviso al responsable y dejo la camioneta parada, sin revisar nada, hasta que venga alguien a verla.", pts: 2 },
+      { txt: "Salgo con cuidado, miro si la luz sigue prendida en el camino y lo comento cuando termino la ruta.", pts: 1 },
+      { txt: "Salgo igual, porque si la camioneta arranca y anda bien, la luz suele ser una falla del tablero.", pts: 0 }
+    ]
+  },
+  {
+    key: "r7",
+    titulo: "Armar un pedido",
+    escenario: "Estás en el depósito armando un pedido con la orden de compra que te pasó el responsable. Un producto no está en su lugar y al lado hay uno parecido, de otro tamaño. La camioneta sale en 20 minutos.",
+    pregunta: "¿Qué hacés?",
+    opciones: [
+      { txt: "Lo busco en otro sector; si no está, aviso al responsable y el pedido sale con el faltante anotado.", pts: 3 },
+      { txt: "Dejo el pedido sin terminar y espero al responsable para que me diga qué hacer, aunque se atrase la salida.", pts: 2 },
+      { txt: "Lo armo sin ese producto y lo anoto en el remito, así la camioneta sale a horario y se ve al entregar.", pts: 1 },
+      { txt: "Pongo el otro tamaño para que el pedido salga completo, y si no le sirve, el cliente lo puede cambiar.", pts: 0 }
+    ]
+  },
+  {
+    key: "r8",
+    titulo: "Ingreso a un yacimiento",
+    escenario: "Llegás a entregar a un yacimiento. En la guardia te dicen que falta un papel de la camioneta y que así no podés entrar. Un operario del cliente se ofrece a hacerte pasar por otro portón.",
+    pregunta: "¿Cómo seguís?",
+    opciones: [
+      { txt: "No entro, pido la lista de todo lo que exigen y aviso al depósito; consulto si almacenes retira en la guardia.", pts: 3 },
+      { txt: "No entro y espero en la guardia hasta que la oficina consiga el papel, aunque se atrasen las otras entregas.", pts: 2 },
+      { txt: "No entro y dejo el pedido en la guardia para que el cliente lo retire después, aunque nadie firme el remito.", pts: 1 },
+      { txt: "Entro por el otro portón con el operario, que conoce bien el lugar, así el cliente recibe el pedido a horario.", pts: 0 }
     ]
   }
 ];
@@ -375,7 +399,7 @@ const SUPABASE_URL = "https://xiamarozmaqixwfiwshp.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhpYW1hcm96bWFxaXh3Zml3c2hwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MTcwNjMsImV4cCI6MjEwMzQ5MzA2M30.dIWX6AQbJEM6lgJ2AsdIPW9h1lOhc9ivaTkqjZqTumw";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// Link personal de Búsquedas de Personal (?c=código). Sin código, se busca por nombre en el Dashboard de Selección
+// Link personal de Búsquedas de Personal (?c=código). Sin código, se busca por nombre en Postulantes
 const CODIGO = new URLSearchParams(location.search).get('c');
 
 // true si el resultado quedó guardado
