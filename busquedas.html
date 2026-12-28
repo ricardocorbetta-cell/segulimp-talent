@@ -200,6 +200,12 @@ const ETAPAS_B = ['Ficha de puesto','Recepción de CV','Evaluación','Entrevista
 const ETAPAS_C = ['En evaluación','Entrevista','Prueba práctica','Verificaciones','Contratado','Descartado'];
 const EXCL = ['Cumple','A verificar','No cumple'];
 const ALERTAS = ['Bajo','Medio','Alto'];
+const TESTS = { repartidor:'Repartidor', vendedor:'Vendedor' }; // ver TESTS en test.html
+// Meses que un perfil se considera actual (mismo valor en dashboard.html y busquedas.html)
+const VIGENCIA_MESES = 3;
+const fecha = d => new Date(d).toLocaleDateString('es-AR', { timeZone:'America/Argentina/Buenos_Aires' });
+const vence = c => { const d = new Date(c.vigente_desde); d.setMonth(d.getMonth() + VIGENCIA_MESES); return d; };
+const vencido = c => c.etapa !== 'Contratado' && vence(c) < new Date();
 const COLOR = { 'Cumple':'ok','A verificar':'mid','No cumple':'bad','Bajo':'ok','Medio':'mid','Alto':'bad' };
 // Criterios de arranque para una búsqueda nueva (se editan en cada búsqueda)
 const CRITERIOS_BASE = [
@@ -237,6 +243,7 @@ function ponderado(c, b){
 function ranking(b){
   return cands.map(c => ({ c, p: ponderado(c, b) })).sort((x, y) =>
     (x.c.etapa === 'Descartado') - (y.c.etapa === 'Descartado')
+    || vencido(x.c) - vencido(y.c)
     || EXCL.indexOf(x.c.excluyentes) - EXCL.indexOf(y.c.excluyentes)
     || (y.p ?? -1) - (x.p ?? -1) || x.c.nombre.localeCompare(y.c.nombre));
 }
@@ -290,7 +297,7 @@ function htmlRanking(b){
     ${puedeEditar ? `<div class="acciones"><button class="btn-primary" data-a="nuevo-c">+ Candidato</button>
       <button class="btn-icon" data-a="traer">Traer del Dashboard de Selección</button></div>` : ''}
     ${r.length ? `<div class="lista">${r.map(({ c, p }) => {
-      const fuera = c.etapa === 'Descartado'; if(!fuera) pos++;
+      const fuera = c.etapa === 'Descartado', viejo = vencido(c); if(!fuera) pos++;
       const id = Number(c.id), ab = abierto === id;
       return `<article class="cand ${fuera ? 'fuera' : ''}">
         <button class="cab" data-a="ver-c" data-id="${id}" aria-expanded="${ab}">
@@ -298,20 +305,28 @@ function htmlRanking(b){
           <span class="quien"><strong>${esc(c.nombre)}</strong><span class="suave">${esc([c.localidad, c.licencia && (/^no informa/i.test(c.licencia) ? 'No informa licencia' : 'Licencia ' + c.licencia)].filter(Boolean).join(' · '))}</span></span>
           <span class="punt">${num(p)}</span>
           <span class="chips"><span class="pill ${COLOR[c.excluyentes]}">${c.excluyentes === 'Cumple' ? 'Cumple requisitos' : c.excluyentes === 'No cumple' ? 'No cumple requisitos' : 'Requisitos a verificar'}</span>
-            <span class="pill ${COLOR[c.alerta]}">Alerta ${({ Bajo:'baja', Medio:'media', Alto:'alta' })[c.alerta]}</span><span class="pill azul">${esc(c.etapa)}</span></span>
+            <span class="pill ${COLOR[c.alerta]}">Alerta ${({ Bajo:'baja', Medio:'media', Alto:'alta' })[c.alerta]}</span><span class="pill azul">${esc(c.etapa)}</span>${c.test_puntaje != null ? `<span class="pill">Test ${Number(c.test_puntaje)}/18</span>` : c.test_enviado_en ? '<span class="pill">Test enviado</span>' : ''}${viejo ? '<span class="pill bad">Perfil vencido</span>' : ''}</span>
         </button>${ab ? htmlCandidato(c, b) : ''}</article>`; }).join('')}</div>
-      <p class="suave">Primero quienes cumplen los requisitos excluyentes, después quienes hay que verificar y al final quienes no cumplen. Dentro de cada grupo, por puntaje ponderado (1 a 5).</p>`
+      <p class="suave">Primero quienes cumplen los requisitos excluyentes, después quienes hay que verificar y al final quienes no cumplen. Dentro de cada grupo, por puntaje ponderado (1 a 5). Los perfiles de más de ${VIGENCIA_MESES} meses pasan al final como vencidos.</p>`
     : '<div class="vacio">Todavía no hay candidatos en esta búsqueda.</div>'}
     ${b.recomendacion ? `<section class="bloque"><h2>Recomendación</h2>${lineas(b.recomendacion).map(x => `<p>${esc(x)}</p>`).join('')}</section>` : ''}`;
 }
 
+const linkTest = (c, b) => `https://segulimp-talent.vercel.app/test.html?tipo=${b.test_tipo}&c=${encodeURIComponent(c.test_codigo)}`;
 function htmlCandidato(c, b){
   const d = puedeEditar ? '' : 'disabled';
   const tel = String(c.telefono || '').replace(/\D/g, '');
   const wa = tel ? `https://wa.me/${tel.startsWith('54') ? tel : '549' + tel}?text=${encodeURIComponent(`Hola ${c.nombre.split(' ')[0]}! Te escribimos de Segulimp por tu postulación.`)}` : '';
+  const abierta = !['Contratado','Descartado'].includes(c.etapa);
+  const link = puedeEditar && abierta && TESTS[b.test_tipo] && c.test_puntaje == null ? linkTest(c, b) : '';
+  const waTest = link && tel ? `https://wa.me/${tel.startsWith('54') ? tel : '549' + tel}?text=${encodeURIComponent(`Hola ${c.nombre.split(' ')[0]}! Seguís en el proceso de selección de Segulimp. El próximo paso es un breve test situacional. Este link es personal: ${link}`)}` : '';
   return `<div class="det">
+    <p class="suave">Perfil del ${fecha(c.vigente_desde)}. ${c.etapa === 'Contratado' ? '' : (vencido(c) ? 'Venció el ' : 'Vigente hasta el ') + fecha(vence(c)) + '.'}</p>
     <div class="acciones">
       ${wa ? `<a class="btn-icon wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+      ${waTest ? `<a class="btn-icon wa" data-a="test-enviado" data-id="${Number(c.id)}" href="${esc(waTest)}" target="_blank" rel="noopener">Enviar test</a>` : ''}
+      ${link ? `<button class="btn-icon" data-a="copiar-test" data-id="${Number(c.id)}">Copiar link del test</button>` : ''}
+      ${puedeEditar && vencido(c) ? `<button class="btn-icon" data-a="renovar" data-id="${Number(c.id)}">Renovar perfil</button>` : ''}
       ${puedeEditar ? `<button class="btn-icon" data-a="editar-c" data-id="${Number(c.id)}">Editar datos y puntajes</button>` : ''}
     </div>
     ${c.validar ? `<div class="aviso"><strong>Qué validar en la entrevista</strong><ul>${c.validar.split(/(?<=[.?])\s+/).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
@@ -319,6 +334,8 @@ function htmlCandidato(c, b){
       <div><h3>Evaluación</h3>
         ${b.criterios.map(k => `<div class="crit"><div class="crit-t"><span>${esc(k.nombre)} <span class="suave">${Number(k.peso)}%</span></span><strong>${esc(c.puntajes[k.id] != null ? String(c.puntajes[k.id]).replace('.', ',') : '—')}</strong></div>
           <div class="bar"><i style="width:${Math.max(0, Math.min(5, Number(c.puntajes[k.id]) || 0)) * 20}%"></i></div>${c.fundamentos[k.id] ? `<p>${esc(c.fundamentos[k.id])}</p>` : ''}</div>`).join('')}
+        ${c.test_puntaje != null ? `<h3>Test situacional</h3><p><strong>${Number(c.test_puntaje)}/18</strong> · ${esc(c.test_resultado)} · ${fecha(c.test_fecha)}</p><ul>${String(c.test_detalle || '').split(' | ').filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="suave">Es un dato aparte: no cambia el puntaje del ranking.</p>`
+          : c.test_enviado_en ? `<h3>Test situacional</h3><p>Enviado el ${fecha(c.test_enviado_en)}, todavía sin responder.</p>` : ''}
         ${c.excluyentes_detalle ? `<h3>Requisitos excluyentes</h3><p>${esc(c.excluyentes_detalle)}</p>` : ''}
         ${c.alerta_detalle ? `<h3>Alertas</h3><p>${esc(c.alerta_detalle)}</p>` : ''}
       </div>
@@ -386,12 +403,13 @@ const aFilas = t => lineas(t).map(l => l.split('|').map(x => x.trim()));
 function formBusqueda(b){
   modal(b ? 'Editar búsqueda' : 'Nueva búsqueda',
     campo('titulo', 'Puesto que se busca', b ? b.titulo : '') + campo('responsable', 'Responsable', b ? b.responsable : '')
+    + `<label>Test situacional<select name="test_tipo"><option value="">Sin test</option>${Object.entries(TESTS).map(([k, n]) => `<option value="${k}" ${b && b.test_tipo === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`
     + (!b && busquedas.length ? `<label>Ficha y criterios<select name="copia"><option value="">Empezar de cero</option>${busquedas.map(x => `<option value="${Number(x.id)}">Copiar de: ${esc(x.titulo)}</option>`).join('')}</select></label>` : '')
     + (b ? area('recomendacion', 'Recomendación', b.recomendacion, 5) + area('verificaciones', 'Verificaciones antes del ingreso', b.verificaciones.join('\n'), 5, 'Una por línea.')
       + area('documentos', 'Documentos', aTexto(b.documentos.map(x => [x.titulo, x.url])), 3, 'Uno por línea: título | link.') : ''),
     async f => {
       const titulo = limpio(f.get('titulo')); if(!titulo) throw new Error('Falta el puesto que se busca.');
-      const v = { titulo, responsable: limpio(f.get('responsable')) };
+      const v = { titulo, responsable: limpio(f.get('responsable')), test_tipo: f.get('test_tipo') || null };
       if(b){
         const docs = aFilas(f.get('documentos'));
         if(docs.some(x => !urlSegura(x[1]))) throw new Error('Cada documento necesita un título y un link que empiece con https://');
@@ -410,6 +428,12 @@ async function guardarB(v){
   const { error } = await sb.from('busquedas').update(v).eq('id', actual.id).select('id').single();
   if(error) throw error;
   await abrir(actual.id, true);
+}
+
+async function guardarC(id, v, m){
+  const { error } = await sb.from('busquedas_candidatos').update(v).eq('id', id).select('id').single();
+  if(error){ fallo(error); return; }
+  await abrir(actual.id, true); toast(m);
 }
 
 function formFicha(){
@@ -465,17 +489,17 @@ function formCandidato(c){
 }
 
 async function traer(){
-  const { data, error } = await sb.from('candidatos').select('id,nombre,telefono,etapa,puestos(nombre)').not('etapa', 'in', '("Contratado","Descartado")').order('created_at', { ascending:false });
+  const { data, error } = await sb.from('candidatos').select('id,nombre,telefono,etapa,vigente_desde,puestos(nombre)').not('etapa', 'in', '("Contratado","Descartado")').order('created_at', { ascending:false });
   if(error){ fallo(error, 'No se pudo leer el Dashboard de Selección.'); return; }
   const ya = new Set(cands.map(c => String(c.candidato_id)));
-  const libres = data.filter(c => !ya.has(String(c.id)));
+  const libres = data.filter(c => !ya.has(String(c.id))).sort((x, y) => vencido(x) - vencido(y));
   if(!libres.length){ toast('No hay candidatos nuevos para traer.'); return; }
   modal('Traer del Dashboard de Selección', `<p class="suave">Entran sin puntaje y con los requisitos a verificar.</p><div class="elegir">${libres.map(c =>
-      `<label class="chk"><input type="checkbox" name="c" value="${Number(c.id)}"> ${esc(c.nombre)} <span class="suave">${esc([c.puestos && c.puestos.nombre, c.etapa].filter(Boolean).join(' · '))}</span></label>`).join('')}</div>`,
+      `<label class="chk"><input type="checkbox" name="c" value="${Number(c.id)}"> ${esc(c.nombre)} <span class="suave">${esc([c.puestos && c.puestos.nombre, c.etapa, fecha(c.vigente_desde)].filter(Boolean).join(' · '))}</span>${vencido(c) ? ' <span class="pill bad">Vencido</span>' : ''}</label>`).join('')}</div>`,
     async f => {
       const ids = f.getAll('c'); if(!ids.length) throw new Error('Elegí al menos un candidato.');
       const { error: e } = await sb.from('busquedas_candidatos').insert(libres.filter(c => ids.includes(String(c.id)))
-        .map(c => ({ busqueda_id: actual.id, candidato_id: c.id, nombre: c.nombre, telefono: c.telefono == null ? null : String(c.telefono) })));
+        .map(c => ({ busqueda_id: actual.id, candidato_id: c.id, nombre: c.nombre, telefono: c.telefono == null ? null : String(c.telefono), vigente_desde: c.vigente_desde })));
       if(e) throw e;
       await abrir(actual.id, true);
     }, 'Traer');
@@ -497,6 +521,9 @@ document.addEventListener('click', async e => {
     case 'editar-c': formCandidato(c); break;
     case 'traer': traer(); break;
     case 'cerrar': cerrar(); break;
+    case 'test-enviado': guardarC(id, { test_enviado_en: new Date().toISOString() }, 'Test marcado como enviado'); break;
+    case 'copiar-test': try { await navigator.clipboard.writeText(linkTest(c, actual)); await guardarC(id, { test_enviado_en: new Date().toISOString() }, 'Link copiado: es personal de ' + c.nombre); } catch(x){ fallo(x, 'No se pudo copiar el link.'); } break;
+    case 'renovar': guardarC(id, { vigente_desde: new Date().toISOString() }, 'Perfil renovado por ' + VIGENCIA_MESES + ' meses'); break;
     case 'tab': tab = el.dataset.t; pintar(); break;
     case 'ver-c': abierto = abierto === id ? null : id; pintar(); break;
     case 'etapa-b': try { await guardarB({ etapa: el.dataset.e }); toast('Etapa: ' + el.dataset.e); } catch(x){ fallo(x); } break;

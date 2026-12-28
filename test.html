@@ -375,34 +375,63 @@ const SUPABASE_URL = "https://xiamarozmaqixwfiwshp.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhpYW1hcm96bWFxaXh3Zml3c2hwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MTcwNjMsImV4cCI6MjEwMzQ5MzA2M30.dIWX6AQbJEM6lgJ2AsdIPW9h1lOhc9ivaTkqjZqTumw";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// Link personal de Búsquedas de Personal (?c=código). Sin código, se busca por nombre en el Dashboard de Selección
+const CODIGO = new URLSearchParams(location.search).get('c');
+
+// true si el resultado quedó guardado
 async function enviarResultados(r){
+  const datos = {
+    p_nombre: candidato.nombre.trim(),
+    p_puntaje: r.total,
+    p_tier: r.tier,
+    p_detalle: r.detalle.map(d => d.titulo + ": " + d.pts + "/3").join(" | ")
+  };
   try{
-    // La función de la base busca al candidato por nombre y guarda solo el resultado del test
-    const { error } = await supabase.rpc('registrar_test', {
-      p_nombre: candidato.nombre.trim(),
-      p_puntaje: r.total,
-      p_tier: r.tier,
-      p_detalle: r.detalle.map(d => d.titulo + ": " + d.pts + "/3").join(" | "),
-      p_tipo: TIPO
-    });
+    const { data, error } = CODIGO
+      ? await supabase.rpc('registrar_test_busqueda', { p_codigo: CODIGO, ...datos })
+      : await supabase.rpc('registrar_test', { ...datos, p_tipo: TIPO });
     if(error) throw error;
+    return data === true;
   } catch(err){
     console.error("No se pudo guardar el resultado del test:", err);
+    return false;
   }
 }
 
-function renderAgradecimiento(){
+async function renderAgradecimiento(){
   const app = document.getElementById('app');
-  const r = calcularResultado();
-  enviarResultados(r);
+  app.innerHTML = '<p class="desc">Guardando tus respuestas…</p>';
+  if(!await enviarResultados(calcularResultado())){ renderNoGuardado(); return; }
   app.innerHTML = `
     <div class="thanks">
       <div class="icon">✓</div>
-      <h2>¡Gracias, ${candidato.nombre.split(' ')[0] || 'candidato/a'}!</h2>
+      <h2></h2>
       <p>Registramos tus respuestas correctamente. El equipo de Segulimp va a revisar tu perfil
       y se va a contactar con vos para contarte los próximos pasos del proceso.</p>
     </div>
   `;
+  app.querySelector('h2').textContent = `¡Gracias, ${candidato.nombre.split(' ')[0]}!`;
+}
+
+function renderNoGuardado(){
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <h2>No pudimos guardar tus respuestas</h2>
+    <p class="desc">${CODIGO
+      ? 'Puede ser un problema de conexión, o que este test ya se haya respondido.'
+      : 'Revisá que tu nombre esté escrito igual que en tu postulación.'}
+      No cierres esta página: probá de nuevo y, si sigue igual, avisale a quien te mandó el link.</p>
+    <label for="nombre">Nombre y apellido</label>
+    <input type="text" id="nombre">
+    <div class="nav"><span></span><button class="btn-primary" id="btn-reintentar">Probar de nuevo</button></div>
+  `;
+  document.getElementById('nombre').value = candidato.nombre;
+  document.getElementById('btn-reintentar').onclick = () => {
+    const val = document.getElementById('nombre').value.trim();
+    if(!val) return;
+    candidato.nombre = val;
+    renderAgradecimiento();
+  };
 }
 
 function render(){

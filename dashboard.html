@@ -144,6 +144,11 @@
 
   <div class="toolbar">
     <input type="text" id="search" placeholder="Buscar por nombre...">
+    <select id="filterVigencia" title="Vigencia del perfil">
+      <option value="vigentes">Vigentes</option>
+      <option value="vencidos">Vencidos</option>
+      <option value="todos">Vigentes y vencidos</option>
+    </select>
     <select id="filterEtapa">
       <option value="">Todas las etapas</option>
       <option value="CV recibido">CV recibido</option>
@@ -192,6 +197,12 @@ const TESTS = { vendedor: 'Vendedor', repartidor: 'Repartidor' };
 const TEST_POR_PUESTO = { 'Repartidor': 'repartidor' };
 // Respuestas del formulario que significan "no cumple el requisito" (ver CONFIG_PUESTOS en index.html)
 const RESPUESTAS_NO_CUMPLE = ['No', 'No tengo', 'No tengo experiencia'];
+
+// Meses que un perfil se considera actual (mismo valor en dashboard.html y busquedas.html)
+const VIGENCIA_MESES = 3;
+const fecha = d => new Date(d).toLocaleDateString('es-AR', { timeZone:'America/Argentina/Buenos_Aires' });
+const vence = c => { const d = new Date(c.vigente_desde); d.setMonth(d.getMonth() + VIGENCIA_MESES); return d; };
+const vencido = c => c.etapa !== 'Contratado' && vence(c) < new Date();
 
 function tipoTestPorDefecto(c, puestoNombre){
   if(TESTS[c.test_tipo]) return c.test_tipo;
@@ -336,6 +347,19 @@ function candidatosFiltradosPorPuesto(){
   return candidatos.filter(c => String(c.puesto_id) === String(puestoActivo));
 }
 
+function candidatosVisibles(){
+  const v = document.getElementById('filterVigencia').value;
+  return candidatosFiltradosPorPuesto().filter(c => v === 'todos' || vencido(c) === (v === 'vencidos'));
+}
+
+function renderVigencia(){
+  const lista = candidatosFiltradosPorPuesto(), viejos = lista.filter(vencido).length;
+  const o = document.getElementById('filterVigencia').options;
+  o[0].textContent = `Vigentes (${lista.length - viejos})`;
+  o[1].textContent = `Vencidos (${viejos})`;
+  o[2].textContent = `Vigentes y vencidos (${lista.length})`;
+}
+
 function renderPuestoTabs(){
   const el = document.getElementById('puestoTabs');
   el.innerHTML = `
@@ -353,7 +377,8 @@ function renderPuestoTabs(){
 }
 
 function renderFunnel(){
-  const lista = candidatosFiltradosPorPuesto();
+  renderVigencia();
+  const lista = candidatosVisibles();
   const conteos = {};
   ETAPAS.forEach(e => conteos[e] = 0);
   lista.forEach(c => { conteos[c.etapa] = (conteos[c.etapa] || 0) + 1; });
@@ -371,7 +396,7 @@ function renderTabla(){
   const search = document.getElementById('search').value.trim().toLowerCase();
   const filtroEtapa = document.getElementById('filterEtapa').value;
 
-  let filtrados = candidatosFiltradosPorPuesto().filter(c => {
+  let filtrados = candidatosVisibles().filter(c => {
     const matchNombre = !search || c.nombre.toLowerCase().includes(search);
     const matchEtapa = !filtroEtapa || c.etapa === filtroEtapa;
     return matchNombre && matchEtapa;
@@ -379,7 +404,7 @@ function renderTabla(){
 
   const tbody = document.getElementById('tbody');
   if(filtrados.length === 0){
-    tbody.innerHTML = `<tr><td colspan="5" class="empty">No hay candidatos que coincidan con la búsqueda.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="empty">${document.getElementById('filterVigencia').value === 'vigentes' && candidatosFiltradosPorPuesto().some(vencido) ? `No hay perfiles vigentes que coincidan. Los de más de ${VIGENCIA_MESES} meses están en "Vencidos".` : 'No hay candidatos que coincidan con la búsqueda.'}</td></tr>`;
     return;
   }
 
@@ -401,6 +426,7 @@ function renderTabla(){
       <td data-label="Candidato" class="name-cell">
         ${esc(c.nombre)}
         ${puestoNombre ? `<span class="puesto-badge">${esc(puestoNombre)}</span>` : ''}
+        <div class="motivo-text">Perfil del ${fecha(c.vigente_desde)}${c.etapa === 'Contratado' ? '' : vencido(c) ? ` · <strong>venció el ${fecha(vence(c))}</strong>` : ` · vigente hasta el ${fecha(vence(c))}`}</div>
         ${c.motivo_cv ? `<div class="motivo-text">${esc(c.motivo_cv)}</div>` : ''}
         ${htmlRequisitos(c.requisitos)}
       </td>
@@ -421,6 +447,7 @@ function renderTabla(){
       <td data-label="Acciones">
         <div class="actions">
           ${waLink ? `<a class="btn-icon wa" href="${esc(waLink)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+          ${puedeEditar && vencido(c) ? `<button class="btn-icon" type="button" data-renovar="${id}">Renovar perfil</button>` : ''}
           ${puedeEditar && waTestLink ? `
             <span class="test-envio">
               <select class="test-select" data-id="${id}" title="Test a enviar">
@@ -470,6 +497,7 @@ async function marcarEntrevistaAgendada(id){
   }
 }
 
+document.getElementById('filterVigencia').addEventListener('change', () => { renderFunnel(); renderTabla(); });
 document.getElementById('search').addEventListener('input', renderTabla);
 document.getElementById('filterEtapa').addEventListener('change', renderTabla);
 // Al elegir otro test, el botón "Enviar test" pasa a mandar ese link
@@ -481,7 +509,19 @@ document.getElementById('tbody').addEventListener('change', e => {
   if(c && link && TESTS[sel.value]) link.href = linkWhatsappTest(c, sel.value);
 });
 
+async function renovar(id){
+  const v = new Date().toISOString();
+  const { data, error } = await supabase.from('candidatos').update({ vigente_desde: v }).eq('id', id).select('id').single();
+  if(error || !data){ toast('No se pudo renovar el perfil.'); console.error(error); return; }
+  candidatos.find(c => c.id === id).vigente_desde = v;
+  renderFunnel();
+  renderTabla();
+  toast(`Perfil renovado por ${VIGENCIA_MESES} meses`);
+}
+
 document.getElementById('tbody').addEventListener('click', e => {
+  const ren = e.target.closest('button[data-renovar]');
+  if(ren){ ren.disabled = true; renovar(Number(ren.dataset.renovar)); return; }
   const link = e.target.closest('a[data-cv]');
   if(!link) return;
   e.preventDefault();
