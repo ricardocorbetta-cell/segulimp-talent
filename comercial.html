@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Seguimiento Comercial · Segulimp Hub · v3.15 (2026-12-30) -->
+<!-- Seguimiento Comercial · Segulimp Hub · v3.16 (2026-12-30) -->
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -468,6 +468,8 @@
   .pl-cl{list-style:none; margin:0; padding:0;} .pl-cl li{display:grid; grid-template-columns:74px 1fr; gap:10px; padding:7px 0; border-top:1px solid var(--line);} .pl-cl li:first-child{border-top:0;} .pl-cl b{font-size:20px; color:var(--brand-dark); line-height:1.15;} .pl-cl small{display:block; color:var(--ink-soft); font-size:12.5px;}
   .pl-sim{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:22px;} .pl-sim>div{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px 20px;} .pl-sim aside table{width:100%; margin:10px 0;}
   .pl-s{display:grid; grid-template-columns:1fr auto; gap:2px 8px; font-size:13.5px; align-content:start;} .pl-s input,.pl-s small{grid-column:1/-1;} .pl-s input{width:100%; accent-color:var(--brand);}
+  .pl-teo h4{margin:18px 0 4px; font-size:15.5px; color:var(--brand-dark);} .pl-teo p,.pl-teo li{max-width:820px; line-height:1.5;} .pl-teo p{margin:0 0 8px;} .pl-teo ul{margin:0; padding-left:20px;} .pl-teo li{margin-bottom:5px;} .pl-teo a{color:var(--brand);}
+  .pl-ec{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:8px 0 10px;} .pl-ec span{background:var(--low-bg); border-radius:10px; padding:8px 12px; font-size:12.5px; color:var(--ink-soft);} .pl-ec b{display:block; font-size:16px; color:var(--brand-dark);} .pl-ec i{font-style:normal; font-size:20px; color:var(--ink-soft);}
   @media(max-width:800px){.pl-sim{grid-template-columns:1fr;} .pl-2{grid-template-columns:1fr;}}
   .pl-t td{vertical-align:top;} .pl-d{margin-top:16px;} .pl-d summary{cursor:pointer; font-weight:700; color:var(--brand-dark);}
   .pl-g{position:sticky; bottom:0; background:var(--paper); padding:12px 0;}
@@ -4165,6 +4167,30 @@ function pintarPlan(aviso){
     <div class="barra"><h2 class="sec" style="margin:0">Plan ${PLAN_ANIO}</h2>
       <div class="form" style="margin:0"><select id="planLista" aria-label="A quién mirar"><option value="todos">Todo el equipo</option>${vs.map(([v, n]) => `<option value="${v}"${p.lista === String(v) ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></div></div>
 
+    <details class="card pl-d pl-teo" id="plMetodo"><summary>Qué estamos haciendo y por qué: la teoría detrás del plan</summary>
+      ${(() => { const [T, P] = ['T', 'P'].map(m => planAnio(o, e, m, 'todos')), cv = Number(e.conv) || 30, base = planRefAnio('T', 'todos'), cad = [['Clientes trabajados', 'a cuántos se visita o se llama'], ['Presupuestos', 'a cuántos se les ofrece algo'], ['Cierres', `hoy se suponen ${nf.format(cv)} de cada 100`], ['Compra promedio', 'cuánto lleva cada uno'], ['Venta', 'el resultado']];
+        const mar = ['S', 'U', 'K'].map(m => { const [l, t] = planPosible(o, e, m); return `<div class="pl-p">${planChapa(l, PLAN_MARCAS[m][0])}<span>${t}.</span></div>`; }).join(''); return `
+      <p>Convertimos las metas del año en tareas de cada mes para cada vendedor, y medimos si con eso alcanza. La pregunta es una sola: <strong>¿qué tiene que pasar cada mes para llegar a diciembre de ${PLAN_ANIO}?</strong></p>
+      <h4>1. La venta tiene dos partes</h4>
+      <p><strong>La base</strong> son los clientes que ya compran: hay que administrarlos para no perderlos. <strong>El crecimiento</strong> sale de cuatro lugares: recuperar a los que dejaron, volver a su nivel a los que bajaron, sumarles una marca a los actuales y captar clientes nuevos.</p>
+      <div class="pl-ec"><span><b>${planCorto('T', base)}</b>repetir ${PLAN_ANIO - 1}</span><i>+</i><span><b>${planCorto('T', Math.max(0, T.obj - base))}</b>crecimiento a buscar</span><i>=</i><span><b>${planCorto('T', T.obj)}</b>objetivo ${PLAN_ANIO}</span></div>
+      <h4>2. No todos los meses son iguales</h4>
+      <p>Cada mes se compara con el mismo mes de ${PLAN_ANIO - 1}, no con el año dividido por doce. Además, un cliente que entra en marzo suma desde marzo. Por eso el objetivo arranca cerca de lo que ya se vendía y se separa de a poco.</p>
+      <h4>3. El resultado llega tarde, la actividad avisa antes</h4>
+      <p>Cuando se ve que la venta no alcanzó, el mes ya pasó. Los presupuestos y los clientes nuevos se ven antes y todavía se pueden corregir. Por eso el tablero muestra las dos cosas.</p>
+      <h4>4. La venta es una cadena</h4>
+      <div class="pl-ec">${cad.map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('<i aria-hidden="true">›</i>')}</div>
+      <p>Si de cada 100 presupuestos se cierran ${nf.format(cv)}, para sumar 30 clientes hacen falta ${nf.format(Math.ceil(3000 / cv))}. Mejorar cualquier eslabón acerca la meta. Eso es lo que se prueba en el simulador.</p>
+      <h4>Qué dice hoy el camino elegido (${esc(e.nombre)}, todo el equipo)</h4>
+      ${mar}
+      <div class="pl-p">${planChapa(planLuz(P.q), 'Actividad')}<span>Se cargan ${nf.format(Math.round(planRitmo('P', 'todos')))} presupuestos por mes y harían falta ${nf.format(Math.round(P.obj / 12))} en promedio. También puede ser que no se estén cargando todos.</span></div>
+      <h4>Cómo usarlo</h4>
+      <ul><li><strong>Cada lunes:</strong> mirar presupuestos y clientes nuevos de cada vendedor.</li><li><strong>A fin de mes:</strong> mirar la venta y corregir el mes siguiente.</li><li><strong>El semáforo:</strong> verde llega (100% o más), amarillo está cerca (85 a 99%), rojo no llega. El mes en curso se mide por los días de venta cargados.</li><li><strong>Los tres caminos:</strong> son tres formas de buscar las mismas metas. Si uno no llega, muestra qué falta en lugar de forzar el número.</li></ul>
+      <h4>De dónde salen las ideas</h4>
+      <ul><li><a href="https://umbrex.com/resources/frameworks/performance-management-frameworks/four-disciplines-of-execution/" target="_blank" rel="noopener">4 Disciplinas de la Ejecución</a>: pocas metas, seguir lo que produce el resultado y un tablero que se entienda de un vistazo.</li><li><a href="https://prospeo.io/s/sales-pacing" target="_blank" rel="noopener">Ritmo de ventas</a>: comparar con lo que corresponde a esa altura del año.</li><li><a href="https://blog.hubspot.com/sales/sales-velocity" target="_blank" rel="noopener">Velocidad de venta</a>: cuántos clientes, cuánto compran, cuántos cierran y en cuánto tiempo.</li></ul>
+      <h4>Qué es dato y qué es supuesto</h4>
+      <p><strong>Datos:</strong> las ventas, los clientes y los presupuestos cargados en el Hub. <strong>Supuestos:</strong> los porcentajes de cada camino, lo que aporta un vendedor nuevo y cuántos presupuestos terminan en venta. Lo que más mejoraría el plan es medir ese cierre real.</p>`; })()}</details>
+
     <h3 class="pl-h">¿Llegamos? · ${esc(nomV)}</h3>
     <p class="sub">${arranco ? 'Lo vendido hasta hoy más lo que falta, si el año sigue al ritmo que trae.' : `Todavía no hay ventas de ${PLAN_ANIO}. Muestra a dónde se llega si se repite ${PLAN_ANIO - 1}, sin hacer nada distinto.`}</p>
     <div class="pl-tab">${PLAN_VER.map(([m, n]) => { const x = planAnio(o, e, m, id), l = planLuz(x.q); return `<div class="pl-x ${l}"><div class="pl-xt"><span>${n}</span></div><div class="pl-xv"><strong>${x.q == null ? '—' : x.q + '%'}</strong>${planChapa(l)}</div><div class="pl-b"><i style="width:${Math.min(100, x.q || 0)}%"></i></div><small>va a ${planCorto(m, x.va)} de ${planCorto(m, x.obj)}${m === 'C' ? ' por mes' : ''}</small></div>`; }).join('')}</div>
@@ -4244,11 +4270,6 @@ function pintarPlan(aviso){
       ${planK().map(([c, n, ops]) => { const v = c === 'crec' ? planCrec(Number(e.K.nivel || 0)) : Number((d.K.puntos || {})[c] || 0); return `<tr><td data-label="Criterio">${n}</td><td data-label="Situación">${c === 'crec' ? `Llega al ${nf.format(e.K.nivel)}% de lo pedido` : `<select data-plan-k="${c}" aria-label="${n}"${S.esAdmin ? '' : ' disabled'}>${ops.concat(ops.some(x => x[0] === 0) ? [] : [[0, 'Ninguno']]).map(x => `<option value="${x[0]}"${x[0] === v ? ' selected' : ''}>${x[1]}</option>`).join('')}</select>`}</td><td class="num" data-label="Puntos">${v} de ${ops[0][0]}</td></tr>`; }).join('')}
       <tr class="total"><td><strong>Total</strong></td><td><strong>${planClase(planPuntos(e))}</strong></td><td class="num"><strong>${planPuntos(e)}</strong></td></tr></tbody></table></div></details>
 
-    <details class="card pl-d" id="plMetodo"><summary>Cómo se calcula y en qué se basa</summary>
-      <p><strong>Tablero que se entiende de un vistazo.</strong> Viene de las 4 Disciplinas de la Ejecución: pocas metas y saber enseguida si se va ganando. Muestra el resultado (ventas) y lo que lo produce (clientes nuevos y presupuestos).</p>
-      <p><strong>Ritmo según la época del año.</strong> Cada mes se compara con el mismo mes de ${PLAN_ANIO - 1}, no con el año dividido por doce. El mes en curso se mide por los días de venta cargados. Verde desde 100%, amarillo desde 85%.</p>
-      <p><strong>Velocidad de venta.</strong> Cuántos clientes se trabajan, cuánto compra cada uno, cuántos presupuestos se cierran y cuánto se tarda. Son las variables del simulador.</p>
-      <p><strong>Administrar y captar por separado.</strong> Los clientes de hoy sostienen la base. Los recuperados, los ampliados y los nuevos ponen el crecimiento, y rinden desde el mes en que entran.</p></details>
     ${S.esAdmin ? `<div class="form pl-g"><button class="btn-primary" data-plan-ac="guardar">Guardar plan</button><span class="muted" id="planEstado">${p.cambios ? 'Hay cambios sin guardar.' : p.guardado ? 'Guardado el ' + fechaHora(p.guardado) : ''}</span></div>` : ''}`;
 }
 // Reparto de Spartan por vendedor en el año: [nombre, vendedor, si es nuevo, litros]
