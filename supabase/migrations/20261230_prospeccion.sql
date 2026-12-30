@@ -141,7 +141,7 @@ begin
   select c.id, f.firma, public.prospeccion_zona(c.localidad, c.nombre), coalesce(public.prospeccion_segmento_nombre(c.rubro), public.prospeccion_segmento_nombre(c.nombre)), public.prospeccion_clave(c.nombre)
   from public.comercial_clientes c cross join lateral (select md5(concat_ws('|', c.nombre, c.localidad, c.rubro)) as firma) f
   where not exists (select 1 from public.prospeccion_deducido d where d.cliente_id = c.id and d.firma = f.firma)
-  on conflict (cliente_id) do update set firma = excluded.firma, zona = excluded.zona, segmento = excluded.segmento, clave = excluded.clave;
+  on conflict (cliente_id) do update set firma = excluded.firma, zona = excluded.zona, segmento = excluded.segmento, clave = excluded.clave, cruzado = false;
   get diagnostics n = row_count;
   return n;
 end $f$;
@@ -154,13 +154,13 @@ language sql stable security definer set search_path to '' as $f$
       sum(x.importe) filter (where x.fecha > h.f - 365) as neto_anio, count(distinct x.fecha) filter (where x.fecha > h.f - 365 and x.importe > 0) as dias
     from public.comercial_ventas_cliente x, (select max(fecha) as f from public.comercial_ventas_cliente) h where x.cliente_id is not null group by 1
   ), mix as materialized (   -- si el nombre no dice nada, lo que compra sí
-    select q.cliente_id, sum(neto) filter (where rubro ilike 'LAVANDERIA INDUSTRIAL%') / nullif(sum(neto), 0) as lav, sum(neto) filter (where rubro ilike '%ALIMENTICIA%') / nullif(sum(neto), 0) as ali
+    select q.cliente_id, sum(neto) filter (where rubro ilike 'LAVANDERIA INDUSTRIAL%') / nullif(sum(neto), 0) as lav
     from (select a.cliente_id, r.rubro, sum(a.neto) as neto from public.comercial_ventas_articulo a join public.comercial_articulos r on r.clave = a.articulo_clave
       where a.cliente_id is not null and a.fecha > (select max(fecha) - 365 from public.comercial_ventas_articulo) group by 1, 2 having sum(a.neto) > 0) q group by 1
   ), lug as materialized (select l.cliente_id, min(l.segmento) as segmento from public.prospeccion_lugares l where l.cliente_id is not null group by 1)
   select c.id, c.nombre, d.zona,
-    coalesce(m.segmento, d.segmento, lug.segmento, case when mix.lav >= .4 then 'lavadero' when mix.ali >= .4 then 'gastro' end),
-    case when m.segmento is not null then 'elegido' when d.segmento is not null then 'nombre' when lug.segmento is not null then 'mapa' when greatest(mix.lav, mix.ali) >= .4 then 'compras' end,
+    coalesce(m.segmento, d.segmento, lug.segmento, case when mix.lav >= .4 then 'lavadero' end),
+    case when m.segmento is not null then 'elegido' when d.segmento is not null then 'nombre' when lug.segmento is not null then 'mapa' when mix.lav >= .4 then 'compras' end,
     c.vendedor_id, coalesce(v.ultima, c.ultima_venta), coalesce(v.neto_anio, 0), coalesce(v.dias, 0)::int, coalesce(v.total, 0), v.primera
   from public.comercial_clientes c left join public.prospeccion_deducido d on d.cliente_id = c.id left join v on v.cliente_id = c.id left join public.prospeccion_clientes m on m.cliente_id = c.id
     left join lug on lug.cliente_id = c.id left join mix on mix.cliente_id = c.id
@@ -206,20 +206,25 @@ select x.zona, x.v, x.d, x.h from (values
 on conflict do nothing;
 
 -- ---------- Lugares: carga y cruce con los clientes ----------
+-- Solo se comparan los lugares nuevos con todos los clientes y los clientes nuevos con todos los lugares
+alter table public.prospeccion_lugares add column if not exists clave text, add column if not exists clave_razon text, add column if not exists cruzado boolean not null default false;
+alter table public.prospeccion_deducido add column if not exists cruzado boolean not null default false;
 create or replace function public.prospeccion_cruzar() returns int language plpgsql security definer set search_path to '' as $f$
 declare n int;
 begin
   perform public.prospeccion_deducir();
-  with l as materialized (select id, zona, public.prospeccion_clave(nombre) as kn, public.prospeccion_clave(razon) as kr from public.prospeccion_lugares where cliente_id is null),
-  c as materialized (select d.cliente_id, d.clave, d.zona from public.prospeccion_deducido d where length(d.clave) >= 5),
+  with l as materialized (select id, zona, cruzado, clave as kn, clave_razon as kr from public.prospeccion_lugares where cliente_id is null),
+  c as materialized (select d.cliente_id, d.clave, d.zona, d.cruzado from public.prospeccion_deducido d where length(d.clave) >= 5),
   x as (
-    select l.id, c.cliente_id, 1 as o from l join c on c.clave = l.kr
-    union all select l.id, c.cliente_id, 2 from l join c on c.clave = l.kn and (c.zona is null or c.zona = l.zona)
-    union all select l.id, c.cliente_id, 3 from l join c on c.zona = l.zona and length(l.kn) >= 10 and l.kn like '% %' and position(' ' || l.kn || ' ' in ' ' || c.clave || ' ') > 0
-    union all select l.id, c.cliente_id, 4 from l join c on c.zona = l.zona and length(c.clave) >= 10 and c.clave like '% %' and position(' ' || c.clave || ' ' in ' ' || l.kn || ' ') > 0
+    select l.id, c.cliente_id, 1 as o from l join c on c.clave = l.kr where not (l.cruzado and c.cruzado)
+    union all select l.id, c.cliente_id, 2 from l join c on c.clave = l.kn and (c.zona is null or c.zona = l.zona) where not (l.cruzado and c.cruzado)
+    union all select l.id, c.cliente_id, 3 from l join c on c.zona = l.zona and length(l.kn) >= 10 and l.kn like '% %' and position(' ' || l.kn || ' ' in ' ' || c.clave || ' ') > 0 where not (l.cruzado and c.cruzado)
+    union all select l.id, c.cliente_id, 4 from l join c on c.zona = l.zona and length(c.clave) >= 10 and c.clave like '% %' and position(' ' || c.clave || ' ' in ' ' || l.kn || ' ') > 0 where not (l.cruzado and c.cruzado)
   ), b as (select distinct on (id) id, cliente_id from x order by id, o, cliente_id)
   update public.prospeccion_lugares p set cliente_id = b.cliente_id from b where p.id = b.id;
   get diagnostics n = row_count;
+  update public.prospeccion_lugares set cruzado = true where not cruzado;
+  update public.prospeccion_deducido set cruzado = true where not cruzado;
   return n;
 end $f$;
 revoke all on function public.prospeccion_cruzar() from public, anon, authenticated;
@@ -228,15 +233,16 @@ revoke all on function public.prospeccion_cruzar() from public, anon, authentica
 create or replace function public.prospeccion_cargar(p_filas jsonb) returns jsonb language plpgsql security definer set search_path to '' as $f$
 declare n int;
 begin
-  insert into public.prospeccion_lugares as p (id, nombre, tipo, segmento, zona, lat, lng, telefono, direccion, web, razon, estatal, cadena)
+  insert into public.prospeccion_lugares as p (id, nombre, tipo, segmento, zona, lat, lng, telefono, direccion, web, razon, estatal, cadena, clave, clave_razon)
   select distinct on (r.id) r.id, r.nombre, r.tipo, r.seg, r.zona, r.lat, r.lng, r.tel, r.dir, r.web, r.razon, public.prospeccion_es_estatal(r.tipo, r.nombre, r.razon) or r.seg = 'publico' and r.tipo !~ 'townhall',
-    public.prospeccion_llano(r.nombre || ' ' || coalesce(r.razon, '')) ~ '(la anonima|carrefour|changomas|walmart|jumbo|disco|mcdonald|burger king|mostaza|ypf|shell|axion|puma|farmacity|starbucks|subway|grido|banco )'
+    public.prospeccion_llano(r.nombre || ' ' || coalesce(r.razon, '')) ~ '(la anonima|carrefour|changomas|walmart|jumbo|disco|mcdonald|burger king|mostaza|ypf|shell|axion|puma|farmacity|starbucks|subway|grido|banco )', public.prospeccion_clave(r.nombre), public.prospeccion_clave(r.razon)
   from (select left(f->>0, 40) as id, left(f->>1, 160) as nombre, left(f->>2, 200) as tipo, (f->>3)::float8 as lat, (f->>4)::float8 as lng, nullif(left(f->>5, 60), '') as tel, nullif(left(f->>6, 160), '') as dir,
       nullif(left(f->>7, 200), '') as web, nullif(left(f->>8, 160), '') as razon, public.prospeccion_segmento_tipo(f->>2, f->>1) as seg, public.prospeccion_zona_punto((f->>3)::float8, (f->>4)::float8) as zona
     from jsonb_array_elements(p_filas) f where length(btrim(coalesce(f->>1, ''))) >= 3) r
   where r.seg is not null and r.zona is not null
   on conflict (id) do update set nombre = excluded.nombre, tipo = excluded.tipo, segmento = excluded.segmento, zona = excluded.zona, lat = excluded.lat, lng = excluded.lng, telefono = coalesce(excluded.telefono, p.telefono),
-    direccion = coalesce(excluded.direccion, p.direccion), web = coalesce(excluded.web, p.web), razon = excluded.razon, estatal = excluded.estatal, cadena = excluded.cadena, visto_en = now();
+    direccion = coalesce(excluded.direccion, p.direccion), web = coalesce(excluded.web, p.web), razon = excluded.razon, estatal = excluded.estatal, cadena = excluded.cadena, visto_en = now(),
+    clave = excluded.clave, clave_razon = excluded.clave_razon, cruzado = p.cruzado and p.clave is not distinct from excluded.clave and p.clave_razon is not distinct from excluded.clave_razon;
   get diagnostics n = row_count;
   return jsonb_build_object('lugares', n);
 end $f$;
@@ -268,7 +274,7 @@ begin
   drop table if exists pg_temp.psel; drop table if exists pg_temp.pcli;
   create temp table psel on commit drop as
     with rec as (select segmento, (count(*) filter (where dias >= 2) + 2)::numeric / (count(*) + 4) as vuelve, count(*) as n from public.prospeccion_base() where segmento is not null and neto_anio > 0 group by 1)
-    select l.id, l.zona, l.segmento, l.lng, l.nombre, case when k.id is not null and not public.comercial_en_pileta(k) then k.vendedor_id end as de,
+    select l.id, l.zona, l.segmento, l.lng, l.nombre, md5(l.id || p_semana::text) as des, case when k.id is not null and not public.comercial_en_pileta(k) then k.vendedor_id end as de,
       coalesce(c.valor, 0) * coalesce(rec.vuelve, .5) * case when l.telefono is not null then 1.3 else 1 end * case when k.id is not null then 1.2 else 1 end * (1 + least(c.faltan, 20) / 20.0)
         * case when l.tipo ~ '(hospital|hotel|supermarket|laundry|university|industrial:|works|wholesale|mall)' then 1.25 when l.tipo ~ '(guest_house|chalet|dentist|doctors)' then .6 else 1 end as pts,
       case when c.faltan > 0 then format('%s en %s: %s de los %s registrados nos %s. Hay lugar para sumar %s.', s.nombre, z.nombre, case when c.clientes = 0 then 'ninguno' else c.clientes::text end, c.mercado, case when c.clientes > 1 then 'compran' else 'compra' end, c.faltan)
@@ -277,13 +283,14 @@ begin
     from public.prospeccion_libres() l join public.prospeccion_celdas() c on c.zona = l.zona and c.segmento = l.segmento join public.prospeccion_zonas z on z.id = l.zona join public.prospeccion_segmentos s on s.id = l.segmento
       left join rec on rec.segmento = l.segmento left join public.comercial_clientes k on k.id = l.cliente_id
     where not exists (select 1 from public.prospeccion_semana p where p.lugar_id = l.id and p.semana > p_semana - 56);
+  create index on pg_temp.psel (pts desc, des); analyze pg_temp.psel;
   for i in 1..v_nuevos loop      -- por vueltas, para que los que comparten zona se repartan parejo
     for r in select id from public.comercial_vendedores where activo and es_vendedor order by (id + i) % 7, id loop
       select p.id, p.motivo, p.pts into v_id, v_mot, v_pts from pg_temp.psel p join public.prospeccion_zona_vendedor zv on zv.zona = p.zona and zv.vendedor_id = r.id
         where (p.de is null or p.de = r.id or not exists (select 1 from public.comercial_vendedores w where w.id = p.de and w.activo and w.es_vendedor)) and (zv.lng_desde is null or p.lng >= zv.lng_desde) and (zv.lng_hasta is null or p.lng < zv.lng_hasta)
           and (select count(*) from public.prospeccion_semana q join public.prospeccion_lugares l on l.id = q.lugar_id where q.semana = p_semana and q.vendedor_id = r.id and l.segmento = p.segmento) < 2
           and not exists (select 1 from public.prospeccion_semana q join public.prospeccion_lugares l on l.id = q.lugar_id where q.semana = p_semana and q.vendedor_id = r.id and lower(l.nombre) = lower(p.nombre))
-        order by p.pts desc, md5(p.id || p_semana::text) limit 1;
+        order by p.pts desc, p.des limit 1;
       if v_id is not null then
         insert into public.prospeccion_semana (semana, vendedor_id, orden, lugar_id, motivo, puntaje) values (p_semana, r.id, i, v_id, v_mot, round(v_pts));
         delete from pg_temp.psel where id = v_id; v_total := v_total + 1;
