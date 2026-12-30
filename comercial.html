@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Seguimiento Comercial · Segulimp Hub · v3.14 (2026-12-29) -->
+<!-- Seguimiento Comercial · Segulimp Hub · v3.15 (2026-12-30) -->
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -453,8 +453,22 @@
   .pl-m{display:flex; justify-content:space-between; gap:8px; font-size:14px;}
   .pl-b{height:7px; border-radius:4px; background:var(--paper-2); overflow:hidden; margin-top:4px;} .pl-b i{display:block; height:100%; background:var(--mid);} .pl-b i.ok{background:var(--good);}
   .barra input[type=date]{max-width:150px;} #planLista{max-width:100%;}
-  .pl-per{display:flex; border:1px solid var(--line); border-radius:9px; overflow:hidden;} .pl-per button{border:0; background:none; font:inherit; font-size:13.5px; font-weight:600; color:var(--ink-soft); padding:8px 13px; cursor:pointer;}
-  .pl-per button[aria-pressed=true]{background:var(--brand); color:#fff;} .pl-si{color:var(--good);} .pl-no{color:#A35F00;}
+  .pl-h{font-family:'Barlow Condensed',sans-serif; font-size:22px; color:var(--brand-dark); margin:28px 0 4px;}
+  .pl-l{display:inline-flex; align-items:center; gap:5px; border-radius:20px; padding:2px 9px; font-size:12.5px; font-weight:600; white-space:nowrap;} .pl-l i{font-style:normal; font-size:10px;}
+  .pl-l.v{background:var(--good-bg); color:#256B40;} .pl-l.a{background:var(--mid-bg); color:#8A5400;} .pl-l.r{background:var(--bad-bg); color:var(--bad);} .pl-l.g{background:var(--low-bg); color:var(--ink-soft);}
+  .pl-tab{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px;}
+  .pl-x{background:var(--card); border:1px solid var(--line); border-top:6px solid var(--low); border-radius:12px; padding:10px 11px;} .pl-x.v{border-top-color:var(--good);} .pl-x.a{border-top-color:var(--mid);} .pl-x.r{border-top-color:var(--bad);}
+  .pl-xt{font-size:13px; font-weight:600;} .pl-xv{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2px 4px; margin:4px 0;} .pl-xv strong{font-size:26px; line-height:1.15;} .pl-xv .pl-l{padding:2px 7px; font-size:11.5px;} .pl-v{min-width:860px;} .pl-x small{display:block; margin-top:6px; font-size:12px; color:var(--ink-soft);}
+  .pl-x.v .pl-b i{background:var(--good);} .pl-x.r .pl-b i{background:var(--bad);} .pl-ref{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0;}
+  .pl-p{display:grid; grid-template-columns:96px 1fr; gap:8px; align-items:start; font-size:13.5px; margin:0 0 9px;} .pl-p .pl-l{justify-self:start;}
+  .pl-g12{border-collapse:separate; border-spacing:3px; min-width:1060px;} .pl-g12 th{font-size:12.5px; text-align:left; padding:4px 6px; background:none;} .pl-g12 td{padding:6px 4px; border:2px solid transparent; border-radius:7px; text-align:center; font-size:12.5px; white-space:nowrap;}
+  .pl-g12 td b{display:block;} .pl-g12 td small{font-size:11px;} .pl-g12 td i{font-style:normal; font-size:9px;} .pl-g12 td.v{background:#CFE9D8; color:#1D5533;} .pl-g12 td.a{background:#F8E2B4; color:#6E4300;} .pl-g12 td.r{background:#F4C9C5; color:#82231D;} .pl-g12 td.g{background:var(--low-bg);} .pl-g12 td.on{border-color:var(--brand-dark);}
+  .pl-g12 button{font:inherit; font-weight:600; width:100%; border:1px solid var(--line); border-radius:7px; background:var(--card); color:var(--brand-dark); padding:6px 4px; cursor:pointer;} .pl-g12 button[aria-pressed=true]{background:var(--brand); color:#fff;}
+  .pl-2{display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:14px; margin-top:16px;} .pl-2 section{overflow-x:auto;} .pl-2 h3{font-family:'Barlow Condensed',sans-serif; font-size:19px; margin:0 0 8px; color:var(--brand-dark);} .pl-2 table{width:100%;} .pl-2 th{font-size:12px;} .pl-2 td,.pl-2 th{padding:7px 5px;}
+  .pl-cl{list-style:none; margin:0; padding:0;} .pl-cl li{display:grid; grid-template-columns:74px 1fr; gap:10px; padding:7px 0; border-top:1px solid var(--line);} .pl-cl li:first-child{border-top:0;} .pl-cl b{font-size:20px; color:var(--brand-dark); line-height:1.15;} .pl-cl small{display:block; color:var(--ink-soft); font-size:12.5px;}
+  .pl-sim{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:22px;} .pl-sim>div{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px 20px;} .pl-sim aside table{width:100%; margin:10px 0;}
+  .pl-s{display:grid; grid-template-columns:1fr auto; gap:2px 8px; font-size:13.5px; align-content:start;} .pl-s input,.pl-s small{grid-column:1/-1;} .pl-s input{width:100%; accent-color:var(--brand);}
+  @media(max-width:800px){.pl-sim{grid-template-columns:1fr;} .pl-2{grid-template-columns:1fr;}}
   .pl-t td{vertical-align:top;} .pl-d{margin-top:16px;} .pl-d summary{cursor:pointer; font-weight:700; color:var(--brand-dark);}
   .pl-g{position:sticky; bottom:0; background:var(--paper); padding:12px 0;}
 </style>
@@ -513,7 +527,7 @@ const S = {
   op: { filas: null, error: null, cargando: null, vendedor: '', tipo: '', q: '', mostrar: 30, vista: 'rfm', celda: null, rfm: null, rfmErr: null, esp: new Map(), espFiltro: 'todos', espQ: '', espMostrar: 40, espTodos: false },
   pr: { filas: null, embudo: null, error: null, filtro: 'abiertos', vendedor: '', q: '', abierto: null },
   qc: new Map(),
-  planAnual: { datos: null, base: null, error: null, cargando: false, cambios: false, guardado: null, i: 0, lista: 'todos', per: 'sem', espera: null },
+  planAnual: { datos: null, base: null, error: null, cargando: false, cambios: false, guardado: null, i: 0, lista: 'todos', mes: null, meses: null, tabla: null, espera: null },
   fb: { filas: null, error: null, tipo: null, borrador: '', desde: null, filtro: 'abiertos', orden: 'votos', editar: null },
   cfg: {}
 };
@@ -3906,7 +3920,11 @@ const PLAN_PAL = { S: ['dejaron', 'bajaron', 'sumar'], U: ['dejaron', 'bajaron',
 const PLAN_FILAS = [['Recuperar clientes que dejaron la marca', 'dejaron', 'dejaron'], ['Volver a su nivel a los que bajaron', 'bajaron', 'bajaron'],
   ['Sumar la marca a clientes que no la llevan', 'sumar', 'papel'], ['Cambiar otras marcas por la nuestra', null, 'reemplazo']];
 const PLAN_HACER = { dejaron: 'recuperar', bajaron: 'volver a su nivel', sumar: 'sumar', papel: 'sumar', reemplazo: 'cambiar otras marcas' };
-const PLAN_PER = [['sem', 'Semana', 52, 'por semana'], ['mes', 'Mes', 12, 'por mes'], ['bim', 'Bimestre', 6, 'por bimestre'], ['anio', 'Año', 1, 'por año']];
+// Lo que se mira en el tablero: [clave, nombre, si se suma en el año o se promedia]
+const PLAN_VER = [['T', 'Venta total', 1], ['S', 'Spartan', 1], ['U', 'Unilever', 1], ['K', 'Kimberly', 1], ['C', 'Clientes que compran', 0], ['A', 'Clientes nuevos', 1], ['P', 'Presupuestos', 1]];
+const PLAN_LUZ = { v: ['Llega', '●'], a: ['Cerca', '▲'], r: ['No llega', '■'], g: ['Sin datos', '–'] };
+// Punto de partida de cada escenario: [% de clientes que dejaron la marca, que bajaron, a sumar, a cambiar de marca, vendedores nuevos, meses para captar]
+const PLAN_INICIO = [[20, 50, 20, 40, 0, 6], [20, 40, 20, 30, 2, 6], [10, 30, 10, 20, 2, 4]];
 const PLAN_BIM = [['Feb-Mar', .94, .5], ['Abr-May', .97, .75], ['Jun-Jul', 1, 1], ['Ago-Sep', 1.03, 1.25], ['Oct-Nov', 1.06, 1.5]];   // peso de cada bimestre: equipo actual y vendedor nuevo
 // Los criterios de puntaje de Kimberly y las categorías vienen del plan guardado: [clave, nombre, [[puntos, situación, porcentaje mínimo]]]
 function planK(){ return S.planAnual.datos.K.tabla || []; }
@@ -3929,31 +3947,18 @@ async function cargarPlan(hasta){
       p.guardado = data ? data.actualizado_en : null;
     }
     if(hasta) p.datos.hasta = hasta;
-    const { data, error } = await sb.rpc('comercial_plan_base', { p_hasta: p.datos.hasta });
-    if(error) throw error;
-    p.base = data;
+    const [base, meses] = await Promise.all([sb.rpc('comercial_plan_base', { p_hasta: p.datos.hasta }), p.meses ? { data: p.meses } : sb.rpc('comercial_plan_meses', { p_anio: PLAN_ANIO })]);
+    if(base.error || meses.error) throw base.error || meses.error;
+    if(!base.data || !meses.data) throw new Error('la base no devolvió datos.');
+    p.meses = meses.data; planPreparar(p.datos); p.base = base.data;
   } catch(e){ p.error = e.message || String(e); }
   p.cargando = false;
 }
-function planBaseVol(m){ const x = ((S.planAnual.base || {}).marcas || []).find(z => z.m === m); return x ? Number(m === 'K' ? x.neto : x.vol) : 0; }
 function planPal(m, t, vend){ return (S.planAnual.base.palancas || []).filter(x => x.m === m && x.t === t && (vend === undefined || planFila(x.vendedor_id) === vend)); }
 function planSuma(l, k){ return l.reduce((s, x) => s + Number(x[k] || 0), 0); }
 // Los que no son vendedores (y los clientes sin vendedor) van juntos en "Otros"
 function planFila(id){ const v = S.vendedores.find(x => x.id === id); return v && esVend(v) ? id : 0; }
 function planVendedores(){ return S.vendedores.filter(esVend).map(v => [v.id, v.nombre.trim()]).sort((a, b) => a[1].localeCompare(b[1])).concat([[0, 'Otros y clientes sin vendedor']]); }
-function planDeVendedor(e, m, id){
-  const base = planSuma((S.planAnual.base.vendedores || []).filter(x => x.m === m && planFila(x.vendedor_id) === id), m === 'K' ? 'neto' : 'vol');
-  if(m === 'K') return { base, total: base * (1 + Number(S.planAnual.datos.K.crec || 0) / 100 * Number(e.K.nivel || 0) / 100) };
-  let mas = Number((e[m].aj || {})[id] || 0);
-  for(const t of PLAN_PAL[m]) mas += planSuma(planPal(m, t, id), 'vol') * Number(e[m][t] || 0) / 100;
-  return { base, total: base + mas };
-}
-function planTotal(e, m){
-  let t = planVendedores().reduce((s, [id]) => s + planDeVendedor(e, m, id).total, 0);
-  if(m !== 'K') t += Number(e.nuevos || 0) * Number(e[m].porNuevo || 0);
-  if(m === 'U') t += Number(e.U.subs || 0) * Number(e.U.porSub || 0) + Number(e.U.grandes || 0);
-  return t;
-}
 function planPuntos(e){
   const p = S.planAnual.datos.K.puntos || {}, n = Number(e.K.nivel || 0);
   return planK().reduce((s, [k]) => s + (k === 'crec' ? planCrec(n) : Number(p[k] || 0)), 0);
@@ -3968,55 +3973,157 @@ function planFormulaSpartan(id){
 }
 function planFormulaTotal(){ return planVendedores().reduce((s, [id]) => s + planFormulaSpartan(id).reduce((a, b) => a + b, 0) * 1.1, 0); }
 function planBimestres(anual, nuevo){ return PLAN_BIM.map(b => anual * 10 / 12 * b[nuevo ? 2 : 1] / 5); }
-// ---- Pulso: todo junto en pesos de hoy, por año. Spartan y Unilever se miden en volumen y se pasan a pesos con su precio
-function planIdx(m){ return Number((S.planAnual.base.precios || {})[m] || 1); }
-function planPrecio(m){ const x = (S.planAnual.base.marcas || []).find(z => z.m === m); return m === 'K' ? planIdx('K') : x && Number(x.vol) ? Number(x.neto) / Number(x.vol) * planIdx(m) : 0; }
-function planDias(){ const h = S.planAnual.base.hasta; return Math.max(1, habilesEntre(sumarDias(h, -364), h)); }
-function planUltimas(m, id){   // ritmo de las últimas semanas llevado a un año; volumen o pesos según la marca
-  const u = S.planAnual.base.ultimas || {}, l = (u.filas || []).filter(x => x.m === m && (id === undefined || planFila(x.vendedor_id) === id)), f = Number(u.dias) ? planDias() / Number(u.dias) : 0;
-  return { vol: planSuma(l, m === 'S' || m === 'U' ? 'vol' : 'neto') * f, plata: planSuma(l, 'neto') * f };
+// ---- Mes a mes. La referencia es lo que se vendió cada mes del año anterior, a precios de fin de ese año
+function planMes(k, anio){ return (anio || PLAN_ANIO) + '-' + String(k + 1).padStart(2, '0'); }
+function planPreparar(d){   // los planes guardados antes del tablero no traían estos datos
+  const g = (S.planAnual.meses.grandes || [])[0] || 0;
+  d.esc.forEach((e, n) => {
+    if(e.captar) return;
+    const [de, ba, su, re, nu, me] = PLAN_INICIO[n] || PLAN_INICIO[0];
+    Object.assign(e.S, { dejaron: de, bajaron: ba, sumar: su }); Object.assign(e.U, { dejaron: de, bajaron: ba, reemplazo: re, papel: 50 });
+    e.nuevos = nu; e.captar = me; e.conv = 30; e.cuentas = null; e.tam = Math.round(Number(g) / 1000) * 1000 || 15000;
+  });
 }
-function planPulso(e, id){
-  const o = { plata: 0, ritmo: 0, hoy: 0, cierres: 0 };
-  for(const m of ['S', 'U', 'K']){
-    const d = planDeVendedor(e, m, id), u = planUltimas(m, id);
-    const base = planSuma((S.planAnual.base.vendedores || []).filter(x => x.m === m && planFila(x.vendedor_id) === id), 'neto') * planIdx(m);
-    o[m] = { meta: d.total * (m === 'K' ? planIdx('K') : 1), ritmo: u.vol };
-    o.hoy += base; o.plata += base + (d.total - d.base) * planPrecio(m); o.ritmo += u.plata;
-    for(const t of PLAN_PAL[m] || []) o.cierres += planSuma(planPal(m, t, id), 'clientes') * Number(e[m][t] || 0) / 100;
+function planIds(){ return planVendedores().map(x => x[0]); }
+// Índice de los datos: por mes, medida y vendedor
+function planTabla(){
+  const p = S.planAnual;
+  if(p.tabla && p.tabla.de === p.meses) return p.tabla;
+  const M = p.meses, t = { de: M, v: {}, d: {}, ix: {}, memo: {} }, sumar = (mes, m, id, x) => { const k = mes + m + planFila(id); t.v[k] = (t.v[k] || 0) + Number(x || 0); };
+  for(const x of M.dias || []) t.d[x.mes] = x;
+  for(const x of M.precios || []) t.ix[x.mes + x.m] = Number(x.idx);
+  const ix = (mes, m) => t.ix[mes + m] || 1;
+  for(const x of M.meses || []){ sumar(x.mes, 'T', x.vendedor_id, x.neto * ix(x.mes, 'T')); sumar(x.mes, 'C', x.vendedor_id, x.clientes); sumar(x.mes, 'A', x.vendedor_id, x.altas); }
+  for(const x of M.marcas || []) sumar(x.mes, x.m, x.vendedor_id, x.m === 'K' ? x.neto * ix(x.mes, 'K') : x.vol);
+  for(const x of M.gestion || []) sumar(x.mes, 'P', x.vendedor_id, x.presupuestos);
+  t.ultimo = Object.keys(t.d).sort().pop() || '';
+  return p.tabla = t;
+}
+function planEsMarca(m){ return m === 'S' || m === 'U' || m === 'K'; }
+// Lo cargado de un mes. Si a una marca le faltan días con detalle por artículo, se completa con los días que sí lo tienen; con menos de la mitad, no se sabe
+function planCrudo(mes, m, id){
+  const t = planTabla(), d = t.d[mes]; if(!d && m !== 'P') return null;
+  const x = t.v[mes + m + id];
+  if(m === 'P') return x == null ? 0 : x;
+  if(!planEsMarca(m)) return x || 0;
+  return d.detalle < d.dias / 2 ? null : (x || 0) / d.detalle * d.dias;
+}
+function planFaltan(mes){   // días hábiles del mes que todavía no se cargaron
+  const t = planTabla(), d = t.d[mes]; if(!d) return 0;
+  const [a, m] = mes.split('-').map(Number), fin = mes + '-' + String(new Date(a, m, 0).getDate()).padStart(2, '0');
+  const n = habilesEntre(sumarDias(d.hasta, 1), fin); return mes === t.ultimo || n > 2 ? n : 0;
+}
+function planRef(m, k, id){
+  const t = planTabla(), c = 'r' + m + k + '_' + id; if(c in t.memo) return t.memo[c];
+  if(id === 'todos') return t.memo[c] = planIds().reduce((s, x) => s + planRef(m, k, x), 0);
+  const meses = [...Array(12).keys()].map(x => planMes(x, PLAN_ANIO - 1)), mes = meses[k], llenos = meses.filter(x => t.d[x] && !planFaltan(x) && planCrudo(x, m, id) != null);
+  const suma = llenos.reduce((s, x) => s + planCrudo(x, m, id), 0), dias = llenos.reduce((s, x) => s + t.d[x].dias, 0) || 1, v = planCrudo(mes, m, id), n = t.d[mes] ? t.d[mes].dias : 0;
+  const falta = planFaltan(mes);
+  let r = v == null ? suma / dias * (n || 20) : m === 'C' ? (falta ? Math.max(v, suma / (llenos.length || 1)) : v) : v + suma / dias * falta;
+  return t.memo[c] = Math.max(0, r);
+}
+function planRefAnio(m, id){ let s = 0; for(let k = 0; k < 12; k++) s += planRef(m, k, id); return s; }
+function planEstimado(m, k){ const mes = planMes(k, PLAN_ANIO - 1), d = planTabla().d[mes]; return !d || planFaltan(mes) > 0 || (planEsMarca(m) && d.detalle < d.dias / 2); }
+// Los clientes se captan parejo hasta el mes elegido y rinden desde que entran: por eso el objetivo crece de a poco
+function planPeso(m, k, e){
+  const X = Math.min(12, Math.max(1, Number(e.captar || 6))), c = j => Math.min(j, X) / X;
+  return planRef(m, k, 'todos') / (planRefAnio(m, 'todos') || 1) * (c(k) + c(k + 1)) / 2;
+}
+function planRinde(m, e){ let s = 0; for(let k = 0; k < 12; k++) s += planPeso(m, k, e); return s || 1; }
+function planClientes(e, tipos, id){   // cuántos clientes hay que trabajar en el año, por vía
+  let s = 0; for(const m of ['S', 'U']) for(const t of tipos) if(PLAN_PAL[m].includes(t)) s += planSuma(planPal(m, t, id === 'todos' ? undefined : id), 'clientes') * Number(e[m][t] || 0) / 100;
+  return s;
+}
+// Qué pone cada uno para llegar a la meta: todo en litros, kilos o pesos por año
+function planArmar(e){
+  const p = S.planAnual, d = p.datos, o = { S: { id: {} }, U: { id: {} }, K: { id: {} }, T: { id: {} } }, ids = planIds(), otras = {};
+  for(const m of ['S', 'U']){
+    const x = o[m], F = x.F = planRinde(m, e); x.ref = planRefAnio(m, 'todos'); x.meta = Math.max(Number(d[m].meta || 0), x.ref); x.equipo = 0;
+    for(const id of ids){
+      let v = Number((e[m].aj || {})[id] || 0);
+      for(const t of PLAN_PAL[m]) v += planSuma(planPal(m, t, id), 'vol') * Number(e[m][t] || 0) / 100 * F;
+      x.id[id] = v; x.equipo += v;
+    }
+    x.nuevos = Number(e.nuevos || 0) * Number(e[m].porNuevo || 0);
+    x.falta = Math.max(0, x.meta - x.ref - x.equipo - x.nuevos);
   }
-  const resto = planSuma((S.planAnual.base.resto || []).filter(x => planFila(x.vendedor_id) === id), 'neto') * planIdx('O');
-  o.resto = resto - planSuma(planPal('U', 'reemplazo', id), 'neto_otras') * Number(e.U.reemplazo || 0) / 100 * planIdx('O');
-  o.hoy += resto; o.plata += o.resto; o.ritmo += planUltimas('O', id).plata;
-  const g = (S.planAnual.base.gestion || []).filter(x => id && x.vendedor_id === id);
-  o.gestion = { meta: id ? ACTIVIDADES.reduce((a, [k]) => a + Number(metaAct(id, k) || 0), 0) : 0, hechas: planSuma(g, 'hechas') / 4 };
+  const u = o.U, rinde = Number(e.tam || 0) * u.F;
+  u.hacen = u.falta > 0 && rinde ? Math.ceil(u.falta / rinde - 1e-6) : 0; u.cuentas = e.cuentas == null ? u.hacen : Number(e.cuentas);
+  for(const m of ['S', 'U']){
+    const x = o[m]; x.plan = x.ref + x.equipo + x.nuevos + (m === 'U' ? u.cuentas * rinde : 0);
+    x.pedido = x.meta - x.ref; const q = x.q = x.equipo > 0 ? Math.min(1, x.pedido / (x.equipo + x.nuevos)) : 0;
+    for(const id of ids) x.id[id] *= q;
+    x.sinAsignar = Math.max(0, x.pedido - ids.reduce((s, id) => s + x.id[id], 0));
+  }
+  const kk = o.K; kk.ref = planRefAnio('K', 'todos'); kk.pedido = 0; kk.sinAsignar = 0;
+  for(const id of ids){ kk.id[id] = planRefAnio('K', id) * Number(d.K.crec || 0) / 100 * Number(e.K.nivel || 0) / 100; kk.pedido += kk.id[id]; }
+  kk.meta = kk.plan = kk.ref + kk.pedido;
+  const T = o.T; T.ref = planRefAnio('T', 'todos'); T.pedido = 0;
+  for(const id of ids){
+    otras[id] = planSuma(planPal('U', 'reemplazo', id), 'neto_otras') * planIdx('O') * Number(e.U.reemplazo || 0) / 100 * u.F * u.q;
+    T.id[id] = o.S.id[id] * planPrecio('S') + u.id[id] * planPrecio('U') + kk.id[id] - otras[id]; T.pedido += T.id[id];
+  }
+  T.sinAsignar = o.S.sinAsignar * planPrecio('S') + u.sinAsignar * planPrecio('U'); T.pedido += T.sinAsignar; T.meta = T.ref + T.pedido;
+  T.plan = T.meta - Math.max(0, u.meta - u.plan) * planPrecio('U') - Math.max(0, o.S.meta - o.S.plan) * planPrecio('S');
+  const vend = ids.filter(id => id).length || 1, altas = planRefAnio('A', 'todos');
+  o.altasNuevos = Number(e.nuevos || 0) * altas / vend / 12;   // un vendedor nuevo capta al ritmo promedio del equipo
   return o;
 }
-function planPulsoNuevo(e){
-  const S1 = Number(e.S.porNuevo || 0), U1 = Number(e.U.porNuevo || 0), ms = planVendedores().filter(([id]) => id).map(([id]) => ACTIVIDADES.reduce((a, [k]) => a + Number(metaAct(id, k) || 0), 0));
-  return { S: { meta: S1, ritmo: 0 }, U: { meta: U1, ritmo: 0 }, K: { meta: 0, ritmo: 0 }, resto: 0, hoy: 0, ritmo: 0, cierres: 0, plata: S1 * planPrecio('S') + U1 * planPrecio('U'), gestion: { meta: ms.length ? Math.round(ms.reduce((a, b) => a + b, 0) / ms.length) : 0, hechas: 0 } };
+function planObjetivo(o, e, m, k, id){
+  const X = Math.max(1, Number(e.captar || 6)), todos = id === 'todos', ref = planRef(m, k, id), hecho = Math.min(k + 1, X) / X;
+  if(o[m]) return ref + (todos ? o[m].pedido : o[m].id[id] || 0) * planPeso(m, k, e) / planRinde(m, e);
+  if(m === 'A') return ref + (todos ? o.altasNuevos + (k < X ? o.U.cuentas / X : 0) : 0);
+  if(m === 'C') return ref + (todos ? o.U.cuentas * hecho + o.altasNuevos * (k + 1) * planRefAnio('C', 'todos') / 12 / (planCartera('todos') || 1) : 0);
+  // presupuestos: los que hacen falta para cerrar todo lo que hay que captar, recuperar o ampliar ese mes
+  const cerrar = planObjetivo(o, e, 'A', k, id) + (k < X ? planClientes(e, ['dejaron', 'bajaron', 'sumar', 'papel', 'reemplazo'], id) / X : 0);
+  return cerrar / (Math.max(1, Number(e.conv || 30)) / 100);
 }
-function planPulsoCuentas(e){
-  const k = Number(e.U.subs || 0) * Number(e.U.porSub || 0) + Number(e.U.grandes || 0);
-  return { S: { meta: 0, ritmo: 0 }, U: { meta: k, ritmo: 0 }, K: { meta: 0, ritmo: 0 }, resto: 0, hoy: 0, ritmo: 0, cierres: Number(e.U.subs || 0), plata: k * planPrecio('U'), gestion: { meta: 0, hechas: 0 } };
+function planCartera(id){ return planSuma((S.planAnual.meses.cartera || []).filter(x => id === 'todos' || planFila(x.vendedor_id) === id), 'clientes'); }
+function planReal(m, k, id){
+  const mes = planMes(k); if(!planTabla().d[mes]) return null;
+  if(id !== 'todos') return planCrudo(mes, m, id);
+  const l = planIds().map(x => planCrudo(mes, m, x)); return l.every(x => x == null) ? null : l.reduce((s, x) => s + (x || 0), 0);
 }
-function planFilasPulso(e){
-  const f = planVendedores().map(([id, n]) => ({ id, n, p: planPulso(e, id) }));
-  for(let k = 1; k <= Math.min(10, Number(e.nuevos || 0)); k++) f.push({ n: 'Vendedor nuevo ' + k, nuevo: true, p: planPulsoNuevo(e) });
-  if(Number(e.U.subs || 0) || Number(e.U.grandes || 0)) f.push({ n: 'Subdistribuidores y cuentas grandes', cuenta: true, p: planPulsoCuentas(e) });
-  return f;
+function planAvanzado(k){   // qué parte del mes ya está cargada
+  const mes = planMes(k), d = planTabla().d[mes]; if(!d) return 0;
+  const f = planFaltan(mes); return f ? d.dias / (d.dias + f) : 1;
 }
-function planJuntar(l){
-  const t = { S: { meta: 0, ritmo: 0 }, U: { meta: 0, ritmo: 0 }, K: { meta: 0, ritmo: 0 }, resto: 0, hoy: 0, ritmo: 0, cierres: 0, plata: 0, gestion: { meta: 0, hechas: 0 } };
-  for(const { p } of l){ for(const m of ['S', 'U', 'K']){ t[m].meta += p[m].meta; t[m].ritmo += p[m].ritmo; } for(const k of ['resto', 'hoy', 'ritmo', 'cierres', 'plata']) t[k] += p[k]; t.gestion.meta += p.gestion.meta; t.gestion.hechas += p.gestion.hechas; }
-  return t;
+// A dónde va: lo real más lo que falta, si el resto del año repite el anterior al ritmo que se trae
+function planRitmo(m, id){
+  if(m === 'P') return planSuma((S.planAnual.meses.reciente || []).filter(x => id === 'todos' || planFila(x.vendedor_id) === id), 'presupuestos') / 4 * 52 / 12;
+  let real = 0, ref = 0;
+  for(let k = 0; k < 12; k++){ const v = planReal(m, k, id), a = planAvanzado(k); if(v != null && a){ real += v; ref += planRef(m, k, id) * (m === 'C' ? 1 : a); } }
+  return ref > 0 ? real / ref : 1;
 }
+function planCelda(o, e, m, k, id){
+  const obj = planObjetivo(o, e, m, k, id), real = planReal(m, k, id), a = planAvanzado(k), ritmo = planRitmo(m, id);
+  const va = real != null ? (a < 1 ? (m === 'C' ? Math.max(real, planRef(m, k, id) * ritmo) : real / a) : real) : m === 'P' ? ritmo : planRef(m, k, id) * ritmo;
+  return { obj, real, va, q: planPct(va, obj), cerrado: real != null && a >= 1, encurso: real != null && a < 1 };
+}
+function planAnio(o, e, m, id){
+  const c = [...Array(12).keys()].map(k => planCelda(o, e, m, k, id)), div = m === 'C' ? 12 : 1;
+  const obj = c.reduce((s, x) => s + x.obj, 0) / div, va = c.reduce((s, x) => s + x.va, 0) / div;
+  return { obj, va, q: planPct(va, obj), real: c.some(x => x.real != null) ? c.reduce((s, x) => s + (x.real || 0), 0) : null };
+}
+function planLuz(q){ return q == null ? 'g' : q >= 100 ? 'v' : q >= 85 ? 'a' : 'r'; }
+function planChapa(l, txt){ return `<span class="pl-l ${l}"><i aria-hidden="true">${PLAN_LUZ[l][1]}</i>${txt || PLAN_LUZ[l][0]}</span>`; }
+function planCorto(m, v){ return (m === 'T' || m === 'K') && Math.abs(v) >= 1e9 ? '$' + nf.format(Math.round(v / 1e6)) + ' M' : m === 'T' || m === 'K' ? plata(v) : m === 'S' || m === 'U' ? planV(m, v) : nf.format(Math.round(v)); }
 function planPct(a, b){ return b > 0 ? Math.round(a / b * 100) : null; }
-
+function planIdx(m){ return Number((S.planAnual.base.precios || {})[m] || 1); }
+function planPrecio(m){ const x = (S.planAnual.base.marcas || []).find(z => z.m === m); return m === 'K' ? 1 : x && Number(x.vol) ? Number(x.neto) / Number(x.vol) * planIdx(m) : 0; }
+// Qué tan posible es cada camino, comparado con lo que el equipo ya hizo
+function planPosible(o, e, m){
+  if(m === 'U'){
+    if(o.U.plan < o.U.meta * .999) return ['r', `Queda en ${planV('U', o.U.plan)}: faltan ${nf.format(o.U.hacen - o.U.cuentas)} cuentas grandes más`];
+    const n = o.U.cuentas; return n ? [n > 3 ? 'r' : 'a', `Llega solo si suman ${nf.format(n)} ${n === 1 ? 'cuenta' : 'cuentas'} de ${planU(e.tam)} por año antes de ${Number(e.captar) > 11 ? 'fin de año' : MESES[Number(e.captar)]}`] : ['v', 'Llega sin cuentas grandes'];
+  }
+  if(m === 'S'){ const r = o.S.plan - o.S.meta; return r >= -1 ? [r > o.S.meta * .03 ? 'v' : 'a', `Llega, con ${planV('S', Math.max(0, r))} de margen`] : [r > -o.S.meta * .15 ? 'a' : 'r', `Faltan ${planV('S', -r)}`]; }
+  const pts = planPuntos(e), top = (S.planAnual.datos.K.clases || [])[0]; return [top && pts > top[0] ? (Number(e.K.nivel) >= 100 ? 'a' : 'v') : 'r', `${pts} puntos, ${planClase(pts)}. Hay que vender ${planPct(o.K.plan, o.K.ref) - 100}% más`];
+}
 async function renderPlan(aviso){
   const p = S.planAnual;
   if(!p.base && !p.error){
-    content().innerHTML = aviso + '<div class="card"><p class="sub" style="margin:0">Calculando la base de los últimos 12 meses…</p></div>';
+    content().innerHTML = aviso + '<div class="card"><p class="sub" style="margin:0">Calculando el plan mes por mes…</p></div>';
     if(!p.cargando) await cargarPlan();
     if(S.tab !== 'plan') return;
   }
@@ -4029,105 +4136,129 @@ async function renderPlan(aviso){
 function planInput(ruta, valor, ancho, etiqueta){
   return `<input type="text" inputmode="decimal" class="monto" style="max-width:${ancho || 110}px" data-plan="${ruta}" value="${valor ? nf.format(Number(valor)) : ''}" placeholder="0" aria-label="${esc(etiqueta)}"${S.esAdmin ? '' : ' disabled'}>`;
 }
+function planCorredera(ruta, valor, min, max, paso, nombre, sufijo, ayuda){
+  const v = valor == null ? min : Number(valor);
+  return `<label class="pl-s"><span>${nombre}</span><b><output>${nf.format(v)}</output>${sufijo}</b><input type="range" class="pl-r" data-plan="${ruta}" min="${min}" max="${max}" step="${paso}" value="${v}" aria-label="${esc(nombre)}"${S.esAdmin ? '' : ' disabled'}><small class="muted">${ayuda || ''}</small></label>`;
+}
 function pintarPlan(aviso){
-  const p = S.planAnual, d = p.datos, i = p.i, e = d.esc[i], vs = planVendedores(), b0 = p.base;
-  const per = PLAN_PER.find(x => x[0] === p.per) || PLAN_PER[0], dv = per[2], ult = b0.ultimas || {};
-  const nuevos = Array.from({ length: Math.min(10, Number(e.nuevos || 0)) }, (_, n) => 'Vendedor nuevo ' + (n + 1));
-  const atras = S.datosHasta && S.datosHasta.articulos && S.datosHasta.articulos > d.hasta;
-  const meta = { S: Number(d.S.meta || 0), U: Number(d.U.meta || 0) };
-  const filas = planFilasPulso(e), eq = planJuntar(filas), objs = d.esc.map(x => planJuntar(planFilasPulso(x)));
-  const barra = (m, t) => { const q = meta[m] ? Math.round(t / meta[m] * 100) : 0; return `<div class="pl-m"><span>${PLAN_MARCAS[m][0]}</span><strong>${planV(m, t)}</strong></div>
-    <div class="pl-b"><i class="${q >= 100 ? 'ok' : ''}" style="width:${Math.min(100, q)}%"></i></div>
-    <p class="muted">${!meta[m] ? 'Sin meta cargada' : q >= 100 ? `Llega a la meta de ${planV(m, meta[m])}` : `${q}% de la meta. Faltan ${planV(m, meta[m] - t)}`}</p>`; };
-  // una celda del pulso: lo que hay que lograr y, abajo, a cuánto viene
-  const corto = (m, v) => m === 'K' ? plata(v) : planV(m, v);
-  const viene = (m, x) => { const q = planPct(x.ritmo, x.meta); return x.ritmo ? `<div class="muted">viene en ${corto(m, x.ritmo / dv)}${q == null ? '' : ` <b class="${q >= 100 ? 'pl-si' : 'pl-no'}">${q}%</b>`}</div>` : ''; };
-  const pulso = q => q == null ? '<span class="muted">—</span>' : `<div class="meter"><div class="track"><div class="fill" style="width:${Math.min(100, q)}%"></div></div><span class="pct">${q}%</span></div>`;
-  const tile = (n, v, nota) => `<div class="tile"><div class="label">${n}</div><div class="value">${v}</div><div class="note">${nota}</div></div>`;
-  const nota = (m, x) => { const q = planPct(x.ritmo, x.meta); return `viene en ${planV(m, x.ritmo / dv)}${q == null ? '' : ` (${q}%)`}`; };
-  const qe = planPct(eq.ritmo, eq.plata), cierresMes = eq.cierres / 12;
-  const palanca = (m, t, n) => { if(!t) return '<td></td>'; const l = planPal(m, t), v = planSuma(l, 'vol'); return `<td data-label="${PLAN_MARCAS[m][0]}">${planInput(`esc.${i}.${m}.${t}`, e[m][t], 60, `${PLAN_MARCAS[m][0]}: ${n}, porcentaje`)} % = <strong>${planV(m, v * Number(e[m][t] || 0) / 100)}</strong><div class="muted">de ${planV(m, v)} en ${nf.format(planSuma(l, 'clientes'))} clientes</div></td>`; };
-  const platas = (m, t) => t ? planSuma(planPal(m, t), 'vol') * Number(e[m][t] || 0) / 100 * planPrecio(m) - (t === 'reemplazo' ? planSuma(planPal(m, t), 'neto_otras') * Number(e.U.reemplazo || 0) / 100 * planIdx('O') : 0) : 0;
-  const plataMes = v => `<td class="num" data-label="En pesos por mes">${pesos(v / 12)}</td>`;
-  const crecK = planBaseVol('K') * Number(d.K.crec || 0) / 100 * Number(e.K.nivel || 0) / 100, ajS = Object.values(e.S.aj || {}).reduce((a, x) => a + Number(x || 0), 0);
-  // clientes: una sola lista, con todo lo que se le puede vender a cada uno
+  const p = S.planAnual, d = p.datos, i = p.i, e = d.esc[i], vs = planVendedores(), b0 = p.base, o = planArmar(e), hoy = hoyISO();
+  const id = p.lista === 'todos' ? 'todos' : Number(p.lista), k = p.mes == null ? (hoy.slice(0, 4) === String(PLAN_ANIO) ? Number(hoy.slice(5, 7)) - 1 : 0) : p.mes;
+  const nomV = id === 'todos' ? 'Todo el equipo' : (vs.find(x => x[0] === id) || ['', 'Vendedor'])[1], arranco = Object.keys(planTabla().d).some(x => x.startsWith(PLAN_ANIO + '-'));
+  const X = Number(e.captar), celda = (m, j, v) => planCelda(o, e, m, j, v === undefined ? id : v);
+  const mesT = MESES[k], mesC = [...Array(12).keys()].map(j => MESES[j].slice(0, 3)), sem = habilesEntre(planMes(k) + '-01', planMes(k) + '-' + String(new Date(PLAN_ANIO, k + 1, 0).getDate()).padStart(2, '0')) / 5;
+  const est = [...Array(12).keys()].filter(j => planEstimado('S', j)).map(j => MESES[j]);
+  // detalle del mes elegido
+  const A = celda('A', k), C = celda('C', k), recu = k < X ? planClientes(e, ['dejaron'], id) / X : 0, vol = k < X ? planClientes(e, ['bajaron'], id) / X : 0, sumar = k < X ? planClientes(e, ['sumar', 'papel', 'reemplazo'], id) / X : 0, ctas = id === 'todos' && k < X ? o.U.cuentas / X : 0;
+  const n1 = v => v > 0 && v < 1 ? 'menos de 1' : nf.format(Math.round(v));
+  const linea = (n, t, como) => `<li><b>${n}</b><span>${t}<small>${como}</small></span></li>`;
+  const ult = b0.ultimas || {}, diasU = Number(ult.dias) || 0;
+  const reciente = m => { const l = (ult.filas || []).filter(x => (m === 'T' || x.m === m) && (id === 'todos' || planFila(x.vendedor_id) === id)); return diasU ? planSuma(l, m === 'S' || m === 'U' ? 'vol' : 'neto') / diasU * 5 : null; };
   const cli = new Map();
   for(const c of b0.clientes || []){
-    if(p.lista !== 'todos' && String(planFila(c.vendedor_id)) !== p.lista) continue;
-    const k = c.nombre + '|' + c.vendedor_id, x = cli.get(k) || { c, vale: 0, que: [] };
-    x.vale += c.vol * planPrecio(c.m); x.que.push(`<strong>${PLAN_MARCAS[c.m][0]}</strong>: ${PLAN_HACER[c.t]} (${planV(c.m, c.vol)})`); cli.set(k, x);
+    if(id !== 'todos' && planFila(c.vendedor_id) !== id) continue;
+    const q = c.nombre + '|' + c.vendedor_id, x = cli.get(q) || { c, vale: 0, que: [] };
+    x.vale += c.vol * planPrecio(c.m); x.que.push(`<strong>${PLAN_MARCAS[c.m][0]}</strong>: ${PLAN_HACER[c.t]} (${planV(c.m, c.vol)})`); cli.set(q, x);
   }
-  const listaCli = [...cli.values()].sort((x, y) => y.vale - x.vale).slice(0, 40);
+  const listaCli = [...cli.values()].sort((x, y) => y.vale - x.vale).slice(0, 25);
+  const porc = (m, t, n) => { if(!t) return '<td></td>'; const l = planPal(m, t); return `<td data-label="${PLAN_MARCAS[m][0]}">${planInput(`esc.${i}.${m}.${t}`, e[m][t], 60, `${PLAN_MARCAS[m][0]}: ${n}, porcentaje`)} % de ${nf.format(planSuma(l, 'clientes'))} clientes<div class="muted">suma ${planV(m, planSuma(l, 'vol') * Number(e[m][t] || 0) / 100 * o[m].F)} en el año</div></td>`; };
   content().innerHTML = (aviso || '') + `
     <div class="barra"><h2 class="sec" style="margin:0">Plan ${PLAN_ANIO}</h2>
-      <label class="muted">Base: 12 meses hasta <input type="date" id="planHasta" value="${d.hasta}" max="${hoyISO()}"></label></div>
-    <p class="sub">Elegí un escenario. Abajo ves el pulso que hay que lograr con todas las marcas juntas, del equipo y de cada vendedor.</p>
-    <div class="pl-esc">${d.esc.map((x, n) => { const k = planPuntos(x); return `
+      <div class="form" style="margin:0"><select id="planLista" aria-label="A quién mirar"><option value="todos">Todo el equipo</option>${vs.map(([v, n]) => `<option value="${v}"${p.lista === String(v) ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></div></div>
+
+    <h3 class="pl-h">¿Llegamos? · ${esc(nomV)}</h3>
+    <p class="sub">${arranco ? 'Lo vendido hasta hoy más lo que falta, si el año sigue al ritmo que trae.' : `Todavía no hay ventas de ${PLAN_ANIO}. Muestra a dónde se llega si se repite ${PLAN_ANIO - 1}, sin hacer nada distinto.`}</p>
+    <div class="pl-tab">${PLAN_VER.map(([m, n]) => { const x = planAnio(o, e, m, id), l = planLuz(x.q); return `<div class="pl-x ${l}"><div class="pl-xt"><span>${n}</span></div><div class="pl-xv"><strong>${x.q == null ? '—' : x.q + '%'}</strong>${planChapa(l)}</div><div class="pl-b"><i style="width:${Math.min(100, x.q || 0)}%"></i></div><small>va a ${planCorto(m, x.va)} de ${planCorto(m, x.obj)}${m === 'C' ? ' por mes' : ''}</small></div>`; }).join('')}</div>
+    <p class="pl-ref">${planChapa('v', 'Llega: 100% o más')}${planChapa('a', 'Cerca: 85 a 99%')}${planChapa('r', 'No llega: menos de 85%')}</p>
+
+    <h3 class="pl-h">Tres caminos para llegar</h3>
+    <p class="sub">Los tres apuntan a las mismas metas de Spartan y Unilever. Cambia cómo se llega y qué tan posible es.</p>
+    <div class="pl-esc">${d.esc.map((x, n) => { const y = planArmar(x); return `
       <button type="button" class="card pl-c${n === i ? ' on' : ''}" data-plan-esc="${n}" aria-pressed="${n === i}"><h3>${n + 1}. ${esc(x.nombre)}</h3>
-        <div class="pl-m"><span>Venta total por mes</span><strong>${plata(objs[n].plata / 12)}</strong></div><p class="muted">${planPct(objs[n].plata, objs[n].hoy) - 100}% más que el promedio de la base</p>
-        ${barra('S', planTotal(x, 'S'))}${barra('U', planTotal(x, 'U'))}
-        <div class="pl-m"><span>Kimberly</span><strong>${k} puntos</strong></div><p class="muted">${planClase(k)}, si se llega al ${nf.format(x.K.nivel)}% del crecimiento pedido</p></button>`; }).join('')}</div>
+        ${['S', 'U', 'K'].map(m => { const [l, t] = planPosible(y, x, m); return `<div class="pl-p">${planChapa(l, PLAN_MARCAS[m][0])}<span>${t}</span></div>`; }).join('')}
+        <p class="muted">${nf.format(Math.round(planClientes(x, ['dejaron'], 'todos')))} clientes a recuperar y ${nf.format(Math.round(planClientes(x, ['bajaron', 'sumar', 'papel', 'reemplazo'], 'todos')))} a los que venderles más${x.nuevos ? `, con ${nf.format(x.nuevos)} vendedores nuevos` : ''}.</p></button>`; }).join('')}</div>
 
-    <div class="barra" style="margin-top:26px"><h2 class="sec" style="margin:0">Pulso comercial · ${esc(e.nombre)}</h2>
-      <div class="pl-per" role="group" aria-label="Ver el pulso por">${PLAN_PER.map(x => `<button type="button" data-plan-ac="per-${x[0]}" aria-pressed="${x[0] === per[0]}">${x[1]}</button>`).join('')}</div></div>
-    <p class="sub">Lo que hay que lograr ${per[3]} durante todo el año, en pesos de hoy. "Viene en" es el ritmo real ${ult.dias ? `de los ${ult.dias} días de venta entre el ${diaMes(ult.desde)} y el ${diaMes(ult.hasta)}` : 'de las últimas semanas'}: 100% es ir justo al pulso.</p>
-    <div class="tiles" id="planPulso">
-      ${tile('Venta total ' + per[3], plata(eq.plata / dv), `viene en ${plata(eq.ritmo / dv)}${qe == null ? '' : ` (${qe}%)`}`)}
-      ${tile('Spartan', planV('S', eq.S.meta / dv), nota('S', eq.S))}
-      ${tile('Unilever', planV('U', eq.U.meta / dv), nota('U', eq.U))}
-      ${tile('Kimberly', plata(eq.K.meta / dv), `viene en ${plata(eq.K.ritmo / dv)}${eq.K.meta ? ` (${planPct(eq.K.ritmo, eq.K.meta)}%)` : ''}`)}
-      ${tile('Clientes para ganar por mes', nf.format(Math.ceil(cierresMes)), 'recuperar, sumar una marca o hacer que vuelvan a su nivel')}
-      ${tile('Gestiones por semana', nf.format(eq.gestion.meta), `cargaron ${nf.format(Math.round(eq.gestion.hechas))} por semana en las últimas cuatro`)}
+    <h3 class="pl-h">Mes a mes · ${esc(nomV)}</h3>
+    <p class="sub">El objetivo sale de lo vendido ese mes en ${PLAN_ANIO - 1} más el crecimiento, que entra de a poco. Tocá un mes para ver qué hacer.</p>
+    <div class="table-wrap"><table class="pl-g12"><thead><tr><th>Objetivo</th>${mesC.map((n, j) => `<th><button type="button" data-plan-ac="mes-${j}" aria-pressed="${j === k}" aria-label="Ver ${MESES[j]}">${n}</button></th>`).join('')}<th>Año</th></tr></thead><tbody>
+      ${PLAN_VER.map(([m, n]) => `<tr><th>${n}</th>${mesC.map((_, j) => { const x = celda(m, j), l = planLuz(x.q); return `<td class="${l}${j === k ? ' on' : ''}${x.real == null ? ' fut' : ''}" title="${x.real == null ? 'Va a' : x.encurso ? 'En curso, va a' : 'Se hizo'} ${planCorto(m, x.va)}"><b>${planCorto(m, x.obj)}</b><small><i aria-hidden="true">${PLAN_LUZ[l][1]}</i> ${x.q == null ? '—' : x.q + '%'}</small></td>`; }).join('')}${(() => { const x = planAnio(o, e, m, id), l = planLuz(x.q); return `<td class="${l}"><b>${planCorto(m, x.obj)}</b><small><i aria-hidden="true">${PLAN_LUZ[l][1]}</i> ${x.q == null ? '—' : x.q + '%'}</small></td>`; })()}</tr>`).join('')}
+    </tbody></table></div>
+    <p class="muted" style="margin:8px 2px 0">Arriba, el objetivo. Abajo, cuánto se cumple${arranco ? ' (los meses que faltan son proyección)' : ` si se repite ${PLAN_ANIO - 1}`}. Pesos de fin de ${PLAN_ANIO - 1}, sin inflación.${est.length ? ` De ${est.join(', ').replace(/, ([^,]*)$/, ' y $1')} de ${PLAN_ANIO - 1} faltan datos: la referencia está estimada.` : ''}</p>
+
+    <div class="pl-2" id="planMesDet">
+      <section class="card"><h3>${mesT[0].toUpperCase() + mesT.slice(1)}: qué vender</h3>
+        <table class="pl-t"><thead><tr><th></th><th class="num">Fue en ${PLAN_ANIO - 1}</th><th class="num">Objetivo</th><th class="num">Por semana</th><th class="num">Hoy vienen en</th></tr></thead><tbody>
+        ${['T', 'S', 'U', 'K'].map(m => { const x = celda(m, k), r = reciente(m); return `<tr><td>${PLAN_VER.find(z => z[0] === m)[1]}</td><td class="num">${planCorto(m, planRef(m, k, id))}</td><td class="num"><strong>${planCorto(m, x.obj)}</strong></td><td class="num">${planCorto(m, x.obj / sem)}</td><td class="num">${r == null ? '—' : planCorto(m, r)}</td></tr>`; }).join('')}</tbody></table>
+        <p class="muted">"Hoy vienen en" es el promedio por semana ${diasU ? `del ${diaMes(ult.desde)} al ${diaMes(ult.hasta)}` : 'de las últimas cuatro'}.</p></section>
+      <section class="card"><h3>${mesT[0].toUpperCase() + mesT.slice(1)}: con qué clientes</h3><ul class="pl-cl">
+        ${linea(nf.format(planCartera(id)), 'clientes para administrar', `Compraron en los últimos 12 meses. En ${mesT} tienen que comprar ${nf.format(Math.round(C.obj))}.`)}
+        ${linea(n1(A.obj), 'clientes nuevos para captar', `En ${mesT} de ${PLAN_ANIO - 1} fueron ${nf.format(Math.round(planRef('A', k, id)))}. Cuentan los que compran por primera vez o vuelven después de un año.${ctas ? ` Incluye ${nf.format(Math.round(ctas * 10) / 10)} cuentas grandes por mes.` : ''}`)}
+        ${k >= X ? linea(nf.format(Math.round(planClientes(e, ['dejaron', 'bajaron', 'sumar', 'papel', 'reemplazo'], id))), 'clientes para sostener', `Son los que se recuperaron o ampliaron hasta ${MESES[X - 1]}. Si dejan de comprar, el mes no llega.`) : linea(n1(recu), 'clientes para recuperar', 'Compraban Spartan o Unilever el año anterior y dejaron. Visita y propuesta de reposición.') + linea(n1(vol), 'clientes para volver a su nivel', 'Compran menos que antes. Revisar qué dejaron de llevar.') + linea(n1(sumar), 'clientes para sumarles la marca', 'Llevan otra marca o solo papel. Muestra y presupuesto comparado.')}
+        ${linea(n1(celda('P', k).obj), 'presupuestos para lograrlo', `Si compran ${nf.format(e.conv)} de cada 100 presupuestados. Hoy cargan ${nf.format(Math.round(planRitmo('P', id)))} por mes.`)}</ul></section>
     </div>
-    <div class="table-wrap"><table class="apilar pl-t"><thead><tr><th>Vendedor</th><th>Pulso</th><th class="num">Venta total</th><th class="num">Spartan</th><th class="num">Unilever</th><th class="num">Kimberly</th><th class="num">Clientes<br>por mes</th><th class="num">Gestiones<br>por semana</th></tr></thead><tbody>
-      ${filas.map(({ id, n, p: x }) => `<tr><td data-label="Vendedor"><strong>${esc(n)}</strong></td><td data-label="Pulso">${x.ritmo ? pulso(planPct(x.ritmo, x.plata)) : '<span class="muted">Sin ventas todavía</span>'}</td>
-        <td class="num" data-label="Venta total"><strong>${plata(x.plata / dv)}</strong>${x.ritmo ? `<div class="muted">viene en ${plata(x.ritmo / dv)}</div>` : ''}</td>
-        ${['S', 'U', 'K'].map(m => `<td class="num" data-label="${PLAN_MARCAS[m][0]}">${x[m].meta || x[m].ritmo ? `<strong>${corto(m, x[m].meta / dv)}</strong>${viene(m, x[m])}` : '<span class="muted">—</span>'}</td>`).join('')}
-        <td class="num" data-label="Clientes para ganar por mes">${x.cierres ? nf.format(Math.max(1, Math.round(x.cierres / 12))) : '<span class="muted">—</span>'}</td>
-        <td class="num" data-label="Gestiones por semana">${x.gestion.meta ? `<strong>${nf.format(x.gestion.meta)}</strong>${id ? `<div class="muted">cargó ${nf.format(Math.round(x.gestion.hechas))}</div>` : ''}` : '<span class="muted">—</span>'}</td></tr>`).join('')}
-      <tr class="total"><td><strong>Equipo</strong></td><td data-label="Pulso">${pulso(qe)}</td><td class="num" data-label="Venta total"><strong>${plata(eq.plata / dv)}</strong></td>${['S', 'U', 'K'].map(m => `<td class="num" data-label="${PLAN_MARCAS[m][0]}"><strong>${corto(m, eq[m].meta / dv)}</strong></td>`).join('')}<td class="num" data-label="Clientes para ganar por mes"><strong>${nf.format(Math.ceil(cierresMes))}</strong></td><td class="num" data-label="Gestiones por semana"><strong>${nf.format(eq.gestion.meta)}</strong></td></tr>
-    </tbody></table></div>
-    <p class="muted" style="margin:8px 2px 0">La venta total incluye las demás marcas, que se mantienen en su nivel. Las gestiones son el objetivo cargado en la pestaña Objetivos.</p>
 
-    <h2 class="sec">De dónde sale · ${esc(e.nombre)}</h2>
-    <p class="sub">Cambiá los porcentajes y las cantidades: el pulso se recalcula. ${S.esAdmin ? 'Se guarda recién cuando tocás Guardar plan.' : ''}</p>
-    ${atras ? `<div class="msg-box info">Hay ventas más nuevas que la base (hasta el ${fechaCorta(S.datosHasta.articulos)}). Antes de mover la fecha, fijate que no falten días con detalle por artículo: si faltan, la base queda baja.</div>` : ''}
-    <div class="table-wrap"><table class="apilar pl-t"><thead><tr><th>Por año</th><th>Spartan</th><th>Unilever</th><th>Kimberly</th><th class="num">En pesos por mes</th></tr></thead><tbody>
-      <tr><td data-label="Por año"><strong>Lo que ya se vende</strong></td>${['S', 'U', 'K'].map(m => `<td data-label="${PLAN_MARCAS[m][0]}">${planV(m, planBaseVol(m) * (m === 'K' ? planIdx('K') : 1))}</td>`).join('')}${plataMes(['S', 'U', 'K'].reduce((a, m) => a + planBaseVol(m) * planPrecio(m), 0))}</tr>
-      ${PLAN_FILAS.map(([n, a, u]) => `<tr><td data-label="Por año">${n}</td>${palanca('S', a, n)}${palanca('U', u, n)}<td></td>${plataMes(platas('S', a) + platas('U', u))}</tr>`).join('')}
-      <tr><td data-label="Por año">Crecimiento que pide Kimberly</td><td></td><td></td><td data-label="Kimberly">${planInput(`esc.${i}.K.nivel`, e.K.nivel, 60, 'Porcentaje del crecimiento que se logra')} % del ${planInput('K.crec', d.K.crec, 60, 'Crecimiento pedido por Kimberly')} % pedido</td>${plataMes(crecK * planIdx('K'))}</tr>
-      <tr><td data-label="Por año">Ajustes por vendedor</td><td data-label="Spartan">${planV('S', ajS)}<div class="muted">se cargan en la propuesta para Spartan</div></td><td></td><td></td>${plataMes(ajS * planPrecio('S'))}</tr>
-      <tr><td data-label="Por año">Vendedores nuevos ${planInput(`esc.${i}.nuevos`, e.nuevos, 50, 'Vendedores nuevos')}</td><td data-label="Spartan">${planInput(`esc.${i}.S.porNuevo`, e.S.porNuevo, 80, 'Litros por año de cada vendedor nuevo')} L cada uno</td><td data-label="Unilever">${planInput(`esc.${i}.U.porNuevo`, e.U.porNuevo, 90, 'Kilos por año de cada vendedor nuevo')} kg cada uno</td><td></td>${plataMes(Number(e.nuevos || 0) * (Number(e.S.porNuevo || 0) * planPrecio('S') + Number(e.U.porNuevo || 0) * planPrecio('U')))}</tr>
-      <tr><td data-label="Por año">Subdistribuidores nuevos ${planInput(`esc.${i}.U.subs`, e.U.subs, 50, 'Subdistribuidores nuevos')}</td><td></td><td data-label="Unilever">${planInput(`esc.${i}.U.porSub`, e.U.porSub, 90, 'Kilos por año de cada subdistribuidor')} kg cada uno</td><td></td>${plataMes(Number(e.U.subs || 0) * Number(e.U.porSub || 0) * planPrecio('U'))}</tr>
-      <tr><td data-label="Por año">Cuentas grandes</td><td></td><td data-label="Unilever">${planInput(`esc.${i}.U.grandes`, e.U.grandes, 90, 'Kilos por año de cuentas grandes')} kg</td><td></td>${plataMes(Number(e.U.grandes || 0) * planPrecio('U'))}</tr>
-      <tr class="total"><td><strong>Total del año</strong></td>${['S', 'U', 'K'].map(m => `<td data-label="${PLAN_MARCAS[m][0]}"><strong>${planV(m, eq[m].meta)}</strong></td>`).join('')}<td class="num" data-label="En pesos por mes"><strong>${pesos((eq.plata - eq.resto) / 12)}</strong></td></tr>
-      <tr><td data-label="Por año">Meta de la marca</td><td data-label="Spartan">${planInput('S.meta', d.S.meta, 90, 'Meta de Spartan')} L</td><td data-label="Unilever">${planInput('U.meta', d.U.meta, 100, 'Meta de Unilever')} kg</td><td data-label="Kimberly">${planPuntos(e)} puntos, ${planClase(planPuntos(e))}</td><td></td></tr>
-    </tbody></table></div>
+    ${id === 'todos' ? `<h3 class="pl-h">Cada vendedor en ${mesT}</h3>
+    <div class="table-wrap"><table class="pl-t pl-v"><thead><tr><th>Vendedor</th>${PLAN_VER.map(x => `<th class="num">${x[1]}</th>`).join('')}</tr></thead><tbody>
+      ${vs.map(([v, n]) => `<tr><td data-label="Vendedor"><strong>${esc(n)}</strong></td>${PLAN_VER.map(([m, t]) => { const x = celda(m, k, v), l = planLuz(x.q); return `<td class="num" data-label="${t}">${x.obj < .5 ? '<span class="muted">—</span>' : `<strong>${planCorto(m, x.obj)}</strong><div><span class="pl-l ${l}"><i aria-hidden="true">${PLAN_LUZ[l][1]}</i>${x.q == null ? '—' : x.q + '%'}</span></div>`}</td>`; }).join('')}</tr>`).join('')}
+      ${o.T.sinAsignar > 0 ? `<tr><td data-label="Vendedor"><strong>Cuentas grandes y vendedores nuevos</strong></td>${PLAN_VER.map(([m, t]) => `<td class="num" data-label="${t}">${o[m] && o[m].sinAsignar > 0 ? `<strong>${planCorto(m, o[m].sinAsignar * planPeso(m, k, e) / planRinde(m, e))}</strong>` : '<span class="muted">—</span>'}</td>`).join('')}</tr>` : ''}
+    </tbody></table></div>` : ''}
 
-    <h2 class="sec">Con quién empezar</h2>
-    <div class="form" style="margin:0 0 12px"><select id="planLista" aria-label="Clientes de qué vendedor"><option value="todos">Clientes de todos los vendedores</option>${vs.map(([id, n]) => `<option value="${id}"${p.lista === String(id) ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
+    <h3 class="pl-h">Simulador · ${esc(e.nombre)}</h3>
+    <p class="sub">Mové las variables y mirá cómo cambia el semáforo del camino elegido. ${S.esAdmin ? 'Se guarda recién cuando tocás Guardar plan.' : ''}</p>
+    <div class="card pl-sim"><div>
+      ${planCorredera(`esc.${i}.*.dejaron`, e.U.dejaron, 0, 100, 5, 'Recuperar a los que dejaron la marca', ' %', `${nf.format(Math.round(planClientes(e, ['dejaron'], 'todos')))} clientes`)}
+      ${planCorredera(`esc.${i}.*.bajaron`, e.U.bajaron, 0, 100, 5, 'Volver a su nivel a los que bajaron', ' %', `${nf.format(Math.round(planClientes(e, ['bajaron'], 'todos')))} clientes`)}
+      ${planCorredera(`esc.${i}.S.sumar`, e.S.sumar, 0, 100, 5, 'Sumar Spartan a los que no llevan', ' %', `${nf.format(Math.round(planClientes(e, ['sumar'], 'todos')))} clientes`)}
+      ${planCorredera(`esc.${i}.U.reemplazo`, e.U.reemplazo, 0, 100, 5, 'Cambiar otras marcas por Unilever', ' %', `${nf.format(Math.round(planClientes(e, ['reemplazo'], 'todos')))} clientes`)}
+      ${planCorredera(`esc.${i}.nuevos`, e.nuevos, 0, 6, 1, 'Vendedores nuevos', '', `aportan ${planV('U', o.U.nuevos)} de Unilever`)}
+      ${planCorredera(`esc.${i}.cuentas`, o.U.cuentas, 0, Math.max(12, o.U.hacen), 1, 'Cuentas grandes nuevas', '', `${o.U.hacen ? `hacen falta ${nf.format(o.U.hacen)}` : 'no hacen falta'} de ${planU(e.tam)} por año`)}
+      ${planCorredera(`esc.${i}.captar`, e.captar, 1, 12, 1, 'Meses para captarlos', '', 'cuanto antes entran, más suman en el año')}
+      ${planCorredera(`esc.${i}.conv`, e.conv, 5, 100, 5, 'Presupuestos que terminan en venta', ' %', 'es un supuesto: todavía no se mide')}</div>
+      <aside>${['S', 'U', 'K'].map(m => { const [l, t] = planPosible(o, e, m); return `<div class="pl-p">${planChapa(l, PLAN_MARCAS[m][0])}<span><b>${planCorto(m, o[m].plan)}.</b> ${t}</span></div>`; }).join('')}
+        <table class="pl-t"><tbody><tr><td>Repetir ${PLAN_ANIO - 1}</td><td class="num">${planV('U', o.U.ref)}</td></tr><tr><td>Clientes actuales y recuperados</td><td class="num">+ ${planV('U', o.U.equipo)}</td></tr><tr><td>Vendedores nuevos</td><td class="num">+ ${planV('U', o.U.nuevos)}</td></tr><tr><td>Cuentas grandes</td><td class="num">+ ${planV('U', o.U.cuentas * e.tam * o.U.F)}</td></tr><tr class="total"><td><strong>Unilever, de ${planV('U', o.U.meta)}</strong></td><td class="num"><strong>${planV('U', o.U.plan)}</strong></td></tr></tbody></table>
+        ${o.U.cuentas !== o.U.hacen && S.esAdmin ? '<button type="button" class="btn-ghost" data-plan-ac="cuentas">Poner las cuentas que hacen falta</button>' : ''}</aside></div>
+
+    <h3 class="pl-h">Con quién empezar · ${esc(nomV)}</h3>
     <div class="table-wrap"><table class="apilar"><thead><tr><th>Cliente</th><th>Vendedor</th><th>Qué venderle, por año</th><th class="num">Vale por año</th></tr></thead><tbody>
       ${listaCli.map(x => `<tr><td data-label="Cliente">${esc(x.c.nombre)}</td><td data-label="Vendedor">${x.c.vendedor_id ? esc(nombreVend(x.c.vendedor_id)) : 'Sin vendedor'}</td><td data-label="Qué venderle">${x.que.join('<br>')}</td><td class="num" data-label="Vale por año">${pesos(x.vale)}</td></tr>`).join('') || '<tr><td colspan="4">No hay clientes en esta lista.</td></tr>'}
     </tbody></table></div>
 
+    <details class="card pl-d" id="plDetalle"><summary>Metas y porcentajes por marca</summary>
+    <div class="table-wrap"><table class="apilar pl-t"><thead><tr><th></th><th>Spartan</th><th>Unilever</th><th>Kimberly</th></tr></thead><tbody>
+      <tr><td><strong>Meta de la marca</strong></td><td data-label="Spartan">${planInput('S.meta', d.S.meta, 90, 'Meta de Spartan')} L</td><td data-label="Unilever">${planInput('U.meta', d.U.meta, 100, 'Meta de Unilever')} kg</td><td data-label="Kimberly">${planInput(`esc.${i}.K.nivel`, e.K.nivel, 60, 'Porcentaje del crecimiento que se logra')} % del ${planInput('K.crec', d.K.crec, 60, 'Crecimiento pedido por Kimberly')} % pedido</td></tr>
+      ${PLAN_FILAS.map(([n, a, u]) => `<tr><td>${n}</td>${porc('S', a, n)}${porc('U', u, n)}<td></td></tr>`).join('')}
+      <tr><td>Cada vendedor nuevo aporta</td><td data-label="Spartan">${planInput(`esc.${i}.S.porNuevo`, e.S.porNuevo, 80, 'Litros por año de cada vendedor nuevo')} L</td><td data-label="Unilever">${planInput(`esc.${i}.U.porNuevo`, e.U.porNuevo, 90, 'Kilos por año de cada vendedor nuevo')} kg</td><td></td></tr>
+      <tr><td>Tamaño de cada cuenta grande</td><td></td><td data-label="Unilever">${planInput(`esc.${i}.tam`, e.tam, 90, 'Kilos por año de cada cuenta grande')} kg<div class="muted">El mayor cliente de ${PLAN_ANIO - 1} compró ${planU(Number((p.meses.grandes || [])[0] || 0))} y el segundo ${planU(Number((p.meses.grandes || [])[1] || 0))}</div></td><td></td></tr>
+    </tbody></table></div><p class="muted">Las listas de clientes salen de comparar los 12 meses hasta el <input type="date" id="planHasta" value="${d.hasta}" max="${hoy}" aria-label="Fecha de las listas de clientes"> con los 12 anteriores.</p></details>
+
     <details class="card pl-d" id="plSpartan"><summary>Propuesta para Spartan, en litros por bimestre</summary>
     <p class="sub">En gris, lo que pediría Spartan si repite la cuenta de 2026: promedio mensual de 2026 por dos, más ${planInput('S.arranque', d.S.arranque, 50, 'Aumento de arranque')} % y otro ${planInput('S.escalon', d.S.escalon, 50, 'Escalón por bimestre')} % en cada bimestre. Eso da ${planV('S', planFormulaTotal())} en el año.</p>
     <div class="table-wrap"><table><thead><tr><th>Vendedor</th>${PLAN_BIM.map(b => `<th class="num">${b[0]}</th>`).join('')}<th class="num">Dic-Ene</th><th class="num">Año</th><th>Ajuste (L por año)</th></tr></thead><tbody>
-      ${(() => { const tot = [0, 0, 0, 0, 0, 0, 0], fila = (n, an, nuevo, f, id) => { const b = planBimestres(an, nuevo), r = an - b.reduce((x, y) => x + y, 0), todo = [...b, r, an]; todo.forEach((x, k) => tot[k] += x);
-          return `<tr><td><strong>${esc(n)}</strong></td>${todo.map((x, k) => `<td class="num">${nf.format(Math.round(x))}${f && k < 5 && f[k] ? `<br><span class="muted">${nf.format(Math.round(f[k]))}</span>` : ''}</td>`).join('')}<td>${nuevo ? '' : planInput(`esc.${i}.S.aj.${id}`, (e.S.aj || {})[id], 80, 'Ajuste de Spartan de ' + n)}</td></tr>`; };
-        const fs = vs.map(([id, n]) => fila(n, planDeVendedor(e, 'S', id).total, false, planFormulaSpartan(id), id)).join('') + nuevos.map(n => fila(n, Number(e.S.porNuevo || 0), true)).join('');
-        return fs + `<tr class="total"><td><strong>Total</strong></td>${tot.map(x => `<td class="num"><strong>${nf.format(Math.round(x))}</strong></td>`).join('')}<td></td></tr>`; })()}
+      ${(() => { const tot = [0, 0, 0, 0, 0, 0, 0]; return planFilasSpartan(e, o).map(([n, v, nuevo, an]) => { const f = nuevo ? null : planFormulaSpartan(v), b = planBimestres(an, nuevo), todo = [...b, an - b.reduce((x, y) => x + y, 0), an]; todo.forEach((x, j) => tot[j] += x);
+          return `<tr><td><strong>${esc(n)}</strong></td>${todo.map((x, j) => `<td class="num">${nf.format(Math.round(x))}${f && j < 5 && f[j] ? `<br><span class="muted">${nf.format(Math.round(f[j]))}</span>` : ''}</td>`).join('')}<td>${nuevo ? '' : planInput(`esc.${i}.S.aj.${v}`, (e.S.aj || {})[v], 80, 'Ajuste de Spartan de ' + n)}</td></tr>`; }).join('') + `<tr class="total"><td><strong>Total</strong></td>${tot.map(x => `<td class="num"><strong>${nf.format(Math.round(x))}</strong></td>`).join('')}<td></td></tr>`; })()}
     </tbody></table></div>
     <div class="form"><button class="btn-ghost" data-plan-ac="copiar">Copiar la propuesta para Excel</button></div></details>
 
     <details class="card pl-d" id="plKimberly"><summary>Puntos de Kimberly: ${planPuntos(e)}, ${planClase(planPuntos(e))}</summary>
     <p class="sub">${(d.K.clases || []).length ? `Para ser ${esc(d.K.clases[0][1])} hace falta pasar los ${d.K.clases[0][0]} puntos.` : ''}</p>
     <div class="table-wrap"><table class="apilar"><thead><tr><th>Criterio</th><th>Situación</th><th class="num">Puntos</th></tr></thead><tbody>
-      ${planK().map(([k, n, ops]) => { const v = k === 'crec' ? planCrec(Number(e.K.nivel || 0)) : Number((d.K.puntos || {})[k] || 0); return `<tr><td data-label="Criterio">${n}</td><td data-label="Situación">${k === 'crec' ? `Llega al ${nf.format(e.K.nivel)}% de lo pedido` : `<select data-plan-k="${k}" aria-label="${n}"${S.esAdmin ? '' : ' disabled'}>${ops.concat(ops.some(o => o[0] === 0) ? [] : [[0, 'Ninguno']]).map(o => `<option value="${o[0]}"${o[0] === v ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>`}</td><td class="num" data-label="Puntos">${v} de ${ops[0][0]}</td></tr>`; }).join('')}
+      ${planK().map(([c, n, ops]) => { const v = c === 'crec' ? planCrec(Number(e.K.nivel || 0)) : Number((d.K.puntos || {})[c] || 0); return `<tr><td data-label="Criterio">${n}</td><td data-label="Situación">${c === 'crec' ? `Llega al ${nf.format(e.K.nivel)}% de lo pedido` : `<select data-plan-k="${c}" aria-label="${n}"${S.esAdmin ? '' : ' disabled'}>${ops.concat(ops.some(x => x[0] === 0) ? [] : [[0, 'Ninguno']]).map(x => `<option value="${x[0]}"${x[0] === v ? ' selected' : ''}>${x[1]}</option>`).join('')}</select>`}</td><td class="num" data-label="Puntos">${v} de ${ops[0][0]}</td></tr>`; }).join('')}
       <tr class="total"><td><strong>Total</strong></td><td><strong>${planClase(planPuntos(e))}</strong></td><td class="num"><strong>${planPuntos(e)}</strong></td></tr></tbody></table></div></details>
+
+    <details class="card pl-d" id="plMetodo"><summary>Cómo se calcula y en qué se basa</summary>
+      <p><strong>Tablero que se entiende de un vistazo.</strong> Viene de las 4 Disciplinas de la Ejecución: pocas metas y saber enseguida si se va ganando. Muestra el resultado (ventas) y lo que lo produce (clientes nuevos y presupuestos).</p>
+      <p><strong>Ritmo según la época del año.</strong> Cada mes se compara con el mismo mes de ${PLAN_ANIO - 1}, no con el año dividido por doce. El mes en curso se mide por los días de venta cargados. Verde desde 100%, amarillo desde 85%.</p>
+      <p><strong>Velocidad de venta.</strong> Cuántos clientes se trabajan, cuánto compra cada uno, cuántos presupuestos se cierran y cuánto se tarda. Son las variables del simulador.</p>
+      <p><strong>Administrar y captar por separado.</strong> Los clientes de hoy sostienen la base. Los recuperados, los ampliados y los nuevos ponen el crecimiento, y rinden desde el mes en que entran.</p></details>
     ${S.esAdmin ? `<div class="form pl-g"><button class="btn-primary" data-plan-ac="guardar">Guardar plan</button><span class="muted" id="planEstado">${p.cambios ? 'Hay cambios sin guardar.' : p.guardado ? 'Guardado el ' + fechaHora(p.guardado) : ''}</span></div>` : ''}`;
 }
+// Reparto de Spartan por vendedor en el año: [nombre, vendedor, si es nuevo, litros]
+function planFilasSpartan(e, o){
+  const f = planVendedores().map(([v, n]) => [n, v, false, planRefAnio('S', v) + (o.S.id[v] || 0)]);
+  const n = Math.min(10, Number(e.nuevos || 0)); for(let j = 1; j <= n; j++) f.push(['Vendedor nuevo ' + j, null, true, o.S.nuevos / n * o.S.q]);
+  return f;
+}
 function planPoner(ruta, valor){
+  if(ruta.includes('*')){ for(const m of ['S', 'U']) planPoner(ruta.replace('*', m), valor); return; }   // la misma variable para las dos marcas
   const k = ruta.split('.'); let o = S.planAnual.datos;
   while(k.length > 1){ const x = k.shift(); if(o[x] == null) o[x] = {}; o = o[x]; }
   o[k[0]] = valor; S.planAnual.cambios = true;
@@ -4140,7 +4271,7 @@ async function planCambio(t){
   if(t.dataset.plan){
     const txt = t.value.trim(), n = txt === '' ? 0 : Number(txt.replace(/\./g, '').replace(',', '.'));
     if(!Number.isFinite(n) || n < 0){ toast('Tiene que ser un número.'); t.focus(); return; }
-    planPoner(t.dataset.plan, /\.nuevos$|\.subs$/.test(t.dataset.plan) ? Math.min(10, Math.round(n)) : n);
+    planPoner(t.dataset.plan, /\.nuevos$/.test(t.dataset.plan) ? Math.min(10, Math.round(n)) : n);
     // se repinta un momento después: si la persona tocó un botón u otro campo, ese clic no se pierde
     clearTimeout(S.planAnual.espera);
     S.planAnual.espera = setTimeout(() => { if(S.tab !== 'plan' || !S.planAnual.base) return; const a = document.activeElement; const k = a && a.dataset ? ['plan', 'planK', 'planAc', 'planEsc'].find(x => a.dataset[x] !== undefined) : null;
@@ -4151,16 +4282,17 @@ async function planCambio(t){
   if(t.id === 'planLista'){ S.planAnual.lista = t.value; planRepintar('#planLista'); return; }
   if(t.id === 'planHasta' && t.value){ S.planAnual.base = null; S.planAnual.cambios = true; S.planAnual.error = null; content().innerHTML = '<div class="card"><p class="sub" style="margin:0">Calculando la base…</p></div>'; await cargarPlan(t.value); if(S.tab === 'plan') renderPlan(''); }
 }
+document.addEventListener('input', ev => { if(ev.target.matches && ev.target.matches('.pl-r')){ const x = ev.target.parentNode.querySelector('output'); if(x) x.textContent = nf.format(Number(ev.target.value)); } });
 async function planAccion(b){
   const p = S.planAnual;
   if(b.dataset.planEsc){ p.i = Number(b.dataset.planEsc); planRepintar(`[data-plan-esc="${p.i}"]`); return; }
-  if(b.dataset.planAc.startsWith('per-')){ p.per = b.dataset.planAc.slice(4); planRepintar(`[data-plan-ac="${b.dataset.planAc}"]`); return; }
+  if(b.dataset.planAc === 'cuentas'){ planPoner(`esc.${p.i}.cuentas`, null); planRepintar(''); return; }
+  if(b.dataset.planAc.startsWith('mes-')){ p.mes = Number(b.dataset.planAc.slice(4)); planRepintar(`[data-plan-ac="${b.dataset.planAc}"]`); return; }
   if(b.dataset.planAc === 'reintentar'){ p.error = null; p.base = null; renderPlan(''); return; }
   if(b.dataset.planAc === 'copiar'){
     const e = p.datos.esc[p.i], r = Math.round, filas = [['Vendedor', ...PLAN_BIM.map(x => x[0]), 'Dic-Ene', 'Año']];
     const fila = (n, an, nuevo) => { const x = planBimestres(an, nuevo); filas.push([n, ...x.map(r), r(an - x.reduce((s, y) => s + y, 0)), r(an)]); };
-    planVendedores().forEach(([id, n]) => fila(n, planDeVendedor(e, 'S', id).total, false));
-    for(let k = 1; k <= Number(e.nuevos || 0); k++) fila('Vendedor nuevo ' + k, Number(e.S.porNuevo || 0), true);
+    planFilasSpartan(e, planArmar(e)).forEach(([n, , nuevo, an]) => fila(n, an, nuevo));
     try { await navigator.clipboard.writeText(filas.map(f => f.join('\t')).join('\n')); toast('Copiada. Pegala en Excel.'); } catch(_){ toast('El navegador no dejó copiar.'); }
     return;
   }
