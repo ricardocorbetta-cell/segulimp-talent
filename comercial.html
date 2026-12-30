@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Seguimiento Comercial · Segulimp Hub · v3.17 (2026-12-30) -->
+<!-- Seguimiento Comercial · Segulimp Hub · v3.18 (2026-12-30) -->
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -472,6 +472,20 @@
   .pl-ec{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:8px 0 10px;} .pl-ec span{background:var(--low-bg); border-radius:10px; padding:8px 12px; font-size:12.5px; color:var(--ink-soft);} .pl-ec b{display:block; font-size:16px; color:var(--brand-dark);} .pl-ec i{font-style:normal; font-size:20px; color:var(--ink-soft);}
   .pl-cu{margin:0 0 12px; padding-left:20px;} .pl-cu li{margin-bottom:5px;} .pl-ec span.r{background:var(--bad-bg);} .pl-ec span.r b{color:var(--bad);}
   .pl-in td{background:var(--low-bg);} .pl-in th:first-child{min-width:150px;} .pl-sv{margin:14px 0 8px; grid-template-columns:1fr;}
+  .pl-gr{margin-bottom:14px;} .pl-gb{display:flex; flex-wrap:wrap; gap:6px;} .pl-gb button{font:inherit; font-size:13px; font-weight:600; border:1px solid var(--line); border-radius:20px; background:var(--card); color:var(--brand-dark); padding:5px 12px; cursor:pointer;} .pl-gb button[aria-pressed=true]{background:var(--brand); color:#fff;}
+  .pl-le{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--ink-soft); margin:10px 0 6px;} .pl-le i{display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px;}
+  i.ant{background:#B4C3CE;} i.obj{background:#2A78D6;} i.rea{background:#182A38;} i.nue{background:#E08A1E;} i.cta{background:#7B5BC9;} i.fal{background:var(--bad-bg);}
+  .pl-cols{display:grid; grid-template-columns:repeat(12,1fr); gap:4px; align-items:end;} .pl-cols button{font:inherit; border:0; border-radius:8px; background:none; padding:6px 1px; cursor:pointer; text-align:center; min-width:0;} .pl-cols button:hover,.pl-cols button.on{background:var(--low-bg);} .pl-cols b{font-size:11.5px; color:var(--ink); white-space:nowrap;} .pl-cols span{display:flex; justify-content:center; align-items:flex-end; gap:2px; height:154px; border-bottom:1px solid var(--line);} .pl-cols span i{width:30%; max-width:20px; border-radius:4px 4px 0 0;} .pl-cols small{font-size:12px; color:var(--ink-soft);} .pl-cols .on small{font-weight:700; color:var(--brand-dark);}
+  .pl-or{margin-top:14px;} .pl-or h3{margin:0 0 10px; font-size:16px; color:var(--brand-dark);} .pl-of{display:grid; grid-template-columns:74px 1fr 74px; gap:10px; align-items:center; margin-bottom:8px; font-size:13.5px;} .pl-of>span{text-align:right; font-weight:600;} .pl-ob{display:flex; gap:2px; height:24px;} .pl-ob i{font-style:normal; font-size:11.5px; font-weight:600; color:#fff; display:flex; align-items:center; justify-content:center; min-width:3px;} .pl-ob i.ant,.pl-ob i.nue,.pl-ob i.fal{color:var(--ink);} .pl-ob i:last-child{border-radius:0 4px 4px 0;}
+  .xp-tab{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));} .xp-idea{margin:10px 0 0; font-weight:600; font-size:13.5px; color:var(--brand-dark);}
+  .xp-col{display:flex; gap:8px; align-items:flex-end; margin-top:12px;} .xp-col div{flex:1; text-align:center; min-width:0;} .xp-col b{display:block; font-size:14px;} .xp-col i{display:block; width:24px; margin:3px auto 0; border-radius:4px 4px 0 0; background:#2A78D6;} .xp-col i.v{background:var(--good);} .xp-col i.a{background:var(--mid);} .xp-col i.r{background:var(--bad);} .xp-col span{display:block; border-top:1px solid var(--line); padding-top:4px; font-size:12px; color:var(--ink-soft);}
+  .xp-map{display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:8px;} .xp-map button{font:inherit; text-align:left; background:var(--card); border:1px solid var(--line); border-left:6px solid var(--low); border-radius:12px; padding:10px; cursor:pointer; color:var(--ink); display:grid; gap:4px; justify-items:start;} .xp-map i{font-style:normal; font-size:12px; color:var(--ink-soft);} .xp-map .pl-l i{color:inherit; font-size:10px;} .xp-map button.v{border-left-color:var(--good);} .xp-map button.a{border-left-color:var(--mid);} .xp-map button.r{border-left-color:var(--bad);} .xp-map button.on{outline:3px solid var(--brand);}
+  .xp-det{margin-top:12px;} .xp-det h3{margin:0 0 10px; color:var(--brand-dark); display:flex; flex-wrap:wrap; gap:10px; align-items:center;} .xp-det h4,.xp-lt{margin:12px 0 4px; font-size:13.5px; color:var(--brand-dark);} .xp-det p{margin:0; font-size:14px;} .xp-g{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:6px 18px;} .xp-g .ia{background:#EAF2FC; border-radius:10px; padding:0 12px 12px;}
+  .xp-act{list-style:none; margin:0; padding:0;} .xp-act li{display:grid; grid-template-columns:210px 1fr auto; gap:10px; padding:8px 0; border-top:1px solid var(--line); font-size:14px; align-items:center;}
+  .xp-q{font-style:normal; font-size:12px; font-weight:600; border-radius:20px; padding:2px 10px; border:1.5px solid; justify-self:start;} .xp-q.ia{background:#EAF2FC; border-color:#2A78D6; color:#1B4F8F;} .xp-q.mix{background:#F1EDFA; border-color:#7B5BC9; color:#4F3795;} .xp-q.per{background:var(--card); border-color:var(--low); color:var(--ink);}
+  .xp-lin{list-style:none; margin:0 0 14px; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:6px;} .xp-lin li{border-top:5px solid var(--low); background:var(--low-bg); border-radius:0 0 8px 8px; padding:7px 9px; font-size:13px;} .xp-lin li.ia{border-top-color:#2A78D6;} .xp-lin li.mix{border-top-color:#7B5BC9;} .xp-lin b,.xp-lin span,.xp-lin small{display:block;} .xp-lin small{color:var(--ink-soft);}
+  .xp-et h3{margin:2px 0 6px; font-size:17px; color:var(--brand-dark);} .xp-et p{margin:0 0 8px; font-size:14px;} .xp-et small{color:var(--ink-soft); font-weight:600;}
+  @media(max-width:800px){.pl-cols b{display:none;} .pl-cols .on b{display:block; font-size:10.5px; margin:0 -14px;} .xp-act li{grid-template-columns:1fr; gap:3px;} .pl-of{grid-template-columns:1fr auto;} .pl-ob{grid-column:1/-1; grid-row:2;}}
   @media(max-width:800px){.pl-sim{grid-template-columns:1fr;} .pl-2{grid-template-columns:1fr;}}
   .pl-t td{vertical-align:top;} .pl-d{margin-top:16px;} .pl-d summary{cursor:pointer; font-weight:700; color:var(--brand-dark);}
   .pl-g{position:sticky; bottom:0; background:var(--paper); padding:12px 0;}
@@ -760,6 +774,7 @@ function pestanas(){
     t.push(['cartera', 'Cartera de clientes', 0]);
   }
   t.push(['plan', 'Plan 2027', 0]);
+  t.push(['experiencia', 'Experiencia', 0]);
   t.push(['oportunidades', 'Oportunidades', 0]);
   t.push(['prospectos', 'Prospectos', 0]);
   t.push(['pileta', 'Pileta', 0]);
@@ -800,6 +815,7 @@ function ir(tab){
   else if(tab === 'oportunidades') renderOportunidades(aviso);
   else if(tab === 'prospectos') renderProspectos(aviso);
   else if(tab === 'plan') renderPlan(aviso);
+  else if(tab === 'experiencia') renderExperiencia(aviso);
   else if(tab === 'feedback') renderFeedback(aviso);
 }
 function sinDatos(aviso){
@@ -4156,6 +4172,19 @@ async function renderPlan(aviso){
 function planInput(ruta, valor, ancho, etiqueta){
   return `<input type="text" inputmode="decimal" class="monto" style="max-width:${ancho || 110}px" data-plan="${ruta}" value="${valor ? nf.format(Number(valor)) : ''}" placeholder="0" aria-label="${esc(etiqueta)}"${S.esAdmin ? '' : ' disabled'}>`;
 }
+// Gráfico de columnas: lo que fue cada mes y el objetivo. Tocar un mes lo elige
+function planGrafico(o, e, id, k){
+  const p = S.planAnual, m = p.graf || 'T', l = [...Array(12).keys()].map(j => [planRef(m, j, id), planObjetivo(o, e, m, j, id), planReal(m, j, id)]), M = Math.max(1, ...l.flat()), alto = v => Math.max(2, Math.round(v / M * 150));
+  return `<div class="card pl-gr"><div class="pl-gb" role="group" aria-label="Qué mostrar">${PLAN_VER.map(([c, n]) => `<button type="button" data-plan-ac="graf-${c}" aria-pressed="${c === m}">${n}</button>`).join('')}</div>
+    <p class="pl-le"><span><i class="ant"></i>Fue en ${PLAN_ANIO - 1}</span><span><i class="obj"></i>Objetivo ${PLAN_ANIO}</span>${l.some(x => x[2] != null) ? `<span><i class="rea"></i>Real ${PLAN_ANIO}</span>` : ''}</p>
+    <div class="pl-cols">${l.map(([a, b, r], j) => `<button type="button" data-plan-ac="mes-${j}" class="${j === k ? 'on' : ''}" title="${MESES[j]}: fue ${planCorto(m, a)}, objetivo ${planCorto(m, b)}${r == null ? '' : `, real ${planCorto(m, r)}`}" aria-label="${MESES[j]}: fue ${planCorto(m, a)}, objetivo ${planCorto(m, b)}"><b>${planCorto(m, b)}</b><span><i class="ant" style="height:${alto(a)}px"></i><i class="obj" style="height:${alto(b)}px"></i>${r == null ? '' : `<i class="rea" style="height:${alto(r)}px"></i>`}</span><small>${MESES[j].slice(0, 3)}</small></button>`).join('')}</div></div>`;
+}
+// De dónde sale cada meta: una barra por marca
+function planOrigen(o){
+  const f = ['S', 'U'].map(m => { const x = o[m], eq = Math.max(0, x.pedido - x.sinAsignar), nv = x.pedNuevos, ct = m === 'U' ? Math.min(x.sinAsignar - nv, Math.max(0, x.plan - x.ref - x.equipo - x.nuevos)) : 0; return [m, x.meta, [['ant', `Repetir ${PLAN_ANIO - 1}`, x.ref], ['obj', 'Clientes actuales y recuperados', eq], ['nue', 'Vendedores nuevos', nv], ['cta', 'Cuentas grandes', Math.max(0, ct)], ['fal', 'Sin cubrir', Math.max(0, x.pedido - eq - nv - Math.max(0, ct))]]]; });
+  return `<div class="card pl-or"><h3>De dónde sale cada meta en este camino</h3>${f.map(([m, t, l]) => `<div class="pl-of"><strong>${PLAN_MARCAS[m][0]}</strong><div class="pl-ob">${l.filter(x => x[2] > t * .002).map(([c, n, v]) => `<i class="${c}" style="flex:${v / t}" title="${n}: ${planV(m, v)}">${v / t > .09 ? planPct(v, t) + '%' : ''}</i>`).join('')}</div><span>${planV(m, t)}</span></div>`).join('')}
+    <p class="pl-le">${f[1][2].filter(x => x[2] > 1 || f[0][2].find(y => y[0] === x[0])[2] > 1).map(([c, n]) => `<span><i class="${c}"></i>${n}</span>`).join('')}</p></div>`;
+}
 // Cuándo sumar vendedores: compara los doce meses posibles de ingreso
 function planCuando(e, i){
   const n = Number(e.nuevos) || 0, N = n || 1, bu = Number(e.busca || 0), M = j => MESES[(j + 24) % 12], hoy = hoyISO().slice(0, 7);
@@ -4247,9 +4276,10 @@ function pintarPlan(aviso){
         ${['S', 'U', 'K'].map(m => { const [l, t] = planPosible(y, x, m); return `<div class="pl-p">${planChapa(l, PLAN_MARCAS[m][0])}<span>${t}</span></div>`; }).join('')}
         <p class="muted">${nf.format(Math.round(planClientes(x, ['dejaron'], 'todos')))} clientes a recuperar y ${nf.format(Math.round(planClientes(x, ['bajaron', 'sumar', 'papel', 'reemplazo'], 'todos')))} a los que venderles más${x.nuevos ? `, con ${nf.format(x.nuevos)} vendedores nuevos desde ${MESES[x.ingreso - 1]}` : ''}.</p></button>`; }).join('')}</div>
 
-    ${id === 'todos' ? planCuando(e, i) : ''}
+    ${id === 'todos' ? planOrigen(o) + planCuando(e, i) : ''}
     <h3 class="pl-h">Mes a mes · ${esc(nomV)}</h3>
     <p class="sub">El objetivo sale de lo vendido ese mes en ${PLAN_ANIO - 1} más el crecimiento, que entra de a poco. Tocá un mes para ver qué hacer.</p>
+    ${planGrafico(o, e, id, k)}
     <div class="table-wrap"><table class="pl-g12"><thead><tr><th>Objetivo</th>${mesC.map((n, j) => `<th><button type="button" data-plan-ac="mes-${j}" aria-pressed="${j === k}" aria-label="Ver ${MESES[j]}">${n}</button></th>`).join('')}<th>Año</th></tr></thead><tbody>
       ${PLAN_VER.map(([m, n]) => `<tr><th>${n}</th>${mesC.map((_, j) => { const x = celda(m, j), l = planLuz(x.q); return `<td class="${l}${j === k ? ' on' : ''}${x.real == null ? ' fut' : ''}" title="${x.real == null ? 'Va a' : x.encurso ? 'En curso, va a' : 'Se hizo'} ${planCorto(m, x.va)}"><b>${planCorto(m, x.obj)}</b><small><i aria-hidden="true">${PLAN_LUZ[l][1]}</i> ${x.q == null ? '—' : x.q + '%'}</small></td>`; }).join('')}${(() => { const x = planAnio(o, e, m, id), l = planLuz(x.q); return `<td class="${l}"><b>${planCorto(m, x.obj)}</b><small><i aria-hidden="true">${PLAN_LUZ[l][1]}</i> ${x.q == null ? '—' : x.q + '%'}</small></td>`; })()}</tr>`).join('')}
     </tbody></table></div>
@@ -4353,6 +4383,7 @@ async function planAccion(b){
   const p = S.planAnual;
   if(b.dataset.planEsc){ p.i = Number(b.dataset.planEsc); planRepintar(`[data-plan-esc="${p.i}"]`); return; }
   if(b.dataset.planAc === 'cuentas'){ planPoner(`esc.${p.i}.cuentas`, null); planRepintar(''); return; }
+  if(b.dataset.planAc.startsWith('graf-')){ p.graf = b.dataset.planAc.slice(5); planRepintar(`[data-plan-ac="${b.dataset.planAc}"]`); return; }
   if(b.dataset.planAc.startsWith('ing-')){ planPoner(`esc.${p.i}.ingreso`, Number(b.dataset.planAc.slice(4))); planRepintar(`[data-plan-ac="${b.dataset.planAc}"]`); return; }
   if(b.dataset.planAc.startsWith('mes-')){ p.mes = Number(b.dataset.planAc.slice(4)); planRepintar(`[data-plan-ac="${b.dataset.planAc}"]`); return; }
   if(b.dataset.planAc === 'reintentar'){ p.error = null; p.base = null; renderPlan(''); return; }
@@ -4371,6 +4402,122 @@ async function planAccion(b){
   }
 }
 
+// ====== EXPERIENCIA SEGULIMP: puntos de contacto, retención y automatización con IA ======
+// Cada punto: [clave, nombre, estado hoy (v está, a a medias, r falta), qué hay hoy en el Hub, qué vive el cliente, dónde se cae, [[cuándo, qué se hace, quién]], qué hace la IA, qué hace la persona, cómo se mide]
+const XP_PUNTOS = [
+  ['prospecto', 'Nos conoce', 'v', 'Prospectos con embudo por etapas.', 'Tiene un problema de limpieza o un proveedor que le falla.', 'Consulta y nadie le contesta en el día.', [['El mismo día', 'Responder y anotar qué necesita', 'IA y vendedor'], ['Antes de las 48 horas', 'Coordinar visita o llamada', 'Vendedor']], 'Contesta la primera consulta, pregunta rubro y tamaño, y carga el prospecto.', 'Visita y genera confianza.', 'Horas hasta la primera respuesta'],
+  ['visita', 'Lo visitamos', 'a', 'Se registra la visita con una nota. Falta un diagnóstico guiado.', 'Quiere que entiendan su lugar, no que le lean una lista de precios.', 'La visita no deja nada escrito y el dato se pierde.', [['En la visita', 'Recorrer los sectores y anotar qué usa hoy, cuánto y qué le molesta', 'Vendedor'], ['En 24 horas', 'Mandar un resumen con la propuesta', 'IA y vendedor']], 'Pasa el audio del vendedor a ficha y arma el resumen.', 'Observa, pregunta y recomienda.', 'Visitas con diagnóstico cargado'],
+  ['presupuesto', 'Le cotizamos', 'r', 'Se cuenta cuántos presupuestos hay, pero no qué pasó con cada uno.', 'Compara precio, plazo y quién le resuelve más fácil.', 'Se manda el presupuesto y nadie lo sigue.', [['A los 2 días', 'Preguntar si lo vio y si tiene dudas', 'IA y vendedor'], ['A los 7 días', 'Llamar y cerrar, o anotar por qué no', 'Vendedor']], 'Recuerda cada presupuesto abierto y deja listo el mensaje.', 'Negocia y cierra.', 'Presupuestos ganados de cada 100'],
+  ['primera', 'Primera compra', 'a', 'Se marca al cliente nuevo y si repitió. Falta el acompañamiento.', 'Está probando si cumplimos.', 'Compra una vez y no vuelve.', [['El mismo día', 'Bienvenida: quién lo atiende y cómo pedir', 'IA'], ['A los 7 días', 'Preguntar cómo le fue con el producto', 'IA'], ['A los 20 días', 'Ofrecer la reposición', 'IA y vendedor'], ['A los 30 días sin repetir', 'Llamar', 'Vendedor']], 'Manda la secuencia y avisa si la respuesta es mala.', 'Llama al que no repitió.', 'Nuevos que compran otra vez antes de 60 días'],
+  ['entrega', 'Le entregamos', 'v', 'Logística: aviso por WhatsApp, seguimiento y remito con foto.', 'Necesita saber cuándo llega y que venga completo.', 'Llega tarde o incompleto y se entera solo.', [['Al salir el reparto', 'Avisar la hora aproximada', 'IA'], ['Si algo falta', 'Avisar antes de llegar y dar fecha', 'Logística'], ['Después de entregar', 'Preguntar si llegó todo bien', 'IA']], 'Avisa, pregunta y separa las entregas con problemas.', 'Resuelve la entrega que falló.', 'Entregas completas y a tiempo'],
+  ['uso', 'Usa el producto', 'a', 'Alertas por QR y equipos en comodato. Falta la capacitación.', 'Su gente usa de más, de menos o mal.', 'El producto "no rinde" y culpa a la marca.', [['Al empezar', 'Capacitar a quienes lo usan', 'Vendedor o servicio técnico'], ['Cada 3 meses', 'Revisar equipos y consumo', 'Servicio técnico']], 'Contesta dudas de uso y dilución, y agenda la revisión del equipo.', 'Capacita en el lugar.', 'Equipos revisados en el trimestre'],
+  ['reposicion', 'Le toca reponer', 'a', 'El Hub ya detecta a quién le toca reponer. Falta que salga el mensaje.', 'Se acuerda cuando ya se quedó sin stock.', 'Compra a otro porque le resultó más rápido.', [['3 días antes de su fecha', 'Recordar y ofrecer repetir el último pedido', 'IA'], ['Si no contesta en 3 días', 'Escribirle o llamarlo', 'Vendedor']], 'Calcula la fecha de cada cliente, manda el recordatorio y arma el pedido.', 'Atiende al que no contesta o pide otra cosa.', 'Clientes al día con su reposición'],
+  ['reclamo', 'Algo sale mal', 'r', 'No hay un registro de reclamos.', 'Quiere que lo escuchen y que se resuelva rápido.', 'Tiene que contar lo mismo tres veces.', [['En 1 hora', 'Escuchar, disculparse y decir qué se va a hacer', 'Quien lo recibe'], ['En 24 horas', 'Resolver o dar una fecha cierta', 'Responsable del área'], ['A los 7 días', 'Confirmar que quedó bien y agradecer', 'Vendedor']], 'Registra el reclamo, lo deriva y avisa si se vence.', 'Da la cara y decide la solución.', 'Reclamos resueltos en 24 horas'],
+  ['cobranza', 'Le cobramos', 'r', 'El repartidor registra el cobro. Falta el aviso de vencimientos.', 'Quiere claridad: qué debe, cuándo y cómo pagar.', 'Se le corta la entrega sin aviso previo.', [['3 días antes', 'Recordar el vencimiento con los datos de pago', 'IA'], ['Vencida', 'Llamar y acordar antes de frenar pedidos', 'Administración']], 'Recuerda vencimientos y manda el comprobante.', 'Acuerda plazos.', 'Facturas cobradas en fecha'],
+  ['crecer', 'Crece con nosotros', 'a', 'Oportunidades ya sugiere qué ofrecerle a cada uno. Falta la revisión periódica.', 'Valora que le ahorren tiempo y proveedores.', 'Compra una sola línea y el resto a otro.', [['Cada 3 meses', 'Revisar juntos consumo, ahorro y qué sumar', 'Vendedor'], ['Dos veces por año, a las cuentas grandes', 'Reunión con gerencia', 'Gerencia']], 'Prepara el resumen de la cuenta y qué marca sumar.', 'Presenta y acuerda.', 'Marcas que compra cada cliente'],
+  ['enfria', 'Se está enfriando', 'a', 'La pileta lo pasa a otro vendedor a los 6 meses. Es tarde.', 'Ya está probando a otro.', 'Nadie nota que dejó de pedir.', [['Al doble de su tiempo normal', 'Llamar y preguntar qué pasó', 'Vendedor'], ['A los 45 días', 'Visitar con una propuesta', 'Vendedor'], ['A los 60 días', 'Llamado de gerencia a las cuentas importantes', 'Gerencia'], ['A los 90 días', 'Último intento y anotar el motivo', 'IA y vendedor']], 'Avisa al primer atraso, no a los 6 meses, y resume la historia del cliente.', 'Recupera la relación.', 'Clientes recuperados antes de 60 días']
+];
+const XP_EST = { v: 'Ya está', a: 'A medias', r: 'Falta' };
+const XP_QUIEN = q => /^IA$/.test(q) ? ['ia', 'IA sola'] : /IA/.test(q) ? ['mix', 'IA prepara, persona manda'] : ['per', 'Persona'];
+const XP_LINEAS = [['Cliente nuevo', [['Día 0', 'Bienvenida', 'IA'], ['Día 7', '¿Cómo te fue?', 'IA'], ['Día 20', 'Ofrecer reposición', 'IA y vendedor'], ['Día 30', 'Llamar si no repitió', 'Vendedor'], ['Día 60', 'Visita de rescate', 'Vendedor']]],
+  ['Cliente habitual', [['3 días antes', 'Recordar su pedido', 'IA'], ['Su fecha', 'Repetir el pedido', 'IA'], ['3 días después', 'Escribirle', 'IA y vendedor'], ['Cada 3 meses', 'Revisar la cuenta', 'Vendedor']]],
+  ['Cliente que se atrasa', [['Doble de su tiempo', 'Llamar', 'Vendedor'], ['Día 45', 'Visitar con propuesta', 'Vendedor'], ['Día 60', 'Llama gerencia', 'Gerencia'], ['Día 90', 'Último intento y motivo', 'IA y vendedor']]]];
+const XP_ETAPAS = [['Enero', 'Con lo que ya hay', 'El Hub muestra cada día a quién llamar y deja el mensaje escrito. El vendedor lo manda desde su WhatsApp.', 'Que cada vendedor trabaje su lista todos los días.', 'Cada vendedor atiende a los mismos clientes, pero en orden'],
+  ['Febrero y marzo', 'La IA prepara y manda', 'WhatsApp oficial de la empresa: bienvenida, reposición, seguimiento de presupuestos y vencimientos. La persona aprueba los que hacen falta.', 'WhatsApp Business oficial, teléfonos al día, permiso de cada cliente y ventas conectadas con PuenteWeb.', 'Los recordatorios no dependen de que alguien se acuerde'],
+  ['De abril a junio', 'La IA toma el pedido', 'El cliente chico pide por WhatsApp, la IA arma el pedido con su lista de precios y una persona lo confirma.', 'Precios y stock conectados, y la corrección de lista de precios en PuenteWeb.', 'Más clientes por vendedor, sin perder trato']];
+const XP_CASOS = [['Swish, distribuidora de limpieza de Canadá', 'Unió los datos de clientes y la IA sugiere a quién llamar y qué ofrecer.', 'Pasó de crecer 2,8% a 7,8% por año y suma US$ 3,2 millones atribuidos a esas sugerencias.', 'https://www.proton.ai/case-study/swish'],
+  ['Grupo de distribución de envases', 'Un modelo marca cada semana qué clientes están por irse y avisa al vendedor.', '22% menos de pérdida entre los clientes medianos y grandes en 6 meses.', 'https://www.decision-tree.com/case-studies/predicting-customer-churn-for-a-national-packaging-distribution-group'],
+  ['Distribuidora industrial', 'La IA recuerda a quién le toca reponer y el vendedor llama.', '31% menos de clientes perdidos en un año.', 'https://industrialsupplymagazine.com/pages/Online-Exclusive-052523-Why-Distributors-Shouldnt-Wait-for-Customers-to-Reorder.php']];
+const XP_TEORIA = [['Modelo Disney de servicio', 'Cuidar cada momento del recorrido, con prioridades claras. Cuando algo sale mal: escuchar, disculparse, resolver y agradecer.', 'https://blog.hubspot.com/service/disney-customer-service-model'],
+  ['Menos esfuerzo para el cliente', '96% de los clientes que tuvieron que esforzarse mucho para resolver un problema quedaron menos leales. Hacerla fácil retiene más que sorprender.', 'https://www.qualitydigest.com/node/11586/'],
+  ['Próxima mejor acción', 'Las empresas que le dicen a cada vendedor qué hacer con ayuda de IA tienen 2,6 veces más chances de crecer (Gartner, 2026).', 'https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sales-organizations-that-provide-ai-enabled-next-best-actions-are-two-point-six-times-more-likely-to-achieve-commercial-growth'],
+  ['La IA hace lo repetido, la persona la relación', 'Las empresas que más crecen rehacen el proceso completo en lugar de sumar herramientas sueltas (McKinsey).', 'https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/the-future-of-b2b-sales-how-growth-champions-rewire-their-playbooks-with-ai']];
+S.xp = { d: null, error: null, punto: 'primera', todos: false };
+async function renderExperiencia(aviso){
+  const x = S.xp;
+  if(!x.d){
+    content().innerHTML = aviso + '<div class="card"><p class="sub" style="margin:0">Midiendo cómo compran los clientes…</p></div>';
+    try{ const { data, error } = await sb.rpc('comercial_retencion'); if(error) throw error; if(!data) throw new Error('la base no devolvió datos.'); x.d = data; x.error = null; } catch(e){ x.error = e.message || String(e); }
+    if(S.tab !== 'experiencia') return;
+  }
+  pintarExperiencia(aviso);
+}
+// Columnas verticales con el valor arriba: [etiqueta, valor, texto, color, detalle]
+function xpColumnas(l, max){
+  const M = max || Math.max(1, ...l.map(x => x[1]));
+  return `<div class="xp-col">${l.map(([n, v, t, c, d]) => `<div title="${esc(d || n + ': ' + t)}"><b>${t}</b><i class="${c || ''}" style="height:${Math.max(2, Math.round(v / M * 120))}px"></i><span>${n}</span></div>`).join('')}</div>`;
+}
+function xpMensaje(c){
+  const v = S.vendedores.find(z => z.id === c.vendedor_id);
+  return `Hola, ¿cómo están? Les escribo${v && esVend(v) ? `, soy ${v.nombre.trim().split(/\s+/)[0]}` : ''} de Segulimp. Vi que suelen hacer su pedido ${cadaCuanto(c.cada)} y hace ${c.dias} días que no reponen. ¿Les preparo lo mismo que la última vez o necesitan cambiar algo?`;
+}
+function pintarExperiencia(aviso){
+  const x = S.xp, d = x.d, P = XP_PUNTOS.find(p => p[0] === x.punto) || XP_PUNTOS[0], n = XP_PUNTOS.indexOf(P);
+  const est = l => planChapa(l, XP_EST[l]), quien = q => { const [c] = XP_QUIEN(q); return `<em class="xp-q ${c}">${q}</em>`; }, cuenta = l => XP_PUNTOS.filter(p => p[2] === l).length;
+  let datos = `<div class="msg-box error">No se pudieron medir los clientes: ${esc(x.error || '')} <button class="link-btn" data-xp="reintentar">Reintentar</button></div>`, lista = '';
+  if(d){
+    const fue = d.habia - d.siguen, V = k => (d.vuelve || []).find(z => z.dias === k) || {}, sg = d.segunda || [], tot = (d.sin_comprar || []).reduce((s, z) => s + Number(z.anio), 0), sc = k => (d.sin_comprar || []).find(z => z.k === k) || { clientes: 0, anio: 0 };
+    const luz = p => p >= 60 ? 'v' : p >= 40 ? 'a' : 'r', L = x.todos ? d.lista || [] : (d.lista || []).slice(0, 10);
+    datos = `<div class="pl-tab xp-tab">
+        <div class="pl-x r"><div class="pl-xt">Se fueron en un año</div><div class="pl-xv"><strong>${planPct(fue, d.habia)}%</strong></div><small>${nf.format(fue)} de los ${nf.format(d.habia)} clientes que compraban hace un año no compraron más. Entraron ${nf.format(d.entraron)}.</small></div>
+        <div class="pl-x r"><div class="pl-xt">Nuevos que no repiten</div><div class="pl-xv"><strong>${planPct(d.una, d.nuevos)}%</strong></div><small>${nf.format(d.una)} de ${nf.format(d.nuevos)} clientes nuevos compraron una sola vez.</small></div>
+        <div class="pl-x a"><div class="pl-xt">Habituales atrasados hoy</div><div class="pl-xv"><strong>${nf.format(d.atrasados)}</strong></div><small>de ${nf.format(d.habituales)}. Compraron ${plata(d.atrasados_anio)} en 12 meses: ${planPct(d.atrasados_anio, tot)}% de la venta.</small></div>
+        <div class="pl-x v"><div class="pl-xt">Un cliente habitual compra</div><div class="pl-xv"><strong>${cadaCuanto(d.cada).replace(/^./, z => z.toUpperCase())}</strong></div><small>Es la mitad de la tabla: algunos compran más seguido y otros menos.</small></div></div>
+      <div class="pl-2"><section class="card"><h3>Cuanto más se espera, menos vuelven</h3><p class="muted">De cada 100 clientes que pasan esos días sin comprar, cuántos vuelven en los 6 meses siguientes.</p>
+          ${xpColumnas((d.vuelve || []).map(z => [z.dias + ' días', z.pct, z.pct + '%', luz(z.pct), `${nf.format(z.casos)} casos medidos`]), 100)}
+          <p class="xp-idea">Hoy la pileta actúa a los 180 días, cuando vuelven ${V(180).pct} de cada 100. A los 30 todavía vuelven ${V(30).pct}.</p></section>
+        <section class="card"><h3>La segunda compra define todo</h3><p class="muted">De cada 100 clientes nuevos, cuántos compraron otra vez antes de esos días.</p>
+          ${xpColumnas(sg.map(z => [z.dias + ' días', z.pct, z.pct + '%', 'm']), 100)}
+          <p class="xp-idea">La mitad de los que repiten lo hace en el primer mes. Ahí hay que estar encima.</p></section>
+        <section class="card"><h3>Cómo está la cartera hoy</h3><p class="muted">Clientes que compraron en los últimos 12 meses, según hace cuánto fue la última compra.</p>
+          ${xpColumnas([[0, 'Hasta 30 días', 'v'], [1, '31 a 60', 'v'], [2, '61 a 90', 'a'], [3, '91 a 180', 'r'], [4, 'Más de 180', 'r']].map(([k, t, c]) => [t, sc(k).clientes, nf.format(sc(k).clientes), c, `${nf.format(sc(k).clientes)} clientes que compraron ${plata(sc(k).anio)} en 12 meses`]))}
+          <p class="xp-idea">Ventas cargadas hasta el ${fechaCorta(d.hasta)}.</p></section></div>`;
+    lista = `<h3 class="pl-h">A quién llamar primero</h3><p class="sub">Clientes habituales que pasaron el doble de su tiempo normal sin comprar, de mayor a menor venta. Ventas hasta el ${fechaCorta(d.hasta)}.</p>
+      <div class="table-wrap"><table class="apilar"><thead><tr><th>Cliente</th><th>Vendedor</th><th>Compra</th><th>Hace que no compra</th><th class="num">Compró en 12 meses</th><th></th></tr></thead><tbody>
+      ${L.map((c, j) => `<tr><td data-label="Cliente"><strong>${esc(c.nombre)}</strong></td><td data-label="Vendedor">${c.vendedor_id ? esc(nombreVend(c.vendedor_id)) : 'Sin vendedor'}</td><td data-label="Compra">${cadaCuanto(c.cada)}</td><td data-label="Hace que no compra">${planChapa(c.dias >= 60 ? 'r' : 'a', c.dias + ' días')}</td><td class="num" data-label="Compró en 12 meses">${pesos(c.anio)}</td><td><button type="button" class="btn-ghost small" data-xp="msj-${j}">Copiar mensaje</button></td></tr>`).join('') || '<tr><td colspan="6">Nadie está atrasado.</td></tr>'}
+      </tbody></table></div>${(d.lista || []).length > 10 ? `<p><button type="button" class="link-btn" data-xp="todos">${x.todos ? 'Ver solo los primeros 10' : `Ver los ${d.lista.length} más importantes`}</button></p>` : ''}`;
+  }
+  content().innerHTML = (aviso || '') + `
+    <div class="barra"><h2 class="sec" style="margin:0">Experiencia SEGULIMP</h2></div>
+    <p class="sub">Todo lo que vive un cliente con nosotros, qué hay que hacer en cada momento para que no se caiga y qué puede hacer la IA para que el equipo atienda más clientes sin perder el trato.</p>
+    <h3 class="pl-h">Dónde se caen los clientes</h3>${datos}
+    ${lista}
+
+    <h3 class="pl-h">Mapa de puntos de contacto</h3>
+    <p class="sub">Los ${XP_PUNTOS.length} momentos del cliente. Hoy ${cuenta('v')} están resueltos, ${cuenta('a')} a medias y ${cuenta('r')} faltan. Tocá uno para ver qué hacer.</p>
+    <div class="xp-map">${XP_PUNTOS.map((p, j) => `<button type="button" class="${p[2]}${p === P ? ' on' : ''}" data-xp="p-${p[0]}" aria-pressed="${p === P}"><i>${j + 1}</i><b>${p[1]}</b>${est(p[2])}</button>`).join('')}</div>
+    <div class="card xp-det" id="xpDet"><h3>${n + 1}. ${P[1]} ${est(P[2])}</h3>
+      <div class="xp-g"><div><h4>Qué vive el cliente</h4><p>${P[4]}</p></div><div><h4>Dónde se cae</h4><p>${P[5]}</p></div><div><h4>Qué hay hoy</h4><p>${P[3]}</p></div></div>
+      <h4>Qué hay que hacer</h4><ul class="xp-act">${P[6].map(([c, q, w]) => `<li><b>${c}</b><span>${q}</span>${quien(w)}</li>`).join('')}</ul>
+      <div class="xp-g"><div class="ia"><h4>Qué hace la IA</h4><p>${P[7]}</p></div><div><h4>Qué hace la persona</h4><p>${P[8]}</p></div><div><h4>Cómo se mide</h4><p>${P[9]}.</p></div></div></div>
+
+    <h3 class="pl-h">Calendario para que no se caigan</h3>
+    <p class="pl-ref" style="margin-bottom:12px">${[['ia', 'IA sola'], ['mix', 'IA prepara, persona manda'], ['per', 'Persona']].map(([c, t]) => `<em class="xp-q ${c}">${t}</em>`).join('')}</p>
+    <div class="card">${XP_LINEAS.map(([t, l]) => `<h4 class="xp-lt">${t}</h4><ol class="xp-lin">${l.map(([c, q, w]) => `<li class="${XP_QUIEN(w)[0]}"><b>${c}</b><span>${q}</span><small>${w}</small></li>`).join('')}</ol>`).join('')}</div>
+
+    <h3 class="pl-h">Cómo entra la IA</h3>
+    <div class="pl-ec">${[['Ventas y contactos', 'lo que ya está en el Hub'], ['Señal', 'le toca, se atrasó, es nuevo'], ['Mensaje', 'la IA lo escribe'], ['Persona', 'aprueba o llama'], ['Respuesta', 'vuelve a la ficha'], ['Aprende', 'qué funcionó']].map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('<i aria-hidden="true">›</i>')}</div>
+    <div class="table-wrap"><table class="apilar"><thead><tr><th>Tipo de cliente</th><th>Quién lo atiende</th><th>Qué hace la IA</th></tr></thead><tbody>
+      <tr><td data-label="Tipo de cliente"><strong>Cuenta grande</strong></td><td data-label="Quién lo atiende">Vendedor asignado y gerencia, con visitas</td><td data-label="Qué hace la IA">Prepara la reunión y avisa cualquier atraso</td></tr>
+      <tr><td data-label="Tipo de cliente"><strong>Cliente mediano</strong></td><td data-label="Quién lo atiende">Vendedor, por teléfono y visita cada 3 meses</td><td data-label="Qué hace la IA">Recuerda, escribe el mensaje y arma el pedido</td></tr>
+      <tr><td data-label="Tipo de cliente"><strong>Cliente chico</strong></td><td data-label="Quién lo atiende">WhatsApp, con una persona disponible siempre</td><td data-label="Qué hace la IA">Atiende, recuerda y toma el pedido</td></tr></tbody></table></div>
+    <div class="pl-esc" style="margin-top:14px">${XP_ETAPAS.map(([m, t, q, f, g], j) => `<div class="card xp-et"><small>Etapa ${j + 1} · ${m}</small><h3>${t}</h3><p>${q}</p><p><strong>Hace falta:</strong> ${f}</p><p class="muted">${g}.</p></div>`).join('')}</div>
+    <p class="muted"><strong>Reglas:</strong> el cliente siempre puede hablar con una persona. La IA no cambia precios ni promete plazos. Solo se le escribe a quien dio permiso, y WhatsApp oficial acepta <a href="https://respond.io/blog/whatsapp-chatbot-policy-2026" target="_blank" rel="noopener">asistentes para atender clientes, no de uso general</a>. Las fechas de las etapas son una propuesta.</p>
+
+    <h3 class="pl-h">Casos y teorías que seguimos</h3>
+    <div class="pl-esc">${XP_CASOS.map(([n, q, r, u]) => `<div class="card xp-et"><small>Caso</small><h3>${n}</h3><p>${q}</p><p><strong>${r}</strong></p><p><a href="${u}" target="_blank" rel="noopener">Ver el caso</a></p></div>`).join('')}</div>
+    <p class="muted">Los resultados los informan las empresas que venden esas herramientas. Sirven como referencia, no como promesa.</p>
+    <div class="pl-2">${XP_TEORIA.map(([n, q, u]) => `<section class="card"><h3>${n}</h3><p style="margin:0">${q} <a href="${u}" target="_blank" rel="noopener">Fuente</a></p></section>`).join('')}</div>`;
+}
+async function xpAccion(b){
+  const x = S.xp, a = b.dataset.xp, y = window.scrollY;
+  if(a === 'reintentar'){ x.d = null; renderExperiencia(''); return; }
+  if(a.startsWith('msj-')){ try{ await navigator.clipboard.writeText(xpMensaje(x.d.lista[Number(a.slice(4))])); toast('Mensaje copiado. Pegalo en WhatsApp.'); } catch(_){ toast('El navegador no dejó copiar.'); } return; }
+  if(a === 'todos') x.todos = !x.todos; else if(a.startsWith('p-')) x.punto = a.slice(2);
+  pintarExperiencia(''); window.scrollTo(0, y);
+  const el = document.querySelector(`[data-xp="${a}"]`); if(el) el.focus({ preventScroll: true });
+}
+
 // ====== EVENTOS ======
 $('tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]');
@@ -4383,6 +4530,7 @@ content().addEventListener('click', e => {
   const t = e.target;
   let el;
   if((el = t.closest('[data-plan-esc], [data-plan-ac]'))){ planAccion(el); return; }
+  if((el = t.closest('[data-xp]'))){ xpAccion(el); return; }
   if((el = t.closest('[data-ir-cliente]'))){ verCliente(Number(el.dataset.irCliente), el.dataset.nombre); return; }
   if((el = t.closest('[data-tab]'))){ if(el.dataset.filtro){ S.mc.filtro = el.dataset.filtro; S.mc.q = ''; } if(el.dataset.pr){ S.pr.filtro = el.dataset.pr; S.pr.q = ''; } ir(el.dataset.tab); window.scrollTo(0, 0); return; }
   if((el = t.closest('[data-com-ver]'))){ const id = Number(el.dataset.comVer); S.mc.com = S.mc.com === id ? null : id; S.mc.ret = null; S.mc.entregas = null; pintarMisClientes(); return; }
