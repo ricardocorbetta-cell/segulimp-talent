@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<!-- Mapa de prospección · Segulimp Hub · v1.0 (2026-12-30) -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#163C58">
+<title>Mapa de prospección — Segulimp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  :root{
+    --ink:#182A38; --ink-soft:#4C6070;
+    --paper:#EAF2F7; --paper-2:#D3E3EC; --card:#FFFFFF;
+    --brand:#245B84; --brand-dark:#163C58; --brand-light:#7EC1E0;
+    --line:#C7D8E2;
+    --good:#3F8F5D; --good-bg:#E6F4EB;
+    --mid:#D89B2E; --mid-bg:#FBF1DD;
+    --low:#8C97A0; --low-bg:#EEF2F5;
+    --bad:#B3372F; --bad-bg:#FBE9E7;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1180px; margin:0 auto; padding:24px 20px 60px;}
+  header{display:flex; align-items:center; gap:14px; margin-bottom:20px; border-bottom:3px solid var(--brand); padding-bottom:16px;}
+  header img{height:52px; width:52px; border-radius:50%; flex:none;}
+  header .name{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:28px; color:var(--brand-dark); text-transform:uppercase; line-height:1;}
+  header .tag{font-size:13.5px; color:var(--ink-soft); margin-top:4px;}
+  header .session{margin-left:auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:flex-end; font-size:13px; color:var(--ink-soft);}
+  header .session #sessionNombre{font-weight:600; color:var(--ink);}
+  .link-btn{background:none; border:none; padding:0; font-family:'Inter',sans-serif; font-size:13px; font-weight:600; color:var(--brand); cursor:pointer; text-decoration:none;}
+  .link-btn:hover{color:var(--brand-dark); text-decoration:underline;}
+  .hidden{display:none !important;}
+
+  .tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:20px;}
+  .tabs button{padding:9px 16px; border-radius:9px; border:1px solid var(--line); background:var(--card); color:var(--ink-soft); font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px; cursor:pointer; white-space:nowrap;}
+  .tabs button:hover{border-color:var(--brand); color:var(--brand-dark);}
+  .tabs button.active{background:var(--brand); border-color:var(--brand); color:#fff;}
+  .tabs .n{display:inline-block; min-width:20px; padding:0 6px; margin-left:6px; border-radius:10px; background:var(--bad); color:#fff; font-size:11.5px; line-height:18px; text-align:center;}
+  @media (max-width:700px){ .tabs{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;} .tabs::-webkit-scrollbar{display:none;} }
+
+  h1.titulo{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:30px; color:var(--brand-dark); text-transform:uppercase; margin:0;}
+  h2.sec{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:22px; color:var(--brand-dark); text-transform:uppercase; margin:26px 0 4px;}
+  p.sub{font-size:13.5px; color:var(--ink-soft); margin:0 0 14px; line-height:1.5;}
+  .muted{color:var(--ink-soft); font-size:12.5px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px;}
+  .fila{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  .fila.entre{justify-content:space-between;}
+  .grow{flex:1; min-width:0;}
+
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-bottom:8px;}
+  .tile{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px;}
+  .tile .label{font-size:12.5px; color:var(--ink-soft); font-weight:500;}
+  .tile .value{font-size:26px; font-weight:600; line-height:1.15; margin-top:6px;}
+  .tile .note{font-size:12px; color:var(--ink-soft); margin-top:4px;}
+
+  .meter{display:flex; align-items:center; gap:8px; min-width:120px;}
+  .meter .track{flex:1; height:8px; border-radius:4px; background:var(--paper-2); overflow:hidden; display:flex;}
+  .meter .fill{height:100%; background:var(--good);}
+  .meter .fill.no{background:var(--bad);}
+  .meter .pct{font-variant-numeric:tabular-nums; font-size:12.5px; font-weight:600; min-width:44px; text-align:right;}
+
+  .table-wrap{background:var(--card); border:1px solid var(--line); border-radius:12px; overflow-x:auto;}
+  table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  thead th{text-align:left; padding:10px 12px; background:var(--paper); color:var(--ink-soft); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; border-bottom:1px solid var(--line); white-space:nowrap;}
+  tbody td{padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  td.num, th.num{text-align:right; font-variant-numeric:tabular-nums;}
+  tr.clickable{cursor:pointer;} tr.clickable:hover td{background:#F5F9FC;}
+  td input, td select{width:100%; min-width:0; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; font-size:13px; background:#fff;}
+  td input.corto{width:64px;}
+  @media (max-width:760px){
+    table.apilar thead{display:none;}
+    table.apilar, table.apilar tbody, table.apilar tr, table.apilar td{display:block; width:100%;}
+    table.apilar tr{padding:10px 12px; border-bottom:1px solid var(--line);}
+    table.apilar td{border:none; padding:3px 0; text-align:left !important;}
+    table.apilar td[data-label]::before{content:attr(data-label); display:block; font-size:11px; font-weight:600; text-transform:uppercase; color:var(--ink-soft);}
+  }
+
+  .chip{display:inline-flex; align-items:center; gap:6px; padding:2px 9px; border-radius:10px; background:var(--low-bg); color:var(--ink); font-size:11.5px; font-weight:600; white-space:nowrap;}
+  .chip::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--low);}
+  .chip.ok{background:var(--good-bg);} .chip.ok::before{background:var(--good);}
+  .chip.media{background:var(--mid-bg);} .chip.media::before{background:var(--mid);}
+  .chip.alta{background:var(--bad-bg);} .chip.alta::before{background:var(--bad);}
+  .chip.azul{background:#E3EFF8;} .chip.azul::before{background:var(--brand);}
+  .chip.plano::before{display:none;}
+
+  .btn-primary{padding:10px 16px; border:none; border-radius:8px; background:var(--brand); color:#fff; font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;}
+  .btn-primary:hover{background:var(--brand-dark);}
+  .btn-primary:disabled{opacity:.45; cursor:default; background:var(--brand);}
+  .btn-ghost{padding:9px 14px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); font-family:'Inter',sans-serif; font-weight:600; font-size:13px; cursor:pointer; white-space:nowrap; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;}
+  .btn-ghost:hover{border-color:var(--brand); color:var(--brand-dark);}
+  .btn-ghost:disabled{opacity:.45; cursor:default;}
+  .btn-ghost.small, .btn-primary.small{padding:6px 10px; font-size:12px;}
+  .btn-ghost.peligro{color:var(--bad);}
+  .btn-wa{background:#1F9D55; color:#fff; border:none;}
+  .btn-wa:hover{background:#17803F; color:#fff;}
+  .msg-box{padding:12px 16px; border-radius:10px; font-size:13.5px; line-height:1.6; margin-bottom:16px;}
+  .msg-box.ok{background:var(--good-bg); color:#24573A; border:1px solid #BFE3CC;}
+  .msg-box.error{background:var(--bad-bg); color:#8A2C24; border:1px solid #F2C6C0;}
+  .msg-box.info{background:#EAF3FA; color:var(--brand-dark); border:1px solid var(--line);}
+  .msg-box.aviso{background:var(--mid-bg); color:#6E4A0C; border:1px solid #EED6A6;}
+
+  .form-card{max-width:400px; margin:30px auto; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px;}
+  .form-card h2{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:24px; color:var(--brand-dark); text-transform:uppercase; margin:0 0 6px;}
+  .form-card label, .campo label{display:block; font-size:12.5px; font-weight:600; margin:12px 0 5px;}
+  .form-card input, .campo input, .campo select, .campo textarea{width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-family:'Inter',sans-serif; font-size:14px; background:#fff;}
+  .form-card .btn-primary{width:100%; margin-top:20px;}
+  .msg-error{color:var(--bad); font-size:13px; margin-top:10px; min-height:1em;}
+  .campos{display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:0 14px;}
+
+  .drop{display:block; border:2px dashed var(--line); border-radius:12px; padding:26px; text-align:center; background:#fff; cursor:pointer; color:var(--ink-soft);}
+  .drop:hover, .drop.sobre{border-color:var(--brand); background:#F3F8FC; color:var(--brand-dark);}
+  .drop b{color:var(--brand-dark);}
+
+  .mapa{height:420px; border-radius:12px; border:1px solid var(--line); background:var(--paper-2); z-index:0;}
+  .mapa.chico{height:300px;}
+  .pin{width:28px; height:28px; border-radius:50%; background:var(--brand); color:#fff; font:700 12px/28px Inter,sans-serif; text-align:center; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35);}
+  .pin.entregada{background:var(--good);} .pin.no_entregada{background:var(--bad);} .pin.sin{background:var(--mid);}
+  .pin.reprogramada, .pin.cancelada{background:var(--low);}
+  .pin.dep{background:var(--brand-dark); border-radius:6px;}
+  .pin.camion{background:#0E2436; font-size:15px; line-height:26px;}
+
+  .hojas{display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:12px;}
+  .hoja{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; cursor:pointer; text-align:left; font:inherit; color:inherit;}
+  .hoja:hover{border-color:var(--brand);}
+  .hoja h3{margin:0; font-size:16px;}
+  .hoja .d{font-size:12.5px; color:var(--ink-soft); margin:4px 0 10px;}
+
+
+  /* ===== Prospección ===== */
+  .filtros{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;}
+  .filtros label{display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:600; color:var(--ink-soft); flex:1; min-width:150px; max-width:320px;}
+  .filtros select, .prospecto select, td select{min-height:44px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; font:500 14px Inter,sans-serif; background:#fff; color:var(--ink);}
+  .dos{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:14px; align-items:start;}
+  .dos .mapa{height:520px;}
+  @media (max-width:860px){ .dos{grid-template-columns:minmax(0,1fr);} .dos .mapa{height:360px;} }
+  .globo{border-radius:50%; background:rgba(36,91,132,.86); border:2px solid #fff; box-shadow:0 1px 5px rgba(0,0,0,.35); color:#fff; font:700 13px Inter,sans-serif; display:flex; align-items:center; justify-content:center; box-sizing:border-box;}
+  .globo.cero{background:rgba(140,151,160,.75);} .globo.sel{background:var(--brand-dark); outline:3px solid var(--mid);}
+  .puesto{display:flex; align-items:center; gap:10px; width:100%; min-height:52px; padding:8px 12px; border:none; border-bottom:1px solid var(--line); background:none; font:inherit; color:inherit; text-align:left; cursor:pointer;}
+  .puesto:last-child{border-bottom:none;} .puesto:hover{background:#F5F9FC;}
+  .puesto .o{font:700 18px 'Barlow Condensed',sans-serif; color:var(--ink-soft); width:22px; flex:none;}
+  .puesto b{display:block; font-size:14px;} .puesto .v{font-size:18px; font-weight:700; font-variant-numeric:tabular-nums;}
+  .lista{padding:0; overflow:hidden;}
+  table.matriz{font-size:13px;} table.matriz th{white-space:normal; min-width:78px; vertical-align:bottom; text-align:center; line-height:1.25;}
+  table.matriz th:first-child, table.matriz td:first-child{position:sticky; left:0; background:var(--card); text-align:left; min-width:130px; z-index:1;}
+  table.matriz thead th:first-child{background:var(--paper);}
+  table.matriz td{padding:2px;} table.matriz td:first-child{padding:4px 12px; font-weight:600;}
+  .celda{display:block; width:100%; min-height:36px; border:none; border-radius:4px; background:none; font:600 13px Inter,sans-serif; font-variant-numeric:tabular-nums; color:var(--ink); cursor:pointer;}
+  .celda:hover, .celda:focus-visible{outline:2px solid var(--brand-dark); outline-offset:-1px;}
+  .celda.c0{color:var(--ink-soft); font-weight:400;} .celda.c1{background:#DCE9F2;} .celda.c2{background:#AFCDE1;} .celda.c3{background:#7FAFCF;} .celda.c4{background:#245B84; color:#fff;}
+  .prospecto{padding:14px 16px; border-bottom:1px solid var(--line);} .prospecto:last-child{border-bottom:none;}
+  .prospecto h3{margin:0; font-size:16px;} .prospecto p{margin:5px 0 0; font-size:13.5px; line-height:1.5;}
+  .prospecto .acc{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;} .prospecto .acc > *{min-height:44px;}
+  .prospecto.hecho{background:#F7FAFC;}
+  details.teoria{background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:14px;}
+  details.teoria summary{padding:13px 16px; font-weight:600; font-size:14px; cursor:pointer; color:var(--brand-dark);}
+  details.teoria div{padding:0 16px 14px; font-size:13.5px; line-height:1.6;} details.teoria p{margin:0 0 8px;}
+  .leaflet-popup-content{font:13px/1.5 Inter,sans-serif;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img id="logo" alt="Segulimp" class="hidden">
+    <div>
+      <div class="name">Mapa de prospección</div>
+      <div class="tag">Dónde captar clientes y a quién visitar esta semana · Segulimp Hub</div>
+    </div>
+    <div class="session hidden" id="session">
+      <span id="sessionNombre"></span>
+      <a class="link-btn" href="hub.html">← Volver al Hub</a>
+      <button class="link-btn" id="btnSalir" type="button">Salir</button>
+    </div>
+  </header>
+  <nav class="tabs hidden" id="tabs"></nav>
+  <div id="aviso" role="status"></div>
+  <div id="content"><p class="sub">Cargando…</p></div>
+</div>
+<script>
+(function(){
+'use strict';
+const SUPABASE_URL = "https://xiamarozmaqixwfiwshp.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhpYW1hcm96bWFxaXh3Zml3c2hwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MTcwNjMsImV4cCI6MjEwMzQ5MzA2M30.dIWX6AQbJEM6lgJ2AsdIPW9h1lOhc9ivaTkqjZqTumw";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+const MEDIDAS = { faltan: 'Clientes para sumar', clientes: 'Clientes de hoy', lugares: 'Lugares para visitar' };
+const MOTIVOS = ['Cerró o no existe', 'Compra en otro lado y no cambia', 'Muy chico', 'Compra por casa central o licitación', 'No es de este segmento'];
+const S = { d: null, tab: '', seg: '', medida: 'faltan', zona: '', lugares: [], semana: [], vend: null, mapa: null, capa: null };
+
+// ===== utilidades =====
+const $ = id => document.getElementById(id), content = () => $('content');
+function esc(v){ return String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+function num(n){ return Number(n || 0).toLocaleString('es-AR'); }
+function millones(n){ const m = Number(n || 0) / 1e6; return '$' + m.toLocaleString('es-AR', { maximumFractionDigits: m < 10 ? 1 : 0 }) + ' M'; }
+function fecha(iso){ return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : ''; }
+function errorDe(e){ return esc(e && (e.message || e.error_description || e.error) || String(e)); }
+function aviso(tipo, html){ $('aviso').innerHTML = html ? `<div class="msg-box ${tipo}">${html}</div>` : ''; }
+async function q(p){ const r = await p; if(r.error) throw r.error; return r.data; }
+function waNumero(tel){
+  let d = String(tel || '').replace(/\D/g, '');
+  if(!d) return '';
+  d = d.replace(/^00/, '');
+  if(d.startsWith('54')) d = d.slice(2);
+  if(d.startsWith('9') && d.length === 11) d = d.slice(1);
+  d = d.replace(/^0/, '');
+  if(d.length === 12 && d.slice(3, 5) === '15') d = d.slice(0, 3) + d.slice(5);
+  else if(d.length === 12 && d.slice(4, 6) === '15') d = d.slice(0, 4) + d.slice(6);
+  if(d.length === 9 && d.startsWith('15')) d = '299' + d.slice(2);
+  if(d.length === 7) d = '299' + d;
+  return d.length === 10 ? '549' + d : '';
+}
+
+const zona = id => S.d.zonas.find(z => z.id === id), seg = id => S.d.segmentos.find(s => s.id === id);
+// celdas: [zona, segmento, clientes, ventas, mercado, lugares, con teléfono, faltan, valor]
+function celda(z, s){ const c = S.idx[z + '|' + s]; return c ? { clientes: c[2], neto: c[3], mercado: c[4], lugares: c[5], tel: c[6], faltan: c[7], valor: c[8] } : { clientes: 0, neto: 0, mercado: 0, lugares: 0, tel: 0, faltan: 0, valor: 0 }; }
+function suma(z, s){
+  const t = { clientes: 0, neto: 0, mercado: 0, lugares: 0, tel: 0, faltan: 0, plata: 0 };
+  for(const c of S.d.celdas) if((!z || c[0] === z) && (!s || c[1] === s)){ t.clientes += c[2]; t.neto += Number(c[3]) || 0; t.mercado += c[4]; t.lugares += c[5]; t.tel += c[6]; t.faltan += c[7]; t.plata += c[7] * (Number(c[8]) || 0); }
+  return t;
+}
+
+// ===== pestañas =====
+function pintarTabs(){
+  const pend = S.semana.filter(p => p.estado === 'pendiente').length;
+  const t = [['mapa', 'Mapa'], ['semana', 'Lista de la semana' + (pend ? `<span class="n">${pend}</span>` : '')]];
+  if(S.d.ve_todo) t.push(['resultado', 'Resultado'], ['segmentos', 'Clientes sin segmento']);
+  $('tabs').innerHTML = t.map(([id, n]) => `<button type="button" data-tab="${id}" class="${S.tab === id ? 'active' : ''}" ${S.tab === id ? 'aria-current="page"' : ''}>${n}</button>`).join('');
+  $('tabs').classList.remove('hidden');
+}
+function ir(tab){
+  S.tab = tab; pintarTabs(); aviso('', '');
+  if(S.mapa){ S.mapa.remove(); S.mapa = null; }
+  ({ mapa: renderMapa, semana: renderSemana, resultado: renderResultado, segmentos: renderSegmentos })[tab]();
+}
+
+// ===== Mapa =====
+function renderMapa(){
+  const d = S.d, t = suma('', '');
+  content().innerHTML = `
+    <h1 class="titulo">Dónde captar clientes</h1>
+    <p class="sub">Cuanto más grande el círculo, más clientes se pueden sumar ahí. Tocá una zona para ver a quién visitar.</p>
+    <details class="teoria"><summary>Cómo se calcula y para qué sirve</summary><div>
+      <p><b>La idea.</b> En algunas zonas ya le vendemos a una buena parte de los negocios de un rubro y en otras a casi ninguno. Si en una zona se pudo, en las demás también se puede llegar a esa misma proporción.</p>
+      <p><b>Clientes para sumar.</b> Se toma la mejor cobertura que ya logramos en cada segmento (en zonas con 20 establecimientos o más) y se cuenta cuántos clientes faltan para llegar a ella en cada zona. Es un piso razonable, no un pronóstico: hay clientes que todavía no tienen segmento y no se cuentan.</p>
+      <p><b>De dónde sale.</b> Clientes y ventas: lo cargado en el Hub, últimos 12 meses hasta el ${fecha(d.ventas_hasta)}. Tamaño de cada mercado: establecimientos con empleados registrados, Secretaría de Industria, 2022. En petróleo, industria y transporte se cuentan solo los de 10 personas o más. Lugares para visitar: OpenStreetMap${d.actualizado ? ', actualizados el ' + fecha(d.actualizado) : ''}; puede haber alguno cerrado o faltar otros.</p>
+      <p><b>Lista de la semana.</b> Cada lunes el sistema le arma a cada vendedor una lista corta en sus zonas: lugares nuevos, elegidos por lo que gasta y repite un cliente de ese segmento, y clientes que dejaron de comprar.</p></div></details>
+    <div class="tiles">
+      <div class="tile"><div class="label">Clientes para sumar</div><div class="value">${num(t.faltan)}</div><div class="note">en ${num(d.zonas.filter(z => suma(z.id, '').faltan).length)} zonas</div></div>
+      ${d.ve_todo ? `<div class="tile"><div class="label">Venta que sumarían por año</div><div class="value">${millones(t.plata)}</div><div class="note">con lo que compra hoy un cliente típico</div></div>` : ''}
+      <div class="tile"><div class="label">Lugares para visitar</div><div class="value">${num(t.lugares)}</div><div class="note">${num(t.tel)} con teléfono</div></div>
+    </div>
+    <div class="filtros" style="margin-top:14px">
+      <label>Segmento<select id="fSeg"><option value="">Todos</option>${d.segmentos.map(s => `<option value="${s.id}" ${S.seg === s.id ? 'selected' : ''}>${esc(s.nombre)}</option>`).join('')}</select></label>
+      <label>Ver<select id="fMed">${Object.entries(MEDIDAS).map(([k, n]) => `<option value="${k}" ${S.medida === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    </div>
+    <div class="dos"><div class="mapa" id="mapa"></div><div class="card lista" id="puestos"></div></div>
+    <div id="panelZona"></div>
+    <h2 class="sec">Zona por segmento</h2>
+    <p class="sub" id="matrizSub"></p>
+    <div class="table-wrap" id="matriz"></div>
+    ${d.admin ? `<p class="muted" style="margin-top:16px">Los lugares se actualizan solos una vez por mes, cuando entra un administrador. <button class="link-btn" id="btnActualizar" type="button">Actualizar ahora</button></p>` : ''}`;
+  if(window.L){
+    S.mapa = L.map('mapa', { scrollWheelZoom: false }); L.tileLayer(TILES, { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(S.mapa);
+    S.mapa.fitBounds([[-37.2, -71.7], [-40.4, -67.2]]);
+  } else $('mapa').innerHTML = '<p class="sub" style="padding:16px">No se pudo cargar el mapa. La lista y la tabla funcionan igual.</p>';
+  pintarMapa();
+}
+function pintarMapa(){
+  const d = S.d, m = S.medida, vals = d.zonas.map(z => ({ z, t: suma(z.id, S.seg) })).sort((a, b) => b.t[m] - a.t[m] || b.t.lugares - a.t.lugares), max = Math.max(1, vals[0].t[m]);
+  if(S.mapa){
+    if(S.capa) S.capa.remove();
+    S.capa = L.layerGroup().addTo(S.mapa);
+    if(!S.zona) for(const { z, t } of [...vals].reverse()){
+      if(!t[m]) continue;
+      const r = Math.round(24 + 32 * Math.sqrt(t[m] / max));
+      L.marker([z.lat, z.lng], { title: `${z.nombre}: ${num(t[m])} ${MEDIDAS[m].toLowerCase()}`, zIndexOffset: 500 - r, icon: L.divIcon({ className: '', iconSize: [r, r], html: `<div class="globo ${t[m] ? '' : 'cero'}" style="width:${r}px;height:${r}px">${num(t[m])}</div>` }) })
+        .on('click', () => elegirZona(z.id)).addTo(S.capa);
+    }
+    else for(const l of S.lugares) if(!S.seg || l.segmento === S.seg)
+      L.circleMarker([l.lat, l.lng], { radius: 7, color: '#fff', weight: 2, fillColor: l.cargado ? '#D89B2E' : '#245B84', fillOpacity: .95 }).bindPopup(`<b>${esc(l.nombre)}</b><br>${esc(seg(l.segmento)?.nombre)}${l.direccion ? '<br>' + esc(l.direccion) : ''}${l.telefono ? '<br>' + esc(l.telefono) : ''}${l.cargado ? '<br>Ya está cargado en el sistema, sin compras en el último año.' : ''}`).addTo(S.capa);
+  }
+  $('puestos').innerHTML = vals.filter(v => v.t[m]).slice(0, 8).map(({ z, t }, i) => `<button type="button" class="puesto" data-zona="${z.id}"><span class="o">${i + 1}</span><span class="grow"><b>${esc(z.nombre)}</b><span class="muted">${z.vendedores.length ? esc(z.vendedores.join(', ')) : 'Sin vendedor asignado'} · ${num(t.clientes)} ${t.clientes === 1 ? 'cliente' : 'clientes'} hoy</span></span><span class="v">${num(t[m])}</span></button>`).join('') || '<p class="sub" style="padding:16px; margin:0">No hay datos para este segmento.</p>';
+  const segs = d.segmentos.filter(s => !S.seg || s.id === S.seg), todas = d.zonas.filter(z => segs.some(s => celda(z.id, s.id)[m])).sort((a, b) => suma(b.id, S.seg)[m] - suma(a.id, S.seg)[m]);
+  const cs = todas.flatMap(z => segs.map(s => celda(z.id, s.id)[m])).filter(Boolean).sort((a, b) => a - b), corte = p => cs[Math.floor(cs.length * p)] || 1;
+  const nivel = v => !v ? 'c0' : v > corte(.92) ? 'c4' : v > corte(.75) ? 'c3' : v > corte(.4) ? 'c2' : 'c1';
+  $('matrizSub').textContent = MEDIDAS[m] + '. Cuanto más oscuro, más hay. Tocá un número para ver los lugares.';
+  $('matriz').innerHTML = `<table class="matriz"><thead><tr><th scope="col">Zona</th>${segs.map(s => `<th scope="col">${esc(s.nombre)}</th>`).join('')}<th scope="col">Total</th></tr></thead><tbody>${todas.map(z => `<tr><td>${esc(z.nombre)}</td>${segs.map(s => { const c = celda(z.id, s.id), v = c[m];
+    return `<td><button type="button" class="celda ${nivel(v)}" data-zona="${z.id}" data-seg="${s.id}" title="${esc(z.nombre)}, ${esc(s.nombre)}: ${c.clientes} clientes hoy, ${c.mercado || 'sin dato de'} establecimientos, ${c.faltan} para sumar, ${c.lugares} lugares para visitar" aria-label="${esc(z.nombre)}, ${esc(s.nombre)}: ${num(v)}">${v ? num(v) : '–'}</button></td>`; }).join('')}<td><button type="button" class="celda" data-zona="${z.id}">${num(suma(z.id, S.seg)[m])}</button></td></tr>`).join('')}</tbody></table>`;
+}
+async function elegirZona(id, s){
+  S.zona = id; if(s !== undefined) S.seg = s; if($('fSeg')) $('fSeg').value = S.seg;
+  S.lugares = []; $('panelZona').innerHTML = '<p class="sub" style="margin-top:14px">Buscando lugares…</p>';
+  try{ const l = await q(sb.rpc('prospeccion_zona_ver', { p_zona: id })); if(S.zona !== id || S.tab !== 'mapa') return; S.lugares = l; } catch(e){ $('panelZona').innerHTML = `<div class="msg-box error">${errorDe(e)}</div>`; return; }
+  S.todos = false; if(S.mapa){ const z = zona(id); S.mapa.setView([z.lat, z.lng], 13); }
+  pintarMapa(); pintarZona(); $('panelZona').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function pintarZona(){
+  if(!S.zona){ $('panelZona').innerHTML = ''; return; }
+  const z = zona(S.zona), t = suma(z.id, S.seg), ls = S.lugares.filter(l => !S.seg || l.segmento === S.seg), ver = S.todos ? ls : ls.slice(0, 12);
+  const mejores = S.d.segmentos.map(s => ({ s, c: celda(z.id, s.id) })).filter(x => x.c.faltan).sort((a, b) => b.c.faltan - a.c.faltan).slice(0, 3);
+  $('panelZona').innerHTML = `
+    <div class="fila entre" style="margin-top:22px"><h2 class="sec" style="margin:0">${esc(z.nombre)}${S.seg ? ' · ' + esc(seg(S.seg).nombre) : ''}</h2><button class="btn-ghost" id="btnTodas" type="button">Ver todas las zonas</button></div>
+    <p class="sub" style="margin-top:6px">${num(t.clientes)} ${t.clientes === 1 ? 'cliente' : 'clientes'} hoy${S.d.ve_todo && t.neto ? ' (' + millones(t.neto) + ' en 12 meses)' : ''}, ${num(t.faltan)} para sumar y ${num(t.lugares)} lugares para visitar. ${z.vendedores.length ? 'La atiende ' + esc(z.vendedores.join(', ')) + '.' : '<b>Hoy no la atiende ningún vendedor.</b>'}${!S.seg && mejores.length ? ' Conviene empezar por ' + mejores.map(x => `${esc(x.s.nombre.toLowerCase())} (${x.c.faltan})`).join(', ') + '.' : ''}</p>
+    ${S.seg && (S.d.rubros[S.seg] || []).length ? `<p class="sub">Lo que más nos compran en este segmento: ${S.d.rubros[S.seg].map(esc).join(', ')}.</p>` : ''}
+    <div class="card lista">${ver.map(l => tarjeta({ ...l, lugar: l.id, estado: 'libre' })).join('') || '<p class="sub" style="padding:16px; margin:0">No hay lugares cargados para visitar.</p>'}</div>
+    ${ls.length > ver.length ? `<button class="btn-ghost" id="btnMas" type="button" style="margin-top:10px">Ver los ${num(ls.length)}</button>` : ''}`;
+}
+
+// ===== Un prospecto =====
+function mensaje(p){
+  const r = (S.d.rubros[p.segmento] || []).slice(0, 2).map(x => x.toLowerCase());
+  return `Hola! Soy ${(S.perfil.nombre || '').split(/[ ,]/)[0]} de Segulimp, productos de limpieza e higiene en Neuquén. ` + (p.cliente ? 'Hace un tiempo que no hacemos un pedido y quería saber cómo están con los insumos. ¿Les paso la lista actualizada?' : `Trabajamos con ${({ salud: 'clínicas y consultorios', hotel: 'hoteles y cabañas', gastro: 'restaurantes y cafés', lavadero: 'lavaderos', educacion: 'colegios', super: 'supermercados', petro: 'empresas de servicios', industria: 'industrias', transporte: 'estaciones de servicio y transportes', limpieza: 'empresas de limpieza', publico: 'municipios' })[p.segmento] || 'empresas'} de la zona${r.length ? ` y les llevamos ${r.join(' y ')}` : ''}. ¿Con quién puedo hablar por las compras de limpieza?`);
+}
+function tarjeta(p){
+  const tel1 = String(p.telefono || '').split(/[;,\/]/)[0].trim(), wa = waNumero(tel1), id = p.lugar ? `data-lugar="${esc(p.lugar)}"` : `data-cliente="${p.cliente}"`, z = p.zona && zona(p.zona);
+  const mapa = p.lat ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : '', web = /^https?:\/\//i.test(p.web || '') ? p.web : '';
+  const puede = S.d.vendedor != null || S.d.admin;
+  return `<div class="prospecto ${['tomado', 'descartado'].includes(p.estado) ? 'hecho' : ''}">
+    <div class="fila entre"><h3 class="grow">${esc(String(p.nombre).replace(/^[@\s]+|[\s,]+$/g, ''))}</h3>${p.estado === 'tomado' ? '<span class="chip ok">Tomado</span>' : p.estado === 'descartado' ? '<span class="chip">Descartado</span>' : p.cliente ? '<span class="chip media">Recuperar</span>' : p.cargado ? '<span class="chip media">Ya cargado, no compra</span>' : p.estado === 'pendiente' ? '<span class="chip azul">Nuevo</span>' : ''}</div>
+    <p class="muted">${[p.segmento && seg(p.segmento)?.nombre, z && z.nombre, p.direccion, p.razon !== p.nombre && p.razon, p.telefono].filter(Boolean).map(esc).join(' · ')}</p>
+    ${p.motivo ? `<p>${esc(p.motivo)}</p>` : ''}
+    <div class="acc">${puede && (p.estado === 'pendiente' || p.estado === 'libre') ? `<button class="btn-primary" type="button" data-tomar ${id}>${p.cliente ? 'Lo contacto' : 'Lo tomo'}</button>` : ''}
+      ${wa ? `<a class="btn-ghost btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(mensaje(p))}">WhatsApp</a>` : ''}${tel1 ? `<a class="btn-ghost" href="tel:${esc(tel1.replace(/[^+\d]/g, ''))}">Llamar</a>` : ''}
+      ${mapa ? `<a class="btn-ghost" target="_blank" rel="noopener" href="${mapa}">Cómo llegar</a>` : ''}${web ? `<a class="btn-ghost" target="_blank" rel="noopener" href="${esc(web)}">Web</a>` : ''}
+      ${puede && p.estado === 'pendiente' ? `<select data-descartar ${id} aria-label="Descartar ${esc(p.nombre)}"><option value="">Descartar…</option>${MOTIVOS.map(m => `<option>${m}</option>`).join('')}</select>` : ''}
+      ${puede && p.estado === 'descartado' ? `<button class="btn-ghost" type="button" data-deshacer ${id}>Deshacer</button>` : ''}
+      ${p.estado === 'tomado' ? '<a class="btn-ghost" href="comercial.html">Seguirlo en Seguimiento Comercial</a>' : ''}</div></div>`;
+}
+
+// ===== Lista de la semana =====
+async function cargarSemana(){ S.semana = await q(sb.rpc('prospeccion_semana_ver', { p_vendedor: S.vend })); }
+function renderSemana(){
+  const d = S.d, l = S.semana, hechos = l.filter(p => p.estado !== 'pendiente').length;
+  content().innerHTML = `
+    <h1 class="titulo">Lista de la semana</h1>
+    <p class="sub">Semana del ${fecha(d.semana)}. Se arma sola cada lunes con lugares nuevos y clientes que dejaron de comprar. Lo que tomás pasa a tus prospectos en Seguimiento Comercial.</p>
+    ${d.ve_todo ? `<div class="filtros"><label>Vendedor<select id="fVend">${d.vendedores.map(v => `<option value="${v.id}" ${v.id === S.vend ? 'selected' : ''}>${esc(v.nombre)}</option>`).join('')}</select></label></div>` : ''}
+    ${l.length ? `<div class="meter" style="margin-bottom:14px; max-width:420px"><div class="track"><div class="fill" style="width:${hechos / l.length * 100}%"></div></div><span class="pct">${hechos} de ${l.length}</span></div>
+      <div class="card lista">${l.map(tarjeta).join('')}</div>` : `<div class="msg-box info">${d.actualizado || d.celdas.some(c => c[5]) ? 'No hay lista para este usuario esta semana. Las listas son de los vendedores con zonas asignadas.' : 'Todavía no hay lugares cargados. Se cargan cuando entra un administrador.'}</div>`}`;
+}
+
+// ===== Resultado =====
+function renderResultado(){
+  const r = S.d.resultado;
+  content().innerHTML = `<h1 class="titulo">Resultado de la prospección</h1><p class="sub">Últimas 13 semanas. "Compraron" son los que hicieron una compra después de que el vendedor los tomó.</p>
+    <div class="table-wrap"><table class="apilar"><thead><tr><th>Vendedor</th><th class="num">En sus listas</th><th class="num">Tomados</th><th class="num">Descartados</th><th class="num">Compraron</th></tr></thead><tbody>
+    ${r.map(x => `<tr><td><b>${esc(x.nombre)}</b></td><td class="num" data-label="En sus listas">${num(x.propuestos)}</td><td class="num" data-label="Tomados">${num(x.tomados)}</td><td class="num" data-label="Descartados">${num(x.descartados)}</td><td class="num" data-label="Compraron">${num(x.compraron)}</td></tr>`).join('') || '<tr><td colspan="5">Todavía no hay listas.</td></tr>'}</tbody></table></div>`;
+}
+
+// ===== Clientes sin segmento =====
+async function renderSegmentos(){
+  const x = S.d.sin_segmento;
+  content().innerHTML = `<h1 class="titulo">Clientes sin segmento</h1><p class="sub">El sistema deduce el segmento por el nombre, por lo que compran o por el mapa. En estos ${num(x.n)} de ${num(x.de)} clientes no alcanzó (${millones(x.neto)} de ${millones(x.neto_de)}). Van primero los que más compran${S.d.admin ? ': elegí el segmento y el mapa se vuelve más exacto' : ''}.</p><div id="sinSeg"><p class="sub">Cargando…</p></div>`;
+  try{
+    const l = await q(sb.rpc('prospeccion_sin_segmento')); if(!$('sinSeg')) return;
+    $('sinSeg').innerHTML = `<div class="table-wrap"><table class="apilar"><thead><tr><th>Cliente</th><th>Zona</th><th class="num">Compró en 12 meses</th><th>Segmento</th></tr></thead><tbody>${l.map(c => `<tr><td><b>${esc(c.nombre)}</b></td><td data-label="Zona">${esc(c.zona ? zona(c.zona).nombre : 'Sin dato')}</td><td class="num" data-label="Compró en 12 meses">${millones(c.neto)}</td><td data-label="Segmento">${S.d.admin ? `<select data-clasificar="${c.id}" aria-label="Segmento de ${esc(c.nombre)}"><option value="">Elegir…</option>${S.d.segmentos.map(s => `<option value="${s.id}">${esc(s.nombre)}</option>`).join('')}</select>` : '–'}</td></tr>`).join('')}</tbody></table></div>`;
+  } catch(e){ aviso('error', errorDe(e)); }
+}
+
+// ===== Actualizar lugares (OpenStreetMap) =====
+// En partes chicas y alternando dos servidores públicos: uno solo suele estar saturado
+const SERVIDORES = ['https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+const CONSULTAS = [
+  'nwr[amenity~"^(hospital|clinic|doctors|dentist|social_facility|nursing_home|casino|restaurant|cafe|bar|pub|fast_food|ice_cream|food_court|events_venue|nightclub)$"];',
+  'nwr[amenity~"^(school|kindergarten|university|college|fuel|bus_station|townhall|fire_station|prison|courthouse|police)$"];nwr[healthcare];',
+  'nwr[tourism~"^(hotel|motel|hostel|guest_house|chalet|apartment|camp_site|resort)$"];nwr[shop~"^(laundry|dry_cleaning|bakery|pastry|supermarket|wholesale|mall|department_store|car|car_repair)$"];nwr[craft];nwr[club];',
+  'nwr[leisure~"^(sports_centre|fitness_centre|sports_hall|resort|stadium)$"];nwr[office~"^(company|government|union|educational_institution|energy_supplier|water_utility|logistics)$"];nwr[industrial];nwr[landuse=industrial];nwr[man_made~"^(works|wastewater_plant|water_works)$"];'];
+async function traerParte(p){
+  for(let i = 0; i < 8; i++){
+    try{ const r = await fetch(SERVIDORES[i % 2], { method: 'POST', body: new URLSearchParams({ data: `[out:json][timeout:90][bbox:-41.1,-71.95,-36.2,-66.9];(${p});out center tags;` }) }); if(r.ok) return await r.json(); } catch(_){ }
+    await new Promise(f => setTimeout(f, 7000));
+  }
+  throw new Error('El servicio de mapas está saturado. Probá más tarde; los lugares que ya estaban siguen igual.');
+}
+const CLAVES = ['amenity', 'healthcare', 'tourism', 'shop', 'leisure', 'club', 'office', 'industrial', 'landuse', 'man_made', 'craft'];
+function filasOSM(j){
+  return (j.elements || []).map(e => { const t = e.tags || {}, lat = e.lat ?? e.center?.lat, lng = e.lon ?? e.center?.lon; if(lat == null || !t.name) return null;
+    const dir = [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' ');
+    return [e.type[0] + e.id, t.name, CLAVES.filter(k => t[k]).map(k => k + ':' + t[k]).join('+'), lat, lng, t.phone || t['contact:phone'] || t['contact:mobile'] || t.mobile || '', dir, t.website || t['contact:website'] || '', t.operator || t.official_name || ''];
+  }).filter(Boolean);
+}
+async function actualizarLugares(manual){
+  if(S.actualizando) return; S.actualizando = true;
+  aviso('info', 'Buscando lugares nuevos en OpenStreetMap. Tarda un par de minutos; dejá esta pestaña abierta.');
+  try{
+    const vistos = new Map(); for(const p of CONSULTAS) for(const f of filasOSM(await traerParte(p))) vistos.set(f[0], f);
+    const filas = [...vistos.values()]; if(filas.length < 1000) throw new Error('El servicio de mapas respondió incompleto. Probá más tarde; los lugares que ya estaban siguen igual.');
+    let n = 0; for(let i = 0; i < filas.length; i += 1000){ const r = await q(sb.rpc('prospeccion_importar', { p_filas: filas.slice(i, i + 1000), p_fin: i + 1000 >= filas.length })); n += r.lugares; }
+    await cargar(); ir(S.tab); aviso('ok', `Listo: ${num(n)} lugares revisados.`);
+  } catch(e){ aviso(manual ? 'error' : 'aviso', 'No se pudieron actualizar los lugares: ' + errorDe(e)); }
+  S.actualizando = false;
+}
+
+// ===== eventos =====
+document.addEventListener('click', async ev => {
+  const t = ev.target; let el;
+  if((el = t.closest('[data-tab]'))){ ir(el.dataset.tab); return; }
+  if((el = t.closest('[data-zona]'))){ elegirZona(el.dataset.zona, el.dataset.seg); return; }
+  if(t.id === 'btnTodas'){ S.zona = ''; S.lugares = []; pintarZona(); if(S.mapa) S.mapa.fitBounds([[-37.2, -71.7], [-40.4, -67.2]]); pintarMapa(); return; }
+  if(t.id === 'btnMas'){ S.todos = true; pintarZona(); return; }
+  if(t.id === 'btnActualizar'){ actualizarLugares(true); return; }
+  if((el = t.closest('[data-tomar],[data-deshacer]'))){
+    const p_lugar = el.dataset.lugar || null, p_cliente = el.dataset.cliente ? Number(el.dataset.cliente) : null, tomar = 'tomar' in el.dataset; el.disabled = true;
+    try{ await q(sb.rpc(tomar ? 'prospeccion_tomar' : 'prospeccion_deshacer', { p_lugar, p_cliente })); await refrescar(p_lugar); aviso('ok', tomar ? 'Listo. Ya lo tenés en Seguimiento Comercial para registrar el contacto.' : 'Volvió a tu lista.'); }
+    catch(e){ el.disabled = false; aviso('error', errorDe(e)); $('aviso').scrollIntoView({ block: 'nearest' }); }
+  }
+});
+async function refrescar(lugar){ await cargarSemana(); pintarTabs(); if(S.tab === 'semana') renderSemana(); else if(S.tab === 'mapa'){ S.lugares = S.lugares.filter(l => l.id !== lugar); pintarZona(); pintarMapa(); } }
+document.addEventListener('change', async ev => {
+  const t = ev.target;
+  if(t.id === 'fSeg'){ S.seg = t.value; pintarMapa(); pintarZona(); return; }
+  if(t.id === 'fMed'){ S.medida = t.value; pintarMapa(); return; }
+  if(t.id === 'fVend'){ S.vend = Number(t.value); try{ await cargarSemana(); pintarTabs(); renderSemana(); } catch(e){ aviso('error', errorDe(e)); } return; }
+  if(t.dataset.clasificar && t.value){ t.disabled = true; try{ await q(sb.rpc('prospeccion_clasificar', { p_cliente: Number(t.dataset.clasificar), p_segmento: t.value })); S.sucio = true; } catch(e){ aviso('error', errorDe(e)); } t.disabled = false; return; }
+  if('descartar' in t.dataset && t.value){ t.disabled = true; try{ await q(sb.rpc('prospeccion_descartar', { p_motivo: t.value, p_lugar: t.dataset.lugar || null, p_cliente: t.dataset.cliente ? Number(t.dataset.cliente) : null })); await refrescar(t.dataset.lugar); } catch(e){ t.disabled = false; aviso('error', errorDe(e)); } }
+});
+$('btnSalir').onclick = async () => { await sb.auth.signOut(); renderLogin(); };
+
+// ===== arranque =====
+function renderLogin(mensaje){
+  $('session').classList.add('hidden'); $('tabs').classList.add('hidden');
+  content().innerHTML = `<form class="form-card" id="formLogin"><h2>Ingresar</h2><p class="sub">Usá el mismo usuario y contraseña del Hub.</p>
+    <label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username" required><label for="loginClave">Contraseña</label><input type="password" id="loginClave" autocomplete="current-password" required>
+    <button class="btn-primary" type="submit">Ingresar</button><div class="msg-error">${esc(mensaje || '')}</div></form>`;
+  $('formLogin').onsubmit = async e => { e.preventDefault(); e.target.querySelector('button').disabled = true;
+    const { data, error } = await sb.auth.signInWithPassword({ email: $('loginEmail').value.trim(), password: $('loginClave').value });
+    if(error) renderLogin('Email o contraseña incorrectos.'); else iniciar(data.session); };
+}
+async function cargar(){ S.d = await q(sb.rpc('prospeccion_datos')); S.idx = Object.fromEntries(S.d.celdas.map(c => [c[0] + '|' + c[1], c])); if(S.vend == null) S.vend = S.d.vendedor ?? (S.d.vendedores || [])[0]?.id ?? null; await cargarSemana(); }
+async function iniciar(session){
+  content().innerHTML = '<p class="sub">Cargando…</p>';
+  try{
+    const p = await q(sb.from('perfiles').select('user_id, nombre, roles, activo, debe_cambiar_clave').eq('user_id', session.user.id).maybeSingle());
+    if(!p || !p.activo){ await sb.auth.signOut(); renderLogin('Tu usuario no tiene acceso. Consultá con un administrador.'); return; }
+    S.perfil = p; $('session').classList.remove('hidden'); $('sessionNombre').textContent = p.nombre;
+    if(p.debe_cambiar_clave){ content().innerHTML = '<div class="msg-box info">Antes de seguir tenés que elegir tu contraseña. <a class="link-btn" href="hub.html">Entrá al Hub</a> y volvé a esta herramienta.</div>'; return; }
+    if(!p.roles.some(r => ['administrador', 'comercial', 'consulta'].includes(r))){ content().innerHTML = '<div class="msg-box aviso">Tu usuario no tiene acceso a esta herramienta.</div>'; return; }
+    await cargar();
+  } catch(e){ content().innerHTML = `<div class="msg-box error">No se pudo cargar: ${errorDe(e)}</div>`; return; }
+  ir(S.d.ve_todo ? 'mapa' : 'semana');
+  if(S.d.admin && (!S.d.actualizado || (Date.now() - new Date(S.d.actualizado + 'T12:00:00')) / 864e5 > 30)) actualizarLugares(false);
+}
+fetch('./').then(r => r.ok ? r.text() : '').then(t => { const m = t.match(/<img src="(data:image\/[^"]+)"/); if(m){ $('logo').src = m[1]; $('logo').classList.remove('hidden'); } }).catch(() => {});
+sb.auth.getSession().then(({ data }) => { if(data.session) iniciar(data.session); else renderLogin(); }, () => renderLogin());
+window.__prosp = { S, filasOSM, waNumero, CONSULTAS };
+})();
+</script>
+</body>
+</html>
